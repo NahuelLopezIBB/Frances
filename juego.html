@@ -331,7 +331,7 @@ function check(inp,exp){const a=norm(inp);if(!a)return'bad';const ab=a.replace(P
 const $=s=>document.querySelector(s),app=$('#app');let tab='home';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function topbar(){const L=levelOf(S.xp);return`<div class="top"><div class="pill fire">🔥 ${S.streak.n}</div><div class="pill lvl">⭐ Nv ${L.lv}</div><div class="pill gem">💎 ${S.gems}</div><div class="pill">🧊 ${S.streak.freeze}</div></div>`}
-function nav(){return`<div class="nav">${[['home','🏠','Inicio'],['coll','📚','Verbos'],['badges','🏅','Logros'],['set','⚙️','Ajustes']].map(([k,e,n])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"><span>${e}</span>${n}</button>`).join('')}</div>`}
+function nav(){return`<div class="nav">${[['home','🏠','Inicio'],['coll','📚','Verbos'],['badges','🏅','Logros'],['set','⚙️','Ajustes']].map(([k,e,n])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"><span>${e}</span>${n}</button>`).join('')}<button onclick="location.href='index.html'"><span>🌐</span>Portada</button></div>`}
 function go(t){SND.tap();tab=t;render()}
 function ring(p,col){const R=40,C=2*Math.PI*R;return`<svg width="96" height="96"><circle cx="48" cy="48" r="${R}" stroke="rgba(255,255,255,.12)" stroke-width="10" fill="none"/><circle cx="48" cy="48" r="${R}" stroke="${col}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" style="transition:stroke-dashoffset .8s"/></svg>`}
 function render(){if(tab==='home')home();else if(tab==='coll')coll();else if(tab==='badges')badges();else if(tab==='set')settings()}
