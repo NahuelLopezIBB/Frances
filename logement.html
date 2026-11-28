@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0F766E">
+<title>Ma maison, mon quartier — vocabulario A2</title>
+<style>
+:root{--teal:#0F766E;--teal2:#115E59;--bg:#F0FDFA;--line:#CCE7E3;--m:#2563EB;--f:#DB2777;--ok:#16A34A;--bad:#DC2626;--y:#FACC15}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#13312e;line-height:1.45}
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
+header .t{max-width:760px;margin:0 auto;padding:12px 16px 6px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}header a{color:#ccfbf1;font-size:14px}
+.tabs{max-width:760px;margin:0 auto;display:flex;overflow-x:auto;gap:4px;padding:0 10px 8px}
+.tabs button{flex:none;border:0;border-radius:20px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;background:#ffffff22;color:#fff;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--teal)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{color:var(--teal);font-size:19px;margin:6px 0 10px}h3{font-size:15px;margin:14px 0 6px;color:var(--teal2)}
+.legend{font-size:13px;color:#4b6b67}.legend b.m{color:var(--m)}.legend b.f{color:var(--f)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.w{border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:8px;align-items:center;background:#fff;transition:background .15s}
+.w:hover,.w.playing{background:#FEF9C3}
+.w .e{font-size:24px;flex:none}.w .fr{font-weight:700}.w .es{font-size:12px;color:#5f7b77}
+.fr.m{color:var(--m)}.fr.f{color:var(--f)}.fr.n{color:#0f3f3a}
+.say{cursor:pointer;border-radius:4px;color:#1d4ed8}.say:hover,.say.playing{background:#FEF9C3}
+.say::after{content:" 🔊";font-size:11px;opacity:.45}
+ul.ph{padding-left:18px;margin:4px 0}ul.ph li{margin:4px 0}
+.model p{margin:8px 0}.model .tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--teal);border-radius:10px;padding:1px 8px;margin-right:6px;vertical-align:middle}
+.tip{background:#ECFEFF;border-left:4px solid var(--teal);padding:8px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+/* juegos */
+.stats{display:flex;gap:10px;justify-content:center;font-weight:800;margin:6px 0 10px}.stats span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+.big{font-size:84px;text-align:center;line-height:1.1;margin:6px 0}
+.prompt{text-align:center;font-size:18px;font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:9px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--line);color:#13312e}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{background:#DCFCE7;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}.opt.bad{background:#FEE2E2;border-color:var(--bad);box-shadow:0 4px 0 var(--bad)}.opt.dim{opacity:.45}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:var(--teal);box-shadow:0 4px 0 var(--teal2);cursor:pointer;margin-top:12px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal2)}
+.btn.sec{background:#fff;color:var(--teal);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.fbk{text-align:center;font-weight:800;min-height:26px;margin-top:10px}
+.flip{perspective:900px;height:230px;margin:10px 0;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip .fb{transform:rotateY(180deg);background:#F0FDFA}
+.flip .fr{font-size:28px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select,input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+label.f{display:block;font-size:13px;font-weight:700;color:#4b6b67;margin:10px 0 3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.chips input{display:none}.chips label:has(input:checked){background:var(--teal);color:#fff;border-color:var(--teal)}
+#out{white-space:pre-wrap;font-size:16px;background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:14px;margin-top:12px}
+.hide{display:none}
+.warn{background:#FEF9C3;border:1px solid #EAB308;padding:8px 12px;border-radius:10px;font-size:13px;margin:10px 0;display:none}
+</style></head><body>
+<header><div class="t"><h1>🏠 Ma maison, mon quartier</h1><a href="index.html">← Inicio</a></div>
+<div class="tabs" id="tabs"><button data-t="voc" class="on">📖 Vocabulario</button><button data-t="mod">📝 Modelo</button><button data-t="quiz">🎯 Quiz</button><button data-t="room">🚪 ¿Dónde va?</button><button data-t="flash">🃏 Tarjetas</button><button data-t="build">✍️ Mi respuesta</button></div></header>
+<main>
+<div class="warn" id="warn">No hay voz francesa en este navegador: no se va a escuchar la pronunciación.</div>
+
+<!-- VOCABULARIO -->
+<section id="voc">
+<div class="card"><h2>La pregunta del examen</h2>
+<p><span class="say">Où habitez-vous ? Décrivez votre logement. Dites ce que vous aimez et ce que vous n'aimez pas dans votre quartier. Expliquez pourquoi.</span></p>
+<p class="legend">¿Dónde vivís? Describí tu vivienda. Decí qué te gusta y qué no te gusta de tu barrio, y explicá por qué.</p>
+<p class="legend">Colores: <b class="m">azul = masculino (le / un)</b> · <b class="f">rosa = femenino (la / une)</b>. Tocá cualquier palabra para escucharla.</p></div>
+<div id="vocList"></div>
+</section>
+
+<!-- MODELO -->
+<section id="mod" class="hide">
+<div class="card"><h2>Estructura de la respuesta</h2>
+<ol><li><b>Dónde vivís</b>: ciudad, barrio, tipo de vivienda.</li><li><b>Describí la vivienda</b>: tamaño, piso, habitaciones, qué hay en cada una.</li><li><b>Lo que te gusta del barrio</b> + <i>parce que…</i></li><li><b>Lo que no te gusta</b> + <i>parce que…</i></li><li><b>Cierre</b>: en general, ¿estás contento? ¿te gustaría mudarte?</li></ol>
+<div class="tip">Usá conectores para sumar puntos: <span class="say">d'abord</span>, <span class="say">ensuite</span>, <span class="say">par contre</span>, <span class="say">en plus</span>, <span class="say">parce que</span>, <span class="say">donc</span>, <span class="say">enfin</span>. Y alguna estructura de la unidad: <span class="say">c'est la pièce où je travaille</span> (relativo où), <span class="say">il y a beaucoup de commerces</span> (cantidad + de), <span class="say">il n'y a pas de parc</span> (negación + de).</div></div>
+<div class="card model"><h2>Respuesta modelo (A2) <small style="font-size:13px;color:#5f7b77">tocá cada frase para escucharla</small></h2>
+<p><span class="tag">1</span><span class="say">J'habite à Buenos Aires, dans le quartier de Palermo.</span> <span class="say">J'habite dans un appartement au troisième étage d'un immeuble ancien.</span></p>
+<p><span class="tag">2</span><span class="say">Mon appartement n'est pas très grand, mais il est lumineux et confortable.</span> <span class="say">Il y a deux chambres, un salon, une cuisine et une salle de bains.</span> <span class="say">Dans le salon, il y a un canapé, une table et beaucoup d'étagères avec mes livres.</span> <span class="say">Ma chambre, c'est la pièce où je travaille et où je dors.</span> <span class="say">J'ai aussi un petit balcon avec des plantes.</span></p>
+<p><span class="tag">3</span><span class="say">J'aime beaucoup mon quartier parce qu'il est animé et bien desservi :</span> <span class="say">il y a une station de métro à cinq minutes à pied.</span> <span class="say">En plus, il y a beaucoup de commerces, de cafés et un grand parc où je fais du sport le week-end.</span></p>
+<p><span class="tag">4</span><span class="say">Par contre, je n'aime pas le bruit la nuit, parce qu'il y a des bars près de chez moi.</span> <span class="say">Et les loyers sont très chers, donc c'est difficile de trouver un logement abordable.</span></p>
+<p><span class="tag">5</span><span class="say">En général, je suis content de vivre ici.</span> <span class="say">Mais plus tard, j'aimerais habiter dans une maison avec un jardin, dans un quartier plus calme.</span></p>
+<div class="tip">Cambiá los datos por los tuyos (o usá la pestaña <b>✍️ Mi respuesta</b>). Si sos mujer: <i>je suis contente</i>.</div></div>
+<div class="card"><h2>Frases comodín</h2><ul class="ph" id="phrases"></ul></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hide"><div class="card">
+<div class="seg" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px" id="qmodes"></div>
+<div class="stats"><span>✅ <b id="qOk">0</b></span><span>🔥 <b id="qStreak">0</b></span><span>🏆 <b id="qBest">0</b></span></div>
+<div id="qBox"></div></div></section>
+
+<!-- DÓNDE VA -->
+<section id="room" class="hide"><div class="card">
+<div class="prompt">¿En qué lugar de la casa va esto?</div>
+<div class="stats"><span>✅ <b id="rOk">0</b></span><span>❌ <b id="rBad">0</b></span></div>
+<div id="rBox"></div></div></section>
+
+<!-- TARJETAS -->
+<section id="flash" class="hide"><div class="card">
+<label class="f">Categoría</label><select id="fCat"></select>
+<div class="flip" id="fl"><div class="in"><div class="fa" id="fA"></div><div class="fb" id="fB"></div></div></div>
+<div class="row2"><button class="btn sec" id="fNo">😕 Repasar</button><button class="btn" id="fYes">😎 La sabía</button></div>
+<p class="legend" style="text-align:center">Tocá la tarjeta para darla vuelta. Quedan <b id="fLeft"></b> en esta vuelta.</p></div></section>
+
+<!-- MI RESPUESTA -->
+<section id="build" class="hide"><div class="card"><h2>Armá tu respuesta</h2>
+<p class="legend">Elegí las opciones y se arma un texto correcto que podés escuchar y copiar para practicarlo en voz alta.</p>
+<div class="row2"><div><label class="f">Ciudad</label><input type="text" id="bCity" value="Buenos Aires"></div><div><label class="f">Barrio (opcional)</label><input type="text" id="bHood" placeholder="Palermo"></div></div>
+<div class="row2"><div><label class="f">Vivienda</label><select id="bType"></select></div><div><label class="f">Piso</label><select id="bFloor"></select></div></div>
+<div class="row2"><div><label class="f">Tamaño</label><select id="bSize"></select></div><div><label class="f">Género (para los adjetivos)</label><select id="bGen"><option value="m">masculino</option><option value="f">femenino</option></select></div></div>
+<label class="f">Cómo es (marcá varios)</label><div class="chips" id="bAdj"></div>
+<label class="f">Habitaciones que tiene</label><div class="chips" id="bRooms"></div>
+<label class="f">Lo que te gusta del barrio</label><div class="chips" id="bLike"></div>
+<label class="f">Lo que no te gusta</label><div class="chips" id="bDis"></div>
+<label class="f">Cierre</label><select id="bEnd"></select>
+<button class="btn" id="bGo">✨ Generar texto</button>
+<div id="out" class="hide"></div>
+<div class="row2 hide" id="bActs"><button class="btn sec" id="bSpeak">🔊 Escuchar</button><button class="btn sec" id="bCopy">📋 Copiar</button></div>
+</div></section>
+</main>
+<script>
+/* ===== Vocabulario: [francés con artículo, español, emoji, género m/f/n] ===== */
+const VOC={
+ '🏢 Tipos de vivienda':[["un appartement","un departamento","🏢","m"],["une maison","una casa","🏠","f"],["un studio","un monoambiente","🛏️","m"],["un immeuble","un edificio","🏬","m"],["une colocation","un departamento compartido","👥","f"],["une résidence universitaire","una residencia universitaria","🎓","f"],["un logement","una vivienda","🔑","m"],["le loyer","el alquiler (precio)","💸","m"],["le propriétaire","el dueño","🧑‍💼","m"],["le locataire","el inquilino","🙋","m"],["les voisins","los vecinos","👋","n"]],
+ '🪜 Pisos y partes':[["le rez-de-chaussée","la planta baja","⬇️","m"],["le premier étage","el primer piso","1️⃣","m"],["le troisième étage","el tercer piso","3️⃣","m"],["l'ascenseur","el ascensor","🛗","m"],["l'escalier","la escalera","🪜","m"],["la porte","la puerta","🚪","f"],["la fenêtre","la ventana","🪟","f"],["le mur","la pared","🧱","m"],["le toit","el techo (exterior)","🏚️","m"],["les clés","las llaves","🗝️","n"]],
+ '🚪 Las habitaciones':[["la cuisine","la cocina","🍳","f"],["le salon","el living","🛋️","m"],["la salle à manger","el comedor","🍽️","f"],["la chambre","el dormitorio","🛏️","f"],["la salle de bains","el baño (con ducha)","🛁","f"],["les toilettes","el inodoro / el toilette","🚽","n"],["le bureau","el escritorio / estudio","💻","m"],["l'entrée","la entrada","🚪","f"],["le couloir","el pasillo","↔️","m"],["le balcon","el balcón","🌇","m"],["la terrasse","la terraza","☀️","f"],["le jardin","el jardín","🌳","m"],["le garage","el garaje","🚗","m"],["la cave","el sótano / la baulera","📦","f"],["la buanderie","el lavadero","🧺","f"],["une pièce","un ambiente","🔲","f"]],
+ '🛋️ Muebles y objetos':[["un lit","una cama","🛏️","m"],["une armoire","un ropero","🚪","f"],["un canapé","un sillón / sofá","🛋️","m"],["un fauteuil","un sillón individual","💺","m"],["une table","una mesa","🍽️","f"],["une chaise","una silla","🪑","f"],["un bureau","un escritorio (mueble)","🖥️","m"],["une étagère","un estante","📚","f"],["une lampe","una lámpara","💡","f"],["un tapis","una alfombra","🟫","m"],["des rideaux","unas cortinas","🎭","n"],["un miroir","un espejo","🪞","m"],["une télévision","un televisor","📺","f"],["un oreiller","una almohada","☁️","m"],["une plante","una planta","🪴","f"]],
+ '🍳 Cocina y baño':[["un frigo","una heladera","🧊","m"],["un four","un horno","🔥","m"],["un micro-ondes","un microondas","📟","m"],["une cuisinière","una cocina (artefacto)","🍲","f"],["un évier","una pileta de cocina","🚰","m"],["un lave-vaisselle","un lavavajillas","🍽️","m"],["une machine à laver","un lavarropas","🌀","f"],["une douche","una ducha","🚿","f"],["une baignoire","una bañera","🛁","f"],["un lavabo","un lavatorio","🚰","m"],["une serviette","una toalla","🧻","f"]],
+ '✨ Para describir la vivienda':[["grand / grande","grande","📏","n"],["petit / petite","chico","🤏","n"],["spacieux / spacieuse","amplio","↔️","n"],["lumineux / lumineuse","luminoso","☀️","n"],["sombre","oscuro","🌑","n"],["calme","tranquilo","😌","n"],["bruyant / bruyante","ruidoso","🔊","n"],["moderne","moderno","✨","n"],["ancien / ancienne","antiguo","🏛️","n"],["neuf / neuve","nuevo (a estrenar)","🆕","n"],["confortable","cómodo","🛋️","n"],["meublé / meublée","amueblado","🪑","n"],["bien équipé(e)","bien equipado","🔧","n"],["cher / chère","caro","💸","n"],["abordable","accesible (precio)","👍","n"]],
+ '🏙️ Lugares del barrio':[["un supermarché","un supermercado","🛒","m"],["une boulangerie","una panadería","🥖","f"],["une pharmacie","una farmacia","💊","f"],["un parc","un parque","🌳","m"],["un café","un café / bar","☕","m"],["un restaurant","un restaurante","🍝","m"],["des commerces","negocios / comercios","🏪","n"],["un arrêt de bus","una parada de colectivo","🚏","m"],["une station de métro","una estación de subte","🚇","f"],["une gare","una estación de tren","🚆","f"],["une école","una escuela","🏫","f"],["une bibliothèque","una biblioteca","📚","f"],["une salle de sport","un gimnasio","🏋️","f"],["un marché","un mercado / feria","🧺","m"],["une place","una plaza","⛲","f"],["un hôpital","un hospital","🏥","m"]],
+ '🌆 Para describir el barrio':[["animé / animée","con vida, animado","🎉","n"],["tranquille","tranquilo","😴","n"],["sûr / sûre","seguro","🛡️","n"],["dangereux / dangereuse","peligroso","⚠️","n"],["bien desservi","bien conectado (transporte)","🚌","n"],["mal desservi","mal conectado","🚫","n"],["vert / verte","verde (con árboles)","🌿","n"],["propre","limpio","🧼","n"],["sale","sucio","🗑️","n"],["central / centrale","céntrico","🎯","n"],["le bruit","el ruido","📢","m"],["la circulation","el tránsito","🚗","f"],["la pollution","la contaminación","🏭","f"],["l'insécurité","la inseguridad","🚨","f"]],
+ '📍 Ubicación':[["près de","cerca de","📍","n"],["loin de","lejos de","🗺️","n"],["à côté de","al lado de","↔️","n"],["en face de","enfrente de","🔄","n"],["au centre-ville","en el centro","🏙️","n"],["en banlieue","en las afueras / el conurbano","🏘️","n"],["à la campagne","en el campo","🌾","n"],["à cinq minutes à pied","a cinco minutos caminando","🚶","n"],["en bus","en colectivo","🚌","n"],["en voiture","en auto","🚗","n"]],
+ '💬 Gustos y opinión':[["j'aime / j'adore","me gusta / me encanta","❤️","n"],["je n'aime pas / je déteste","no me gusta / odio","💔","n"],["ce qui me plaît, c'est…","lo que me gusta es…","😊","n"],["ce qui me dérange, c'est…","lo que me molesta es…","😤","n"],["l'avantage, c'est que…","la ventaja es que…","➕","n"],["l'inconvénient, c'est que…","la desventaja es que…","➖","n"],["parce que / car","porque","❓","n"],["donc","entonces / por lo tanto","➡️","n"],["par contre","en cambio","⚖️","n"],["en plus","además","➕","n"],["j'aimerais…","me gustaría…","🌟","n"]],
+};
+const ALL=[];for(const [c,ws] of Object.entries(VOC))for(const w of ws)ALL.push({fr:w[0],es:w[1],e:w[2],g:w[3],c});
+const PHRASES=["J'habite dans un appartement de trois pièces.","J'habite au deuxième étage, sans ascenseur.","C'est un logement petit mais très bien situé.","Dans ma chambre, il y a un lit, une armoire et un bureau.","La cuisine est petite mais bien équipée.","Il y a beaucoup de lumière parce que les fenêtres sont grandes.","Mon quartier est bien desservi : il y a un arrêt de bus en face de chez moi.","Ce qui me plaît, c'est qu'il y a beaucoup de commerces.","Ce qui me dérange, c'est le bruit de la circulation.","Il n'y a pas de parc près de chez moi.","L'inconvénient, c'est que le loyer est cher.","Je vais à pied à la boulangerie.","Plus tard, j'aimerais habiter à la campagne."];
+/* ===== Voz y sonido ===== */
+let voices=[];function lv(){try{voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('fr')).sort((a,b)=>(b.lang==='fr-FR')-(a.lang==='fr-FR')||(/natural|online|google/i.test(b.name))-(/natural|online|google/i.test(a.name)));document.getElementById('warn').style.display=voices.length?'none':'block'}catch(e){}}
+try{lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+function speak(t,el){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,'').replace(/ \/ /g,', ').replace(/\(e\)/g,''));u.lang='fr-FR';if(voices[0])u.voice=voices[0];u.rate=.9;
+ document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));if(el){el.classList.add('playing');u.onend=()=>el.classList.remove('playing')}speechSynthesis.speak(u)}catch(e){}}
+let AC;function tone(f,t,d,ty='triangle',v=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}catch(e){}}
+const okS=n=>{const b=523*Math.pow(2,Math.min(n,12)/12);tone(b,0,.12);tone(b*1.5,.08,.2);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
+const badS=()=>{tone(170,0,.25,'sawtooth',.1);try{navigator.vibrate&&navigator.vibrate([50,40,50])}catch(e){}};
+document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s)speak(s.textContent,s);const w=e.target.closest('.w');if(w)speak(w.dataset.fr,w)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ===== Pestañas ===== */
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.t));scrollTo(0,0);if(b.dataset.t==='quiz'&&!qCur)qNext();if(b.dataset.t==='room'&&!rCur)rNext();if(b.dataset.t==='flash'&&!fDeck.length)fStart()};
+/* ===== Vocabulario ===== */
+document.getElementById('vocList').innerHTML=Object.entries(VOC).map(([c,ws])=>`<div class="card"><h2>${c}</h2><div class="words">${ws.map(w=>`<div class="w" data-fr="${esc(w[0])}"><span class="e">${w[2]}</span><div><div class="fr ${w[3]}">${esc(w[0])}</div><div class="es">${esc(w[1])}</div></div></div>`).join('')}</div></div>`).join('');
+document.getElementById('phrases').innerHTML=PHRASES.map(p=>`<li><span class="say">${esc(p)}</span></li>`).join('');
+/* ===== Quiz ===== */
+const QM=[['emoji','🖼️ Emoji → francés'],['es','🇦🇷 Español → francés'],['fr','🇫🇷 Francés → español'],['gen','⚧ ¿le o la?']];let qMode='emoji',qCur=null,qS=LS.g('mm_quiz',{ok:0,st:0,best:0});
+document.getElementById('qmodes').innerHTML=QM.map(([k,n])=>`<button class="opt" style="font-size:13px;padding:7px 10px" data-m="${k}">${n}</button>`).join('');
+document.getElementById('qmodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;qMark();qNext()};
+function qMark(){document.querySelectorAll('#qmodes button').forEach(b=>b.style.borderColor=b.dataset.m===qMode?'var(--teal)':'')}qMark();
+function qStats(){qOk.textContent=qS.ok;qStreak.textContent=qS.st;qBest.textContent=qS.best;LS.s('mm_quiz',qS)}qStats();
+const nouns=()=>ALL.filter(w=>w.g==='m'||w.g==='f');
+function qNext(){const box=document.getElementById('qBox');let pool=qMode==='gen'?nouns():ALL,w=pick(pool),opts,ans,prompt,big;
+ if(qMode==='gen'){const bare=w.fr.replace(/^(un |une |le |la |l')/,'');ans=w.g==='m'?'le / un':'la / une';opts=['le / un','la / une'];big=w.e;prompt=`<b style="font-size:24px">${esc(bare)}</b><br><small>${esc(w.es)}</small>`}
+ else{const same=ALL.filter(x=>x!==w&&x.c===w.c&&x.e!==w.e),others=shuffle(same).slice(0,3);if(others.length<3)others.push(...shuffle(ALL.filter(x=>x!==w&&x.e!==w.e&&!others.includes(x))).slice(0,3-others.length));
+  if(qMode==='fr'){ans=w.es;opts=shuffle([w,...others]).map(x=>x.es);prompt=`<b style="font-size:24px">${esc(w.fr)}</b>`;big=''}
+  else{ans=w.fr;opts=shuffle([w,...others]).map(x=>x.fr);prompt=qMode==='es'?`<b style="font-size:22px">${esc(w.es)}</b>`:'';big=qMode==='emoji'?w.e:''}}
+ qCur={w,ans};box.innerHTML=`${big?`<div class="big">${big}</div>`:''}<div class="prompt">${prompt}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fbk" id="qF"></div>`;
+ if(qMode==='fr')speak(w.fr);
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qAns(b))}
+function qAns(b){if(qCur.done)return;qCur.done=true;const ok=b.dataset.o===qCur.ans;document.querySelectorAll('#qBox .opt').forEach(x=>x.classList.add(x.dataset.o===qCur.ans?'ok':x===b?'bad':'dim'));
+ if(ok){qS.ok++;qS.st++;qS.best=Math.max(qS.best,qS.st);okS(qS.st)}else{qS.st=0;badS()}qStats();
+ const w=qCur.w;document.getElementById('qF').innerHTML=`${ok?(qS.st>=5?'🔥 ¡Racha de '+qS.st+'!':'✅ ¡Bien!'):'❌'} <span class="say">${esc(w.fr)}</span> = ${esc(w.es)}`;speak(w.fr);setTimeout(qNext,ok?1300:2600)}
+/* ===== ¿Dónde va? ===== */
+const ROOMS={'la cuisine 🍳':["un frigo","un four","un micro-ondes","une cuisinière","un évier","un lave-vaisselle"],'la salle de bains 🛁':["une douche","une baignoire","un lavabo","une serviette","un miroir"],'la chambre 🛏️':["un lit","une armoire","un oreiller"],'le salon 🛋️':["un canapé","un fauteuil","une télévision","un tapis"],'la buanderie 🧺':["une machine à laver"],'la salle à manger 🍽️':["une table","une chaise"]};
+const RITEMS=[];for(const [r,its] of Object.entries(ROOMS))for(const i of its)RITEMS.push({i,r});let rCur=null,rS={ok:0,bad:0};
+function rNext(){const it=pick(RITEMS),w=ALL.find(x=>x.fr===it.i);const opts=shuffle([it.r,...shuffle(Object.keys(ROOMS).filter(r=>r!==it.r)).slice(0,3)]);rCur={it,w};
+ document.getElementById('rBox').innerHTML=`<div class="big">${w?w.e:'❓'}</div><div class="prompt"><span class="say">${esc(it.i)}</span><br><small>${w?esc(w.es):''}</small></div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fbk" id="rF"></div>`;
+ document.querySelectorAll('#rBox .opt').forEach(b=>b.onclick=()=>rAns(b))}
+function rAns(b){if(rCur.done)return;rCur.done=true;const ok=b.dataset.o===rCur.it.r;document.querySelectorAll('#rBox .opt').forEach(x=>x.classList.add(x.dataset.o===rCur.it.r?'ok':x===b?'bad':'dim'));
+ ok?(rS.ok++,okS(rS.ok%12)):(rS.bad++,badS());rOk.textContent=rS.ok;rBad.textContent=rS.bad;const room=rCur.it.r.replace(/ \S+$/,'');
+ const sent=`Il y a ${rCur.it.i} dans ${room}.`;document.getElementById('rF').innerHTML=`<span class="say">${esc(sent)}</span>`;speak(sent);setTimeout(rNext,ok?1600:2800)}
+/* ===== Tarjetas ===== */
+const fCat=document.getElementById('fCat');fCat.innerHTML='<option value="">Todas</option>'+Object.keys(VOC).map(c=>`<option>${c}</option>`).join('');
+let fDeck=[],fCurW=null;function fStart(){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));fShow()}fCat.onchange=fStart;
+function fShow(){const fl=document.getElementById('fl');fl.classList.remove('on');if(!fDeck.length){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));tone(523,0,.15);tone(784,.12,.3)}
+ fCurW=fDeck[0];document.getElementById('fA').innerHTML=`<div style="font-size:64px">${fCurW.e}</div><div style="font-size:20px;font-weight:700">${esc(fCurW.es)}</div><div class="legend">¿Cómo se dice?</div>`;
+ document.getElementById('fB').innerHTML=`<div class="fr ${fCurW.g}">${esc(fCurW.fr)}</div><div class="legend">${esc(fCurW.es)}</div>`;document.getElementById('fLeft').textContent=fDeck.length}
+document.getElementById('fl').onclick=()=>{const fl=document.getElementById('fl');fl.classList.toggle('on');if(fl.classList.contains('on'))speak(fCurW.fr)};
+document.getElementById('fYes').onclick=()=>{fDeck.shift();okS(3);fShow()};
+document.getElementById('fNo').onclick=()=>{const w=fDeck.shift();fDeck.splice(Math.min(3,fDeck.length),0,w);badS();fShow()};
+/* ===== Mi respuesta ===== */
+const B={type:[["un appartement","un departamento"],["une maison","una casa"],["un studio","un monoambiente"],["une colocation","un depto compartido"],["une résidence universitaire","una residencia"]],
+ floor:[["","(no decir)"],["au rez-de-chaussée","planta baja"],["au premier étage","1.º piso"],["au deuxième étage","2.º piso"],["au troisième étage","3.º piso"],["au quatrième étage","4.º piso"],["au cinquième étage","5.º piso"],["au dixième étage","10.º piso"]],
+ size:[["petit","chico"],["assez grand","bastante grande"],["grand","grande"],["pas très grand","no muy grande"]],
+ adj:[["lumineux","lumineuse","luminoso"],["calme","calme","tranquilo"],["moderne","moderne","moderno"],["ancien","ancienne","antiguo"],["confortable","confortable","cómodo"],["bien équipé","bien équipée","bien equipado"],["un peu sombre","un peu sombre","algo oscuro"],["bruyant","bruyante","ruidoso"]],
+ rooms:[["une cuisine","cocina"],["un salon","living"],["deux chambres","2 dormitorios"],["une chambre","1 dormitorio"],["une salle de bains","baño"],["un bureau","estudio"],["un balcon","balcón"],["une terrasse","terraza"],["un jardin","jardín"]],
+ like:[["il est animé","es animado"],["il est calme","es tranquilo"],["il est bien desservi","buena conexión"],["il y a beaucoup de commerces","muchos negocios"],["il y a un grand parc","un parque grande"],["il y a des cafés et des restaurants","cafés y restaurantes"],["il est sûr","es seguro"],["il est près du centre-ville","cerca del centro"],["il y a une boulangerie en face de chez moi","panadería enfrente"]],
+ dis:[["le bruit la nuit","el ruido de noche"],["la circulation","el tránsito"],["les loyers chers","alquileres caros"],["l'insécurité","la inseguridad"],["le manque de parcs","faltan parques"],["la pollution","la contaminación"],["le manque de transports","poco transporte"],["les rues sales","calles sucias"]],
+ end:[["En général, je suis content(e) de vivre ici.","Estoy contento"],["Plus tard, j'aimerais habiter dans une maison avec un jardin.","Me gustaría una casa con jardín"],["J'aimerais déménager dans un quartier plus calme.","Mudarme a un barrio más tranquilo"],["Je ne veux pas déménager : c'est mon quartier préféré !","No me quiero mudar"]]};
+const sel=(id,arr)=>document.getElementById(id).innerHTML=arr.map((o,i)=>`<option value="${i}">${esc(o[0]||o[1])}${o[0]?' — '+esc(o[o.length-1]):''}</option>`).join('');
+sel('bType',B.type);sel('bFloor',B.floor);sel('bSize',B.size);sel('bEnd',B.end);document.getElementById('bFloor').value=3;document.getElementById('bSize').value=3;
+const chips=(id,arr,def)=>document.getElementById(id).innerHTML=arr.map((o,i)=>`<label><input type="checkbox" value="${i}" ${def.includes(i)?'checked':''}>${esc(o[o.length-1])}</label>`).join('');
+chips('bAdj',B.adj,[0,4]);chips('bRooms',B.rooms,[0,1,3,4,6]);chips('bLike',B.like,[0,2,3]);chips('bDis',B.dis,[0,2]);
+const ck=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>+i.value);
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1]}
+document.getElementById('bGo').onclick=()=>{const g=document.getElementById('bGen').value,city=document.getElementById('bCity').value.trim()||'Buenos Aires',hood=document.getElementById('bHood').value.trim();
+ const ti=+bType.value,t=B.type[ti][0],fem=t.startsWith('une'),bare=t.replace(/^une? /,''),fl=B.floor[+bFloor.value][0],sz=B.size[+bSize.value][0];
+ const own={m:fem?'Ma':'Mon',art:fem?'elle':'il'};const fa=x=>fem?x.replace(/^petit$/,'petite').replace(/grand$/,'grande'):x;
+ const adj=ck('bAdj').map(i=>fem?B.adj[i][1]:B.adj[i][0]),rooms=ck('bRooms').map(i=>B.rooms[i][0]),like=ck('bLike').map(i=>B.like[i][0]),dis=ck('bDis').map(i=>B.dis[i][0]);
+ let p=[];p.push(`J'habite à ${city}${hood?`, dans le quartier de ${hood}`:''}. J'habite dans ${t}${fl&&!/maison/.test(t)?' '+fl:''}.`);
+ let d=`${own.m==='Mon'&&/^[aeiouéh]/.test(bare)?'Mon':own.m} ${bare} ${/^pas/.test(sz)?"n'est":'est'} ${fa(sz)}`;if(adj.length)d+=(/pas très/.test(sz)?', mais '+own.art+' est ':', ')+list(adj);p.push(d+'.');
+ if(rooms.length)p.push(`Il y a ${list(rooms)}.`);
+ if(like.length)p.push(`J'aime beaucoup mon quartier parce qu'${list(like)}.`);
+ if(dis.length)p.push(`Par contre, ce qui me dérange, c'est ${list(dis)}.`);
+ p.push(B.end[+bEnd.value][0].replace('content(e)',g==='f'?'contente':'content'));
+ const txt=p.join(' ');const o=document.getElementById('out');o.textContent=txt;o.classList.remove('hide');bActs.classList.remove('hide');okS(6);
+ document.getElementById('bSpeak').onclick=()=>speak(txt);document.getElementById('bCopy').onclick=()=>{try{navigator.clipboard.writeText(txt);bCopy.textContent='✅ Copiado'}catch(e){}}};
+</script></body></html>
