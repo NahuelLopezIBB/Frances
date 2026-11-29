@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#B45309"><title>À la bibliothèque — interacción A2</title><style>
+:root{--teal:#B45309;--teal2:#92400E;--bg:#FFFBEB;--line:#F3DFB8;--m:#2563EB;--f:#DB2777;--ok:#16A34A;--bad:#DC2626;--y:#FACC15}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#13312e;line-height:1.45}
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
+header .t{max-width:760px;margin:0 auto;padding:12px 16px 6px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}header a{color:#ccfbf1;font-size:14px}
+.tabs{max-width:760px;margin:0 auto;display:flex;overflow-x:auto;gap:4px;padding:0 10px 8px}
+.tabs button{flex:none;border:0;border-radius:20px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;background:#ffffff22;color:#fff;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--teal)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{color:var(--teal);font-size:19px;margin:6px 0 10px}h3{font-size:15px;margin:14px 0 6px;color:var(--teal2)}
+.legend{font-size:13px;color:#4b6b67}.legend b.m{color:var(--m)}.legend b.f{color:var(--f)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.w{border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:8px;align-items:center;background:#fff;transition:background .15s}
+.w:hover,.w.playing{background:#FEF9C3}
+.w .e{font-size:24px;flex:none}.w .fr{font-weight:700}.w .es{font-size:12px;color:#5f7b77}
+.fr.m{color:var(--m)}.fr.f{color:var(--f)}.fr.n{color:#0f3f3a}
+.say{cursor:pointer;border-radius:4px;color:#1d4ed8}.say:hover,.say.playing{background:#FEF9C3}
+.say::after{content:" 🔊";font-size:11px;opacity:.45}
+ul.ph{padding-left:18px;margin:4px 0}ul.ph li{margin:4px 0}
+.model p{margin:8px 0}.model .tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--teal);border-radius:10px;padding:1px 8px;margin-right:6px;vertical-align:middle}
+.tip{background:#ECFEFF;border-left:4px solid var(--teal);padding:8px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+/* juegos */
+.stats{display:flex;gap:10px;justify-content:center;font-weight:800;margin:6px 0 10px}.stats span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+.big{font-size:84px;text-align:center;line-height:1.1;margin:6px 0}
+.prompt{text-align:center;font-size:18px;font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:9px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--line);color:#13312e}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{background:#DCFCE7;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}.opt.bad{background:#FEE2E2;border-color:var(--bad);box-shadow:0 4px 0 var(--bad)}.opt.dim{opacity:.45}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:var(--teal);box-shadow:0 4px 0 var(--teal2);cursor:pointer;margin-top:12px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal2)}
+.btn.sec{background:#fff;color:var(--teal);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.fbk{text-align:center;font-weight:800;min-height:26px;margin-top:10px}
+.flip{perspective:900px;height:230px;margin:10px 0;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip .fb{transform:rotateY(180deg);background:#F0FDFA}
+.flip .fr{font-size:28px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select,input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+label.f{display:block;font-size:13px;font-weight:700;color:#4b6b67;margin:10px 0 3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.chips input{display:none}.chips label:has(input:checked){background:var(--teal);color:#fff;border-color:var(--teal)}
+#out{white-space:pre-wrap;font-size:16px;background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:14px;margin-top:12px}
+.hide{display:none}
+.warn{background:#FEF9C3;border:1px solid #EAB308;padding:8px 12px;border-radius:10px;font-size:13px;margin:10px 0;display:none}
+
+.tok{display:inline-block;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 11px;margin:4px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--line)}.tok.used{opacity:.25;pointer-events:none}
+#oAns{min-height:56px;border:2px dashed var(--teal);border-radius:14px;padding:6px;margin:10px 0;background:#fff}
+
+.bubble{background:#fff;border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:17px;font-weight:600;margin:8px 0}.bubble.me{border-radius:16px 16px 4px 16px;background:#FEF3C7}
+.blur{filter:blur(6px);user-select:none}
+</style></head><body>
+<header><div class="t"><h1>🏛️ À la bibliothèque</h1><a href="index.html">← Inicio</a></div>
+<div class="tabs" id="tabs"><button data-t="voc" class="on">📖 Vocabulario</button><button data-t="mod">📝 Modelo</button><button data-t="sim">🎭 Simulación</button><button data-t="ear">👂 Comprensión</button><button data-t="quiz">🎯 Quiz</button><button data-t="order">🧩 Ordená</button><button data-t="flash">🃏 Tarjetas</button><button data-t="build">✍️ Mi guion</button></div></header>
+<main>
+<div class="warn" id="warn">No hay voz francesa en este navegador: no se va a escuchar la pronunciación.</div>
+
+<section id="voc">
+<div class="card"><h2>La consigna</h2>
+<p><span class="say">Vous vivez en France. Vous voulez vous inscrire à la bibliothèque de votre quartier. Vous demandez des renseignements au responsable de la bibliothèque sur les horaires, les prix et le choix des livres.</span></p>
+<p class="legend">Vivís en Francia y te querés inscribir en la biblioteca del barrio. Le pedís información al responsable sobre <b>horarios</b>, <b>precios</b> y <b>libros disponibles</b>. El examinador hace de responsable.</p>
+<div class="tip">Es una <b>interacción</b>: vos hacés las preguntas. Usá siempre <b>vous</b>, saludá y despedite, y reaccioná a lo que te dicen (<span class="say">Ah, d'accord !</span>, <span class="say">Très bien.</span>, <span class="say">C'est parfait.</span>).</div>
+<p class="legend">Colores: <b class="m">azul = masculino (le / un)</b> · <b class="f">rosa = femenino (la / une)</b>. Tocá cualquier palabra para escucharla.</p></div>
+<div id="vocList"></div>
+</section>
+
+<section id="mod" class="hide">
+<div class="card"><h2>Estructura de la interacción</h2>
+<ol><li><b>Saludar y presentarte:</b> <span class="say">Bonjour madame. Je viens d'arriver dans le quartier et je voudrais m'inscrire à la bibliothèque.</span></li>
+<li><b>Inscripción:</b> <span class="say">Qu'est-ce qu'il faut pour s'inscrire ?</span></li>
+<li><b>Horarios:</b> <span class="say">Quels sont vos horaires d'ouverture ?</span></li>
+<li><b>Precios:</b> <span class="say">Combien coûte l'inscription ? Il y a un tarif réduit ?</span></li>
+<li><b>Libros:</b> <span class="say">Quels genres de livres est-ce que vous avez ?</span> <span class="say">Combien de livres est-ce qu'on peut emprunter ?</span></li>
+<li><b>Cerrar:</b> <span class="say">Merci beaucoup pour ces renseignements. Bonne journée !</span></li></ol>
+<div class="tip">Para sumar puntos variá las preguntas: <b>est-ce que</b> (<span class="say">Est-ce que vous avez des BD ?</span>), <b>inversión</b> (<span class="say">Avez-vous des livres en espagnol ?</span>, <span class="say">Peut-on réserver un livre ?</span>), <b>conditionnel</b> (<span class="say">Je voudrais savoir…</span>, <span class="say">Pourriez-vous m'expliquer… ?</span>) y el pronombre <b>en</b> (<span class="say">On peut en emprunter combien ?</span>).</div></div>
+<div class="card model"><h2>Diálogo modelo 🎭 <small style="font-size:13px;color:#7a6a55">tocá cada frase</small></h2>
+<p><b>Vous :</b> <span class="say">Bonjour madame !</span></p>
+<p><b>La responsable :</b> <span class="say">Bonjour monsieur, je peux vous aider ?</span></p>
+<p><b>Vous :</b> <span class="say">Oui, je viens d'arriver dans le quartier et je voudrais m'inscrire à la bibliothèque. Qu'est-ce qu'il faut pour s'inscrire ?</span></p>
+<p><b>La responsable :</b> <span class="say">Il faut remplir ce formulaire et apporter une pièce d'identité et un justificatif de domicile.</span></p>
+<p><b>Vous :</b> <span class="say">D'accord. Et combien coûte l'inscription ?</span></p>
+<p><b>La responsable :</b> <span class="say">C'est quinze euros par an. Pour les étudiants et les moins de dix-huit ans, c'est gratuit.</span></p>
+<p><b>Vous :</b> <span class="say">Ah, très bien ! Je suis étudiant. Quels sont vos horaires ?</span></p>
+<p><b>La responsable :</b> <span class="say">Nous sommes ouverts du mardi au samedi, de dix heures à dix-huit heures, et le mercredi jusqu'à vingt heures. Le dimanche et le lundi, c'est fermé.</span></p>
+<p><b>Vous :</b> <span class="say">Et combien de livres est-ce qu'on peut emprunter ?</span></p>
+<p><b>La responsable :</b> <span class="say">Vous pouvez emprunter cinq livres pour trois semaines. Vous pouvez aussi prolonger le prêt sur internet.</span></p>
+<p><b>Vous :</b> <span class="say">Parfait. J'aime beaucoup la science-fiction. Avez-vous des livres en espagnol ou en anglais ?</span></p>
+<p><b>La responsable :</b> <span class="say">Oui, nous avons un rayon de livres en langues étrangères, au premier étage. Et il y a aussi des livres numériques.</span></p>
+<p><b>Vous :</b> <span class="say">Génial ! Est-ce qu'on peut réserver un livre s'il n'est pas disponible ?</span></p>
+<p><b>La responsable :</b> <span class="say">Oui, bien sûr, à l'accueil ou sur notre site.</span></p>
+<p><b>Vous :</b> <span class="say">Merci beaucoup pour ces renseignements. Je remplis le formulaire tout de suite. Au revoir, bonne journée !</span></p>
+<div class="tip">Si sos mujer: <i>je suis étudiante</i>. Al responsable le decís <b>madame</b> o <b>monsieur</b> según quién sea el examinador.</div></div>
+<div class="card"><h2>Frases comodín</h2><ul class="ph" id="phrases"></ul></div>
+</section>
+
+<section id="sim" class="hide"><div class="card">
+<div class="prompt">El responsable te habla: escuchalo, respondé en voz alta y después mirá ideas de respuesta</div>
+<div id="sBox"></div></div></section>
+
+<section id="ear" class="hide"><div class="card">
+<div class="prompt">Escuchá la información y respondé</div>
+<p class="legend" style="text-align:center">Los datos cambian cada vez: ideal para practicar números, días y horas.</p>
+<div class="stats"><span>✅ <b id="eOk">0</b></span><span>❌ <b id="eBad">0</b></span></div>
+<div id="eBox"></div></div></section>
+
+<section id="quiz" class="hide"><div class="card">
+<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px" id="qmodes"></div>
+<label style="display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0 2px;cursor:pointer"><input type="checkbox" id="qThink" style="width:20px;height:20px;accent-color:var(--teal)"> 🙈 Pensar primero (ocultar opciones)</label>
+<div class="stats"><span>✅ <b id="qOk">0</b></span><span>🔥 <b id="qStreak">0</b></span><span>🏆 <b id="qBest">0</b></span></div>
+<div id="qBox"></div></div></section>
+
+<section id="order" class="hide"><div class="card">
+<div class="prompt">Tocá las palabras en orden para armar la frase</div>
+<div class="stats"><span>✅ <b id="oOk">0</b></span><span>❌ <b id="oBad">0</b></span></div>
+<div class="legend" id="oEs" style="text-align:center;font-size:15px"></div>
+<div id="oAns"></div><div id="oToks" style="text-align:center"></div>
+<div class="row2"><button class="btn sec" id="oUndo">↩ Borrar</button><button class="btn" id="oCheck">Comprobar</button></div>
+<div class="fbk" id="oF"></div></div></section>
+
+<section id="flash" class="hide"><div class="card">
+<label class="f">Categoría</label><select id="fCat"></select>
+<div class="flip" id="fl"><div class="in"><div class="fa" id="fA"></div><div class="fb" id="fB"></div></div></div>
+<div class="row2"><button class="btn sec" id="fNo">😕 Repasar</button><button class="btn" id="fYes">😎 La sabía</button></div>
+<p class="legend" style="text-align:center">Tocá la tarjeta para darla vuelta. Quedan <b id="fLeft"></b> en esta vuelta.</p></div></section>
+
+<section id="build" class="hide"><div class="card"><h2>Armá tu guion</h2>
+<p class="legend">Elegí qué querés preguntar y se arma tu parte de la conversación, en orden, para practicarla en voz alta.</p>
+<div class="row2"><div><label class="f">El responsable es…</label><select id="bWho"><option value="madame">una mujer (madame)</option><option value="monsieur">un hombre (monsieur)</option></select></div><div><label class="f">Tu género</label><select id="bGen"><option value="m">masculino</option><option value="f">femenino</option></select></div></div>
+<label class="f">Presentación</label><select id="bIntro"></select>
+<label class="f">Inscripción</label><div class="chips" id="bIns"></div>
+<label class="f">Horarios</label><div class="chips" id="bHor"></div>
+<label class="f">Precios</label><div class="chips" id="bPri"></div>
+<label class="f">Libros y servicios</label><div class="chips" id="bLiv"></div>
+<button class="btn" id="bGo">✨ Generar guion</button>
+<div id="out" class="hide"></div>
+<div class="row2 hide" id="bActs"><button class="btn sec" id="bSpeak">🔊 Escuchar</button><button class="btn sec" id="bCopy">📋 Copiar</button></div>
+</div></section>
+</main>
+<script>
+const VOC={
+ '🪪 La inscripción':[["s'inscrire","inscribirse","✍️","n"],["l'inscription","la inscripción","📝","f"],["une carte de bibliothèque","un carnet de biblioteca","🪪","f"],["un abonnement","una suscripción / un abono","🔁","m"],["un formulaire","un formulario","📄","m"],["remplir un formulaire","completar un formulario","🖊️","n"],["une pièce d'identité","un documento de identidad","🆔","f"],["un justificatif de domicile","un comprobante de domicilio","🏠","m"],["une photo d'identité","una foto carnet","📸","f"],["une adresse e-mail","un correo electrónico","📧","f"],["un adhérent","un socio","🙋","m"],["valable un an","válido por un año","📅","n"]],
+ '🕘 Los horarios':[["les horaires","los horarios","🕘","n"],["les horaires d'ouverture","el horario de atención","🔓","n"],["ouvert / ouverte","abierto","🟢","n"],["fermé / fermée","cerrado","🔴","n"],["du mardi au samedi","de martes a sábado","📆","n"],["de dix heures à dix-huit heures","de 10 a 18","🕙","n"],["jusqu'à vingt heures","hasta las 20","🕗","n"],["le matin","la mañana","🌅","m"],["l'après-midi","la tarde","☀️","m"],["en semaine","entre semana","🗓️","n"],["le week-end","el fin de semana","🎉","m"],["les jours fériés","los feriados","🎌","n"],["pendant les vacances","durante las vacaciones","🏖️","n"]],
+ '💶 Los precios':[["Combien ça coûte ?","¿Cuánto cuesta?","💶","n"],["le prix","el precio","🏷️","m"],["le tarif","la tarifa","💳","m"],["le tarif réduit","la tarifa reducida","⬇️","m"],["gratuit / gratuite","gratis","🆓","n"],["payant / payante","pago (no gratis)","💰","n"],["par an","por año","📅","n"],["par mois","por mes","🗓️","n"],["pour les étudiants","para los estudiantes","🎓","n"],["pour les moins de 18 ans","para los menores de 18","🧒","n"],["une carte d'étudiant","una credencial de estudiante","🪪","f"],["payer par carte / en espèces","pagar con tarjeta / en efectivo","💳","n"],["une amende","una multa","⚠️","f"]],
+ '📚 El préstamo':[["emprunter","pedir prestado","📥","n"],["rendre","devolver","📤","n"],["un prêt","un préstamo","🔄","m"],["la durée du prêt","la duración del préstamo","⏳","f"],["pour trois semaines","por tres semanas","3️⃣","n"],["prolonger","renovar / extender","➕","n"],["réserver","reservar","📌","n"],["disponible","disponible","✅","n"],["emprunté","prestado (no disponible)","❌","n"],["en retard","atrasado","⌛","n"],["la boîte de retour","el buzón de devolución","📮","f"],["l'accueil","la recepción","🛎️","m"],["le / la bibliothécaire","el / la bibliotecario/a","👩‍💼","n"],["le / la responsable","el / la responsable","🧑‍💼","n"]],
+ '📖 Qué hay en la biblioteca':[["le choix","la variedad / la elección","🔎","m"],["les romans","las novelas","📗","n"],["les BD","los cómics","💬","n"],["les mangas","los mangas","🎌","n"],["les magazines","las revistas","📰","n"],["les journaux","los diarios","🗞️","n"],["les livres audio","los audiolibros","🎧","n"],["les livres numériques","los libros digitales","💾","n"],["les DVD","los DVD","📀","n"],["les livres en langue étrangère","los libros en idioma extranjero","🌍","n"],["les livres en espagnol","los libros en español","🇪🇸","n"],["le rayon","la sección / la estantería","🗄️","m"],["la section jeunesse","la sección infantil","🧸","f"],["le catalogue en ligne","el catálogo en línea","💻","m"],["la salle de lecture","la sala de lectura","🪑","f"],["les ordinateurs","las computadoras","🖥️","n"],["le wifi","el wifi","📶","m"],["une photocopieuse","una fotocopiadora","🖨️","f"],["un club de lecture","un club de lectura","👥","m"],["des ateliers","talleres","🎨","n"]],
+ '🙋 Preguntar con cortesía':[["Bonjour madame / monsieur","Buen día señora / señor","👋","n"],["Excusez-moi…","Disculpe…","🙏","n"],["Je voudrais des renseignements.","Quisiera información.","ℹ️","n"],["Je voudrais m'inscrire.","Quisiera inscribirme.","✍️","n"],["Je voudrais savoir…","Quisiera saber…","🤔","n"],["Pourriez-vous m'expliquer… ?","¿Podría explicarme…?","🗣️","n"],["Qu'est-ce qu'il faut pour… ?","¿Qué hace falta para…?","📋","n"],["Est-ce qu'il y a… ?","¿Hay…?","❓","n"],["Est-ce qu'on peut… ?","¿Se puede…?","❔","n"],["Vous pouvez répéter, s'il vous plaît ?","¿Puede repetir, por favor?","🔁","n"],["Ah, d'accord !","¡Ah, de acuerdo!","👌","n"],["C'est parfait.","Es perfecto.","💯","n"],["Merci pour ces renseignements.","Gracias por la información.","🙏","n"],["Bonne journée !","¡Que tenga un buen día!","🌞","n"]],
+};
+const ALL=[];for(const [c,ws] of Object.entries(VOC))for(const w of ws)ALL.push({fr:w[0],es:w[1],e:w[2],g:w[3],c});
+const PHRASES=["Je viens d'arriver dans le quartier.","Je voudrais m'inscrire à la bibliothèque, s'il vous plaît.","Qu'est-ce qu'il faut apporter pour s'inscrire ?","Est-ce que vous êtes ouverts le dimanche ?","Vous fermez à quelle heure le samedi ?","Est-ce qu'il y a un tarif réduit pour les étudiants ?","Combien de livres est-ce qu'on peut emprunter ?","On peut les garder combien de temps ?","Est-ce qu'on peut prolonger le prêt sur internet ?","Avez-vous des livres en espagnol ?","J'aime beaucoup la science-fiction : où est le rayon ?","Est-ce qu'il y a le wifi et des ordinateurs ?","Qu'est-ce qui se passe si je rends un livre en retard ?","Vous pouvez répéter plus lentement, s'il vous plaît ?"];
+const SENT=[["Je voudrais m'inscrire à la bibliothèque.","Quisiera inscribirme en la biblioteca."],["Je voudrais des renseignements, s'il vous plaît.","Quisiera información, por favor."],["Qu'est-ce qu'il faut pour s'inscrire ?","¿Qué hace falta para inscribirse?"],["Quels sont vos horaires d'ouverture ?","¿Cuál es su horario de atención?"],["Est-ce que vous êtes ouverts le dimanche ?","¿Abren los domingos?"],["Combien coûte l'inscription ?","¿Cuánto cuesta la inscripción?"],["Il y a un tarif réduit pour les étudiants ?","¿Hay tarifa reducida para estudiantes?"],["Combien de livres est-ce qu'on peut emprunter ?","¿Cuántos libros se pueden pedir prestados?"],["Avez-vous des livres en espagnol ?","¿Tienen libros en español?"],["Est-ce qu'on peut réserver un livre ?","¿Se puede reservar un libro?"],["On peut prolonger le prêt sur internet.","Se puede renovar el préstamo por internet."],["Il faut apporter une pièce d'identité.","Hay que traer un documento de identidad."],["C'est gratuit pour les étudiants.","Es gratis para los estudiantes."],["Merci beaucoup pour ces renseignements.","Muchas gracias por la información."]];
+/* ===== Voz y sonido ===== */
+let voices=[];function lv(){try{voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('fr')).sort((a,b)=>(b.lang==='fr-FR')-(a.lang==='fr-FR')||(/natural|online|google/i.test(b.name))-(/natural|online|google/i.test(a.name)));document.getElementById('warn').style.display=voices.length?'none':'block'}catch(e){}}
+try{lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+function speak(t,el){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,'').replace(/ \/ /g,', ').replace(/\(e\)/g,''));u.lang='fr-FR';if(voices[0])u.voice=voices[0];u.rate=.9;
+ document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));if(el){el.classList.add('playing');u.onend=()=>el.classList.remove('playing')}speechSynthesis.speak(u)}catch(e){}}
+let AC;function tone(f,t,d,ty='triangle',v=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}catch(e){}}
+const okS=n=>{const b=523*Math.pow(2,Math.min(n,12)/12);tone(b,0,.12);tone(b*1.5,.08,.2);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
+const badS=()=>{tone(170,0,.25,'sawtooth',.1);try{navigator.vibrate&&navigator.vibrate([50,40,50])}catch(e){}};
+document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s)speak(s.textContent,s);const w=e.target.closest('.w');if(w)speak(w.dataset.fr,w)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ===== Pestañas ===== */
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.t));scrollTo(0,0);if(b.dataset.t==='quiz'&&!qCur)qNext();if(b.dataset.t==='order'&&!oCur)oNext();if(b.dataset.t==='sim'&&sI<0)sStart();if(b.dataset.t==='ear'&&!eCur)eNext();if(b.dataset.t==='flash'&&!fDeck.length)fStart()};
+/* ===== Vocabulario ===== */
+document.getElementById('vocList').innerHTML=Object.entries(VOC).map(([c,ws])=>`<div class="card"><h2>${c}</h2><div class="words">${ws.map(w=>`<div class="w" data-fr="${esc(w[0])}"><span class="e">${w[2]}</span><div><div class="fr ${w[3]}">${esc(w[0])}</div><div class="es">${esc(w[1])}</div></div></div>`).join('')}</div></div>`).join('');
+document.getElementById('phrases').innerHTML=PHRASES.map(p=>`<li><span class="say">${esc(p)}</span></li>`).join('');
+/* ===== Quiz ===== */
+const QM=[['emoji','🖼️ Emoji → francés'],['es','🇦🇷 Español → francés'],['fr','🇫🇷 Francés → español'],['gen','⚧ ¿le o la?']];let qMode='emoji',qCur=null,qS=LS.g('biblio_quiz',{ok:0,st:0,best:0});
+document.getElementById('qmodes').innerHTML=QM.map(([k,n])=>`<button class="opt" style="font-size:13px;padding:7px 10px" data-m="${k}">${n}</button>`).join('');
+document.getElementById('qmodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;qMark();qNext()};
+try{document.getElementById('qThink').checked=localStorage.getItem('quiz_think')==='1'}catch(e){}
+document.getElementById('qThink').onchange=e=>{try{localStorage.setItem('quiz_think',e.target.checked?'1':'0')}catch(x){}qNext()};
+function qMark(){document.querySelectorAll('#qmodes button').forEach(b=>b.style.borderColor=b.dataset.m===qMode?'var(--teal)':'')}qMark();
+function qStats(){qOk.textContent=qS.ok;qStreak.textContent=qS.st;qBest.textContent=qS.best;LS.s('biblio_quiz',qS)}qStats();
+const nouns=()=>ALL.filter(w=>w.g==='m'||w.g==='f');
+function qNext(){const box=document.getElementById('qBox');let pool=qMode==='gen'?nouns():ALL,w=pick(pool),opts,ans,prompt,big;
+ if(qMode==='gen'){const bare=w.fr.replace(/^(un |une |le |la |l')/,'');ans=w.g==='m'?'le / un':'la / une';opts=['le / un','la / une'];big=w.e;prompt=`<b style="font-size:24px">${esc(bare)}</b><br><small>${esc(w.es)}</small>`}
+ else{const same=ALL.filter(x=>x!==w&&x.c===w.c&&x.e!==w.e),others=shuffle(same).slice(0,3);if(others.length<3)others.push(...shuffle(ALL.filter(x=>x!==w&&x.e!==w.e&&!others.includes(x))).slice(0,3-others.length));
+  if(qMode==='fr'){ans=w.es;opts=shuffle([w,...others]).map(x=>x.es);prompt=`<b style="font-size:24px">${esc(w.fr)}</b>`;big=''}
+  else{ans=w.fr;opts=shuffle([w,...others]).map(x=>x.fr);prompt=qMode==='es'?`<b style="font-size:22px">${esc(w.es)}</b>`:'';big=qMode==='emoji'?w.e:''}}
+ qCur={w,ans};box.innerHTML=`${big?`<div class="big">${big}</div>`:''}<div class="prompt">${prompt}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fbk" id="qF"></div>`;
+ if(qMode==='fr')speak(w.fr);
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qAns(b));
+ if(document.getElementById('qThink').checked){const o=box.querySelector('.opts');o.style.display='none';const r=document.createElement('div');r.className='row2';
+  r.innerHTML='<button class="btn sec" style="margin:0">👀 Ver opciones</button><button class="btn" style="margin:0">💡 Ver respuesta</button>';o.before(r);
+  const [v,s]=r.querySelectorAll('button');v.onclick=()=>{r.remove();o.style.display=''};
+  s.onclick=()=>{r.remove();o.style.display='';const c=[...box.querySelectorAll('.opt')].find(x=>x.dataset.o===qCur.ans);
+   const f=document.getElementById('qF');f.innerHTML='¿La sabías? <button class="opt" style="padding:6px 12px;font-size:15px">✅ Sí</button> <button class="opt" style="padding:6px 12px;font-size:15px">❌ No</button>';
+   box.querySelectorAll('.opt').forEach(x=>{if(!f.contains(x))x.classList.add(x===c?'ok':'dim')});speak(qCur.w.fr);
+   const [y,n]=f.querySelectorAll('button');y.onclick=()=>{qCur.done=false;qAns(c)};n.onclick=()=>{qCur.done=false;const w=[...box.querySelectorAll('.opts .opt')].find(x=>x!==c);qAns(w)};qCur.done=true}}}
+function qAns(b){if(qCur.done)return;qCur.done=true;const ok=b.dataset.o===qCur.ans;document.querySelectorAll('#qBox .opt').forEach(x=>x.classList.add(x.dataset.o===qCur.ans?'ok':x===b?'bad':'dim'));
+ if(ok){qS.ok++;qS.st++;qS.best=Math.max(qS.best,qS.st);okS(qS.st)}else{qS.st=0;badS()}qStats();
+ const w=qCur.w;document.getElementById('qF').innerHTML=`${ok?(qS.st>=5?'🔥 ¡Racha de '+qS.st+'!':'✅ ¡Bien!'):'❌'} <span class="say">${esc(w.fr)}</span> = ${esc(w.es)}`;speak(w.fr);setTimeout(qNext,ok?1300:2600)}
+/* ===== Tarjetas ===== */
+const fCat=document.getElementById('fCat');fCat.innerHTML='<option value="">Todas</option>'+Object.keys(VOC).map(c=>`<option>${c}</option>`).join('');
+let fDeck=[],fCurW=null;function fStart(){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));fShow()}fCat.onchange=fStart;
+function fShow(){const fl=document.getElementById('fl');fl.classList.remove('on');if(!fDeck.length){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));tone(523,0,.15);tone(784,.12,.3)}
+ fCurW=fDeck[0];document.getElementById('fA').innerHTML=`<div style="font-size:64px">${fCurW.e}</div><div style="font-size:20px;font-weight:700">${esc(fCurW.es)}</div><div class="legend">¿Cómo se dice?</div>`;
+ document.getElementById('fB').innerHTML=`<div class="fr ${fCurW.g}">${esc(fCurW.fr)}</div><div class="legend">${esc(fCurW.es)}</div>`;document.getElementById('fLeft').textContent=fDeck.length}
+document.getElementById('fl').onclick=()=>{const fl=document.getElementById('fl');fl.classList.toggle('on');if(fl.classList.contains('on'))speak(fCurW.fr)};
+document.getElementById('fYes').onclick=()=>{fDeck.shift();okS(3);fShow()};
+document.getElementById('fNo').onclick=()=>{const w=fDeck.shift();fDeck.splice(Math.min(3,fDeck.length),0,w);badS();fShow()};
+
+/* ===== Ordená la frase ===== */
+let oCur=null,oS={ok:0,bad:0};
+function oNext(){const [fr,es]=pick(SENT);const toks=fr.replace(/([!?])/g,' $1').split(/\s+/).filter(Boolean);
+ let sh=shuffle(toks.map((t,i)=>({t,i})));if(sh.every((x,k)=>x.i===k))sh.reverse();oCur={fr,toks,picked:[]};
+ document.getElementById('oEs').textContent='🇦🇷 '+es;document.getElementById('oAns').innerHTML='';document.getElementById('oF').innerHTML='';
+ document.getElementById('oToks').innerHTML=sh.map(x=>`<span class="tok" data-i="${x.i}">${esc(x.t)}</span>`).join('');
+ document.querySelectorAll('#oToks .tok').forEach(el=>el.onclick=()=>{if(oCur.done)return;el.classList.add('used');oCur.picked.push(el);tone(440+oCur.picked.length*30,0,.05);oDraw()})}
+function oDraw(){document.getElementById('oAns').innerHTML=oCur.picked.map(e=>`<span class="tok">${esc(e.textContent)}</span>`).join('')}
+document.getElementById('oUndo').onclick=()=>{if(!oCur||oCur.done)return;const e=oCur.picked.pop();if(e)e.classList.remove('used');oDraw()};
+document.getElementById('oCheck').onclick=()=>{if(!oCur)return;if(oCur.done)return oNext();const built=oCur.picked.map(e=>e.textContent).join(' '),want=oCur.toks.join(' ');
+ const ok=built===want;oCur.done=true;ok?(oS.ok++,okS(oS.ok%12)):(oS.bad++,badS());oOk.textContent=oS.ok;oBad.textContent=oS.bad;
+ document.getElementById('oF').innerHTML=(ok?'✅ ¡Perfecto! ':'❌ Era: ')+`<span class="say">${esc(oCur.fr)}</span><br><small>Tocá «Comprobar» de nuevo para la siguiente.</small>`;speak(oCur.fr)};
+
+/* ===== Datos variables ===== */
+const DAYS=[['lundi','lunes'],['mardi','martes'],['mercredi','miércoles'],['jeudi','jueves'],['vendredi','viernes'],['samedi','sábado'],['dimanche','domingo']];
+const NUMW={2:'deux',3:'trois',4:'quatre',5:'cinq',6:'six',8:'huit',9:'neuf',10:'dix',12:'douze',15:'quinze',17:'dix-sept',18:'dix-huit',19:'dix-neuf',20:'vingt',25:'vingt-cinq',30:'trente'};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function info(){const d1=rnd([0,1,1,2]),d2=rnd([4,5,5,6]),h1=rnd([9,10,10]),h2=rnd([17,18,19,20]),p=rnd([10,12,15,20,25,30]),cat=rnd([['les étudiants','los estudiantes'],['les moins de dix-huit ans','los menores de 18'],['les personnes au chômage','los desempleados']]),n=rnd([3,4,5,6,8,10]),w=rnd([2,3,4]),off=[0,1,2,3,4,5,6].filter(x=>x<d1||x>d2);
+ return{d1,d2,h1,h2,p,cat,n,w,off}}
+const hours=I=>`Nous sommes ouverts du ${DAYS[I.d1][0]} au ${DAYS[I.d2][0]}, de ${NUMW[I.h1]} heures à ${NUMW[I.h2]} heures.`;
+const price=I=>`L'inscription coûte ${NUMW[I.p]} euros par an, mais c'est gratuit pour ${I.cat[0]}.`;
+const loan=I=>`Vous pouvez emprunter ${NUMW[I.n]} livres pour ${NUMW[I.w]} semaines.`;
+/* ===== Simulación ===== */
+let sI=-1,sSteps=[];
+function sStart(){const I=info();sI=0;sSteps=[
+ {ex:"Bonjour ! Je peux vous aider ?",id:["Bonjour madame. Je voudrais m'inscrire à la bibliothèque, s'il vous plaît.","Bonjour monsieur. Je voudrais des renseignements pour m'inscrire."]},
+ {ex:"Très bien ! Vous habitez dans le quartier ?",id:["Oui, je viens d'arriver dans le quartier. J'habite rue Victor Hugo.","Oui, j'habite ici depuis deux semaines."]},
+ {ex:"Pour l'inscription, il faut une pièce d'identité et un justificatif de domicile.",id:["D'accord. J'ai mon passeport. Un justificatif de domicile, c'est une facture, par exemple ?","Je ne les ai pas sur moi. Je peux revenir demain ?"]},
+ {ex:"Vous avez d'autres questions ?",id:["Oui. Quels sont vos horaires d'ouverture ?","Oui, je voudrais connaître vos horaires, s'il vous plaît."]},
+ {ex:hours(I)+" Le "+DAYS[I.off[0]??6][0]+", c'est fermé.",id:["Ah, d'accord. Et vous fermez à quelle heure le samedi ?","Très bien. Et combien coûte l'inscription ?"]},
+ {ex:price(I),id:["Parfait, je suis étudiant. Qu'est-ce qu'il faut apporter ? Ma carte d'étudiant ?","Ah, c'est bien. Et on peut payer par carte ?"]},
+ {ex:"Qu'est-ce que vous aimez lire ?",id:["J'aime beaucoup la science-fiction et la fantasy. Est-ce que vous avez un grand choix ?","J'aime les romans et les BD. Avez-vous aussi des livres en espagnol ?"]},
+ {ex:"Oui, nous avons un grand choix de romans, de BD et un rayon de livres en langues étrangères.",id:["Génial ! Et combien de livres est-ce qu'on peut emprunter ?","Super. Est-ce qu'on peut réserver un livre s'il n'est pas disponible ?"]},
+ {ex:loan(I)+" Vous pouvez aussi prolonger le prêt sur notre site.",id:["D'accord. Et qu'est-ce qui se passe si je rends un livre en retard ?","Très bien. Est-ce qu'il y a le wifi et des ordinateurs ?"]},
+ {ex:"Bon, je vous donne le formulaire ?",id:["Oui, merci beaucoup. Je le remplis tout de suite. Merci pour ces renseignements, bonne journée !","Oui, s'il vous plaît. Merci beaucoup pour votre aide. Au revoir !"]}];sRender()}
+function sRender(){const st=sSteps[sI],box=document.getElementById('sBox');
+ if(!st){box.innerHTML='<div class="big">🎉</div><div class="prompt">¡Terminaste la conversación!</div><button class="btn" onclick="sStart()">🔄 Otra vez (con datos nuevos)</button>';okS(8);return}
+ box.innerHTML=`<p class="legend" style="text-align:center">Paso ${sI+1} de ${sSteps.length}</p><div class="bubble blur" id="sEx">🧑‍💼 ${esc(st.ex)}</div>
+ <div class="row2"><button class="btn sec" style="margin:0" id="sRep">🔊 Repetir</button><button class="btn sec" style="margin:0" id="sShow">👁️ Ver texto</button></div>
+ <div class="tip">🗣️ Respondé en voz alta. Después mirá las ideas.</div><button class="btn sec" id="sIdea">💡 Ideas de respuesta</button><div id="sIdeas"></div>
+ <button class="btn" id="sNext">Siguiente ➡</button>`;
+ const ex=document.getElementById('sEx');speak(st.ex);document.getElementById('sRep').onclick=()=>speak(st.ex);document.getElementById('sShow').onclick=()=>ex.classList.toggle('blur');
+ document.getElementById('sIdea').onclick=()=>{document.getElementById('sIdeas').innerHTML=st.id.map(t=>`<div class="bubble me"><span class="say">${esc(t)}</span></div>`).join('');ex.classList.remove('blur')};
+ document.getElementById('sNext').onclick=()=>{sI++;sRender()}}
+/* ===== Comprensión ===== */
+let eCur=null,eS={ok:0,bad:0};
+function eNext(){const I=info();const Q=[
+ ()=>({t:hours(I),q:'¿Qué días abre?',a:`de ${DAYS[I.d1][1]} a ${DAYS[I.d2][1]}`,o:[[I.d1,I.d2],[Math.max(0,I.d1-1),I.d2],[I.d1,Math.min(6,I.d2+1)],[(I.d1+1)%7,I.d2-1]].map(([a,b])=>`de ${DAYS[a][1]} a ${DAYS[b][1]}`)}),
+ ()=>({t:hours(I),q:'¿A qué hora cierra?',a:`a las ${I.h2}`,o:[I.h2,I.h1,I.h2===20?18:I.h2+1,I.h2===17?19:I.h2-1].map(x=>`a las ${x}`)}),
+ ()=>({t:hours(I),q:'¿A qué hora abre?',a:`a las ${I.h1}`,o:[I.h1,I.h1+2,I.h2,12].map(x=>`a las ${x}`)}),
+ ()=>({t:price(I),q:'¿Cuánto cuesta la inscripción por año?',a:`${I.p} €`,o:[I.p,I.p+5,I.p===10?12:I.p-2,I.p*2].map(x=>`${x} €`)}),
+ ()=>({t:price(I),q:'¿Para quién es gratis?',a:I.cat[1],o:['los estudiantes','los menores de 18','los desempleados','los jubilados']}),
+ ()=>({t:loan(I),q:'¿Cuántos libros se pueden pedir?',a:`${I.n}`,o:[I.n,I.n+1,I.n===10?8:I.n+2,Math.max(2,I.n-1)].map(String)}),
+ ()=>({t:loan(I),q:'¿Por cuánto tiempo?',a:`${I.w} semanas`,o:[I.w,I.w+1,I.w===2?4:I.w-1,6].map(x=>`${x} semanas`)})];
+ const c=rnd(Q)();c.o=[...new Set(c.o)];while(c.o.length<4)c.o.push(rnd(['1 €','a las 22','5 semanas','de lunes a domingo','los turistas']));if(!c.o.includes(c.a))c.o[0]=c.a;eCur=c;
+ document.getElementById('eBox').innerHTML=`<div class="bubble blur" id="eT">🧑‍💼 ${esc(c.t)}</div><div class="row2" style="margin-bottom:10px"><button class="btn sec" style="margin:0" id="eRep">🔊 Escuchar</button><button class="btn sec" style="margin:0" id="eShow">👁️ Ver texto</button></div>
+ <div class="prompt">${esc(c.q)}</div><div class="opts">${shuffle(c.o).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fbk" id="eF"></div>`;
+ speak(c.t);document.getElementById('eRep').onclick=()=>speak(c.t);document.getElementById('eShow').onclick=()=>document.getElementById('eT').classList.toggle('blur');
+ document.querySelectorAll('#eBox .opt').forEach(b=>b.onclick=()=>{if(c.done)return;c.done=true;const ok=b.dataset.o===c.a;document.querySelectorAll('#eBox .opt').forEach(x=>x.classList.add(x.dataset.o===c.a?'ok':x===b?'bad':'dim'));
+  document.getElementById('eT').classList.remove('blur');ok?(eS.ok++,okS(eS.ok%12)):(eS.bad++,badS());eOk.textContent=eS.ok;eBad.textContent=eS.bad;
+  document.getElementById('eF').innerHTML=(ok?'✅ ¡Bien!':'❌ Escuchá de nuevo.')+' <button class="btn" style="margin-top:8px" onclick="eNext()">Siguiente</button>'})}
+/* ===== Mi guion ===== */
+const B={intro:[["Je viens d'arriver dans le quartier et je voudrais m'inscrire à la bibliothèque.","Recién llegué al barrio"],["Je voudrais des renseignements pour m'inscrire à la bibliothèque, s'il vous plaît.","Quiero información"],["J'habite dans le quartier depuis un mois et je voudrais m'inscrire.","Vivo acá hace un mes"]],
+ ins:[["Qu'est-ce qu'il faut pour s'inscrire ?","¿qué hace falta?"],["Est-ce que je dois apporter une photo d'identité ?","¿foto?"],["Est-ce que je peux m'inscrire sur internet ?","¿por internet?"]],
+ hor:[["Quels sont vos horaires d'ouverture ?","horarios"],["Est-ce que vous êtes ouverts le dimanche ?","¿domingos?"],["Vous fermez à quelle heure le samedi ?","¿cierre sábado?"],["Est-ce que les horaires changent pendant les vacances ?","¿vacaciones?"]],
+ pri:[["Combien coûte l'inscription ?","¿cuánto cuesta?"],["Est-ce qu'il y a un tarif réduit pour les étudiants ?","¿tarifa estudiante?"],["On peut payer par carte ?","¿tarjeta?"],["Qu'est-ce qui se passe si je rends un livre en retard ? Il y a une amende ?","¿multas?"]],
+ liv:[["Quels genres de livres est-ce que vous avez ?","¿qué géneros?"],["Avez-vous des livres en espagnol ou en anglais ?","¿en español / inglés?"],["Est-ce que vous avez un rayon de science-fiction ?","¿ciencia ficción?"],["Combien de livres est-ce qu'on peut emprunter, et pour combien de temps ?","¿cuántos y por cuánto?"],["Est-ce qu'on peut réserver un livre ?","¿reservar?"],["Est-ce qu'on peut prolonger le prêt sur internet ?","¿renovar online?"],["Est-ce qu'il y a le wifi et des ordinateurs ?","¿wifi / compus?"],["Est-ce qu'il y a un club de lecture ?","¿club de lectura?"]]};
+const sel=(id,arr)=>document.getElementById(id).innerHTML=arr.map((o,i)=>`<option value="${i}">${esc(o[1])} — ${esc(o[0].slice(0,40))}…</option>`).join('');sel('bIntro',B.intro);
+const chips=(id,arr,def)=>document.getElementById(id).innerHTML=arr.map((o,i)=>`<label><input type="checkbox" value="${i}" ${def.includes(i)?'checked':''}>${esc(o[1])}</label>`).join('');
+chips('bIns',B.ins,[0]);chips('bHor',B.hor,[0,1]);chips('bPri',B.pri,[0,1]);chips('bLiv',B.liv,[1,3,4]);
+const ck=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>+i.value);
+const LINK=['','Et ','Ah, d\'accord. ','Très bien. ','Parfait. ','D\'accord. Et '];
+document.getElementById('bGo').onclick=()=>{const who=bWho.value;const qs=[...ck('bIns').map(i=>B.ins[i][0]),...ck('bHor').map(i=>B.hor[i][0]),...ck('bPri').map(i=>B.pri[i][0]),...ck('bLiv').map(i=>B.liv[i][0])];
+ const lines=[`Bonjour ${who} !`,B.intro[+bIntro.value][0]];qs.forEach((q,i)=>{const l=i===0?'':LINK[1+i%5];lines.push(l?'… '+l+(l==='Et '||l.endsWith('Et ')?q.charAt(0).toLowerCase()+q.slice(1):q):q)});
+ if(bGen.value==='f')lines.forEach((l,i)=>lines[i]=l.replace('étudiant','étudiante'));
+ lines.push(`Merci beaucoup pour ces renseignements, ${who}. Bonne journée !`);const txt=lines.join('\n');
+ const o=document.getElementById('out');o.textContent=txt;o.classList.remove('hide');bActs.classList.remove('hide');okS(6);
+ document.getElementById('bSpeak').onclick=()=>speak(txt.replace(/…/g,''));document.getElementById('bCopy').onclick=()=>{try{navigator.clipboard.writeText(txt);bCopy.textContent='✅ Copiado'}catch(e){}}};
+</script></body></html>
