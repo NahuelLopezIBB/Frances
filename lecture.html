@@ -53,6 +53,8 @@ label.f{display:block;font-size:13px;font-weight:700;color:#4b6b67;margin:10px 0
 
 .tok{display:inline-block;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 11px;margin:4px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--line)}.tok.used{opacity:.25;pointer-events:none}
 #oAns{min-height:56px;border:2px dashed var(--teal);border-radius:14px;padding:6px;margin:10px 0;background:#fff}
+
+#oAns .tok{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#FEF3C7}#oAns .tok.drag{transform:scale(1.12);box-shadow:0 6px 14px #0003;opacity:.9;z-index:2;position:relative}
 </style></head><body>
 <header><div class="t"><h1>📚 La lecture</h1><a href="index.html">← Inicio</a></div>
 <div class="tabs" id="tabs"><button data-t="voc" class="on">📖 Vocabulario</button><button data-t="mod">📝 Modelo</button><button data-t="quiz">🎯 Quiz</button><button data-t="order">🧩 Ordená</button><button data-t="flash">🃏 Tarjetas</button><button data-t="build">✍️ Mi respuesta</button></div></header>
@@ -101,6 +103,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:#4b6b67;margin:10px 0
 
 <section id="order" class="hide"><div class="card">
 <div class="prompt">Tocá las palabras en orden para armar la frase</div>
+<p class="legend" style="text-align:center">Tocá una palabra ya elegida para sacarla · mantenela apretada y arrastrala para cambiarla de lugar</p>
 <div class="stats"><span>✅ <b id="oOk">0</b></span><span>❌ <b id="oBad">0</b></span></div>
 <div class="legend" id="oEs" style="text-align:center;font-size:15px"></div>
 <div id="oAns"></div><div id="oToks" style="text-align:center"></div>
@@ -211,7 +214,16 @@ function oNext(){const [fr,es]=pick(SENT);const toks=fr.replace(/([!?])/g,' $1')
  document.getElementById('oEs').textContent='🇦🇷 '+es;document.getElementById('oAns').innerHTML='';document.getElementById('oF').innerHTML='';
  document.getElementById('oToks').innerHTML=sh.map(x=>`<span class="tok" data-i="${x.i}">${esc(x.t)}</span>`).join('');
  document.querySelectorAll('#oToks .tok').forEach(el=>el.onclick=()=>{if(oCur.done)return;el.classList.add('used');oCur.picked.push(el);tone(440+oCur.picked.length*30,0,.05);oDraw()})}
-function oDraw(){document.getElementById('oAns').innerHTML=oCur.picked.map(e=>`<span class="tok">${esc(e.textContent)}</span>`).join('')}
+function oDraw(){const A=document.getElementById('oAns');A.innerHTML=oCur.picked.map((e,k)=>`<span class="tok sel" data-k="${k}">${esc(e.textContent)}</span>`).join('');
+ A.querySelectorAll('.tok').forEach(el=>{el.oncontextmenu=e=>e.preventDefault();
+  el.onpointerdown=e=>{if(oCur.done)return;e.preventDefault();let drag=false;const timer=setTimeout(()=>{drag=true;el.classList.add('drag');try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},300);
+   const mv=ev=>{if(!drag)return;const toks=[...A.querySelectorAll('.tok')].filter(x=>x!==el);let ref=null;
+    for(const t of toks){const r=t.getBoundingClientRect();const sameRow=ev.clientY>=r.top-6&&ev.clientY<=r.bottom+6;if((sameRow&&ev.clientX<r.left+r.width/2)||ev.clientY<r.top-6){ref=t;break}}
+    if(ref!==el.nextSibling)A.insertBefore(el,ref)};
+   const up=()=>{clearTimeout(timer);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+    if(drag){el.classList.remove('drag');const order=[...A.querySelectorAll('.tok')].map(x=>+x.dataset.k);oCur.picked=order.map(k=>oCur.picked[k]);tone(660,0,.05);oDraw();return}
+    const k=+el.dataset.k;const p=oCur.picked.splice(k,1)[0];if(p)p.classList.remove('used');tone(330,0,.05);oDraw()};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}})}
 document.getElementById('oUndo').onclick=()=>{if(!oCur||oCur.done)return;const e=oCur.picked.pop();if(e)e.classList.remove('used');oDraw()};
 document.getElementById('oCheck').onclick=()=>{if(!oCur)return;if(oCur.done)return oNext();const built=oCur.picked.map(e=>e.textContent).join(' '),want=oCur.toks.join(' ');
  const ok=built===want;oCur.done=true;ok?(oS.ok++,okS(oS.ok%12)):(oS.bad++,badS());oOk.textContent=oS.ok;oBad.textContent=oS.bad;
