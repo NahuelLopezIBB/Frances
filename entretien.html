@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#334155"><title>L'entretien d'embauche — interacción A2</title><style>
+:root{--teal:#334155;--teal2:#1E293B;--bg:#F1F5F9;--line:#CBD5E1;--m:#2563EB;--f:#DB2777;--ok:#16A34A;--bad:#DC2626;--y:#FACC15}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#13312e;line-height:1.45}
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
+header .t{max-width:760px;margin:0 auto;padding:12px 16px 6px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}header a{color:#ccfbf1;font-size:14px}
+.tabs{max-width:760px;margin:0 auto;display:flex;overflow-x:auto;gap:4px;padding:0 10px 8px}
+.tabs button{flex:none;border:0;border-radius:20px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;background:#ffffff22;color:#fff;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--teal)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{color:var(--teal);font-size:19px;margin:6px 0 10px}h3{font-size:15px;margin:14px 0 6px;color:var(--teal2)}
+.legend{font-size:13px;color:#4b6b67}.legend b.m{color:var(--m)}.legend b.f{color:var(--f)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.w{border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:8px;align-items:center;background:#fff;transition:background .15s}
+.w:hover,.w.playing{background:#FEF9C3}
+.w .e{font-size:24px;flex:none}.w .fr{font-weight:700}.w .es{font-size:12px;color:#5f7b77}
+.fr.m{color:var(--m)}.fr.f{color:var(--f)}.fr.n{color:#0f3f3a}
+.say{cursor:pointer;border-radius:4px;color:#1d4ed8}.say:hover,.say.playing{background:#FEF9C3}
+.say::after{content:" 🔊";font-size:11px;opacity:.45}
+ul.ph{padding-left:18px;margin:4px 0}ul.ph li{margin:4px 0}
+.model p{margin:8px 0}.model .tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--teal);border-radius:10px;padding:1px 8px;margin-right:6px;vertical-align:middle}
+.tip{background:#ECFEFF;border-left:4px solid var(--teal);padding:8px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+/* juegos */
+.stats{display:flex;gap:10px;justify-content:center;font-weight:800;margin:6px 0 10px}.stats span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+.big{font-size:84px;text-align:center;line-height:1.1;margin:6px 0}
+.prompt{text-align:center;font-size:18px;font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:9px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--line);color:#13312e}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{background:#DCFCE7;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}.opt.bad{background:#FEE2E2;border-color:var(--bad);box-shadow:0 4px 0 var(--bad)}.opt.dim{opacity:.45}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:var(--teal);box-shadow:0 4px 0 var(--teal2);cursor:pointer;margin-top:12px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal2)}
+.btn.sec{background:#fff;color:var(--teal);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.fbk{text-align:center;font-weight:800;min-height:26px;margin-top:10px}
+.flip{perspective:900px;height:230px;margin:10px 0;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip .fb{transform:rotateY(180deg);background:#F0FDFA}
+.flip .fr{font-size:28px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select,input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+label.f{display:block;font-size:13px;font-weight:700;color:#4b6b67;margin:10px 0 3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.chips input{display:none}.chips label:has(input:checked){background:var(--teal);color:#fff;border-color:var(--teal)}
+#out{white-space:pre-wrap;font-size:16px;background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:14px;margin-top:12px}
+.hide{display:none}
+.warn{background:#FEF9C3;border:1px solid #EAB308;padding:8px 12px;border-radius:10px;font-size:13px;margin:10px 0;display:none}
+
+.tok{display:inline-block;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 11px;margin:4px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--line)}.tok.used{opacity:.25;pointer-events:none}
+#oAns{min-height:56px;border:2px dashed var(--teal);border-radius:14px;padding:6px;margin:10px 0;background:#fff}
+
+.bubble{background:#fff;border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:17px;font-weight:600;margin:8px 0}.bubble.me{border-radius:16px 16px 4px 16px;background:#FEF3C7}
+.blur{filter:blur(6px);user-select:none}
+</style></head><body>
+<header><div class="t"><h1>💼 L'entretien d'embauche</h1><a href="index.html">← Inicio</a></div>
+<div class="tabs" id="tabs"><button data-t="voc" class="on">📖 Vocabulario</button><button data-t="mod">📝 Modelo</button><button data-t="sim">🎭 Simulación</button><button data-t="ear">👂 Comprensión</button><button data-t="quiz">🎯 Quiz</button><button data-t="order">🧩 Ordená</button><button data-t="flash">🃏 Tarjetas</button><button data-t="build">✍️ Mi presentación</button></div></header>
+<main>
+<div class="warn" id="warn">No hay voz francesa en este navegador: no se va a escuchar la pronunciación.</div>
+
+<section id="voc">
+<div class="card"><h2>La consigna</h2>
+<p><span class="say">Vous êtes en France et vous cherchez un travail. Vous avez un entretien avec le directeur d'une grande entreprise. Vous vous présentez et vous lui parlez de vos motivations.</span></p>
+<p class="legend">Estás en Francia buscando trabajo y tenés una entrevista con el director de una gran empresa. Te <b>presentás</b> y le contás tus <b>motivaciones</b>. El examinador hace de director.</p>
+<div class="tip">Es una situación <b>formal</b>: <b>vous</b> siempre, <span class="say">Bonjour monsieur</span> / <span class="say">Bonjour madame</span>, y nada de <i>salut</i>. Contestá con frases completas y hacé al final una o dos preguntas: eso muestra interés.</div>
+<p class="legend">Colores: <b class="m">azul = masculino (le / un)</b> · <b class="f">rosa = femenino (la / une)</b>. Tocá cualquier palabra para escucharla.</p></div>
+<div id="vocList"></div>
+</section>
+
+<section id="mod" class="hide">
+<div class="card"><h2>Estructura</h2>
+<ol><li><b>Saludo:</b> <span class="say">Bonjour monsieur. Merci de me recevoir.</span></li>
+<li><b>Quién sos:</b> nombre, edad, nacionalidad, dónde vivís (presente).</li>
+<li><b>Estudios y experiencia:</b> <span class="say">J'ai fait mes études à…</span> <span class="say">J'ai travaillé comme… pendant trois ans.</span> (passé composé + pendant / il y a / depuis)</li>
+<li><b>Cualidades e idiomas:</b> <span class="say">Je suis sérieux et organisé.</span> <span class="say">Je parle espagnol, anglais et un peu français.</span></li>
+<li><b>Motivaciones:</b> <span class="say">Je voudrais travailler dans votre entreprise parce que…</span> <span class="say">Ce poste m'intéresse parce que…</span> (conditionnel)</li>
+<li><b>Tus preguntas y cierre:</b> <span class="say">Quels sont les horaires de travail ?</span> <span class="say">Merci beaucoup, au revoir monsieur.</span></li></ol>
+<div class="tip">Ojo con la concordancia: si sos mujer, <i>sérieuse, organisée, motivée, travailleuse, curieuse</i>. Y con los artículos: <span class="say">je suis ingénieur</span> (¡sin <i>un</i>!) pero <span class="say">j'ai travaillé comme ingénieur dans une entreprise</span>.</div></div>
+<div class="card model"><h2>Diálogo modelo 🎭 <small style="font-size:13px;color:#555">tocá cada frase</small></h2>
+<p><b>Le directeur :</b> <span class="say">Bonjour, asseyez-vous, je vous en prie. Alors, présentez-vous.</span></p>
+<p><b>Vous :</b> <span class="say">Bonjour monsieur, merci de me recevoir. Je m'appelle Martín Gómez, j'ai vingt-huit ans et je suis argentin. J'habite à Lyon depuis six mois.</span></p>
+<p><b>Le directeur :</b> <span class="say">Parlez-moi de vos études et de votre expérience.</span></p>
+<p><b>Vous :</b> <span class="say">J'ai fait des études d'ingénieur à Buenos Aires. Ensuite, j'ai travaillé pendant trois ans dans une entreprise de technologie. J'étais responsable d'une petite équipe.</span></p>
+<p><b>Le directeur :</b> <span class="say">Quelles sont vos qualités ?</span></p>
+<p><b>Vous :</b> <span class="say">Je suis sérieux, organisé et curieux. J'aime travailler en équipe et j'apprends vite.</span></p>
+<p><b>Le directeur :</b> <span class="say">Et votre principal défaut ?</span></p>
+<p><b>Vous :</b> <span class="say">Je suis un peu perfectionniste : parfois, je passe trop de temps sur un détail.</span></p>
+<p><b>Le directeur :</b> <span class="say">Pourquoi voulez-vous travailler chez nous ?</span></p>
+<p><b>Vous :</b> <span class="say">Votre entreprise est très connue et elle est innovante. Ce poste m'intéresse parce que je voudrais développer mes compétences dans un environnement international. En plus, j'aimerais améliorer mon français.</span></p>
+<p><b>Le directeur :</b> <span class="say">Vous parlez quelles langues ?</span></p>
+<p><b>Vous :</b> <span class="say">Je parle espagnol, c'est ma langue maternelle. Je parle aussi anglais couramment, et je prends des cours de français depuis un an.</span></p>
+<p><b>Le directeur :</b> <span class="say">Très bien. Vous avez des questions ?</span></p>
+<p><b>Vous :</b> <span class="say">Oui. Quels sont les horaires de travail ? Et est-ce qu'il y a des possibilités de formation ?</span></p>
+<p><b>Le directeur :</b> <span class="say">Nous travaillons trente-cinq heures par semaine, et oui, nous proposons des formations.</span></p>
+<p><b>Vous :</b> <span class="say">Parfait. Je suis disponible tout de suite. Merci beaucoup pour cet entretien, au revoir monsieur.</span></p>
+<div class="tip">Los datos (nombre, ciudad, profesión) son de ejemplo: armá los tuyos en <b>✍️ Mi presentación</b>.</div></div>
+<div class="card"><h2>Frases comodín</h2><ul class="ph" id="phrases"></ul></div>
+</section>
+
+<section id="sim" class="hide"><div class="card">
+<div class="prompt">El director te habla: escuchalo, respondé en voz alta y después mirá ideas de respuesta</div>
+<div id="sBox"></div></div></section>
+
+<section id="ear" class="hide"><div class="card">
+<div class="prompt">¿Qué te pregunta el director?</div>
+<p class="legend" style="text-align:center">Escuchá la pregunta (el texto está oculto) y elegí qué quiere saber.</p>
+<div class="stats"><span>✅ <b id="eOk">0</b></span><span>❌ <b id="eBad">0</b></span></div>
+<div id="eBox"></div></div></section>
+
+<section id="quiz" class="hide"><div class="card">
+<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px" id="qmodes"></div>
+<label style="display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0 2px;cursor:pointer"><input type="checkbox" id="qThink" style="width:20px;height:20px;accent-color:var(--teal)"> 🙈 Pensar primero (ocultar opciones)</label>
+<div class="stats"><span>✅ <b id="qOk">0</b></span><span>🔥 <b id="qStreak">0</b></span><span>🏆 <b id="qBest">0</b></span></div>
+<div id="qBox"></div></div></section>
+
+<section id="order" class="hide"><div class="card">
+<div class="prompt">Tocá las palabras en orden para armar la frase</div>
+<div class="stats"><span>✅ <b id="oOk">0</b></span><span>❌ <b id="oBad">0</b></span></div>
+<div class="legend" id="oEs" style="text-align:center;font-size:15px"></div>
+<div id="oAns"></div><div id="oToks" style="text-align:center"></div>
+<div class="row2"><button class="btn sec" id="oUndo">↩ Borrar</button><button class="btn" id="oCheck">Comprobar</button></div>
+<div class="fbk" id="oF"></div></div></section>
+
+<section id="flash" class="hide"><div class="card">
+<label class="f">Categoría</label><select id="fCat"></select>
+<div class="flip" id="fl"><div class="in"><div class="fa" id="fA"></div><div class="fb" id="fB"></div></div></div>
+<div class="row2"><button class="btn sec" id="fNo">😕 Repasar</button><button class="btn" id="fYes">😎 La sabía</button></div>
+<p class="legend" style="text-align:center">Tocá la tarjeta para darla vuelta. Quedan <b id="fLeft"></b> en esta vuelta.</p></div></section>
+
+<section id="build" class="hide"><div class="card"><h2>Armá tu presentación</h2>
+<p class="legend">Completá tus datos y se arma una presentación correcta, con las concordancias de género, para practicarla en voz alta.</p>
+<div class="row2"><div><label class="f">Nombre</label><input type="text" id="bName" value=""></div><div><label class="f">Edad</label><input type="text" id="bAge" value="28" inputmode="numeric"></div></div>
+<div class="row2"><div><label class="f">Género</label><select id="bGen"><option value="m">masculino</option><option value="f">femenino</option></select></div><div><label class="f">Nacionalidad</label><select id="bNat"></select></div></div>
+<div class="row2"><div><label class="f">Ciudad en Francia</label><input type="text" id="bCity" value="Lyon"></div><div><label class="f">Desde hace…</label><select id="bSince"></select></div></div>
+<div class="row2"><div><label class="f">Profesión</label><select id="bJob"></select></div><div><label class="f">Estudiaste en</label><input type="text" id="bUni" value="Buenos Aires"></div></div>
+<div class="row2"><div><label class="f">Años de experiencia</label><select id="bExp"></select></div><div><label class="f">Sector</label><select id="bSec"></select></div></div>
+<label class="f">Cualidades</label><div class="chips" id="bQual"></div>
+<label class="f">Idiomas</label><div class="chips" id="bLang"></div>
+<label class="f">Motivaciones</label><div class="chips" id="bMot"></div>
+<label class="f">Preguntas para el director</label><div class="chips" id="bAsk"></div>
+<button class="btn" id="bGo">✨ Generar presentación</button>
+<div id="out" class="hide"></div>
+<div class="row2 hide" id="bActs"><button class="btn sec" id="bSpeak">🔊 Escuchar</button><button class="btn sec" id="bCopy">📋 Copiar</button></div>
+</div></section>
+</main>
+<script>
+const VOC={
+ '💼 El trabajo':[["le travail","el trabajo","💼","m"],["un emploi","un empleo","🧑‍💼","m"],["un poste","un puesto","🪑","m"],["une offre d'emploi","una oferta de empleo","📢","f"],["un entretien d'embauche","una entrevista de trabajo","🤝","m"],["une entreprise","una empresa","🏢","f"],["le directeur / la directrice","el director / la directora","👔","n"],["un collègue / une collègue","un compañero de trabajo","👥","n"],["une équipe","un equipo","🧑‍🤝‍🧑","f"],["le salaire","el sueldo","💶","m"],["un contrat","un contrato","📄","m"],["un CDI","un contrato indefinido","♾️","m"],["un CDD","un contrato temporal","⏳","m"],["un stage","una pasantía","🎓","m"],["à temps plein","a tiempo completo","🕘","n"],["à temps partiel","a tiempo parcial","🕐","n"],["les horaires de travail","el horario de trabajo","🗓️","n"]],
+ '📄 La candidatura':[["un CV","un currículum","📄","m"],["une lettre de motivation","una carta de presentación","✉️","f"],["postuler","postularse","📨","n"],["un candidat / une candidate","un candidato / una candidata","🙋","n"],["chercher un travail","buscar trabajo","🔍","n"],["être au chômage","estar desempleado","📉","n"],["être disponible","estar disponible","✅","n"],["commencer","empezar","▶️","n"],["une formation","una capacitación / formación","📚","f"],["évoluer","progresar (en la carrera)","📈","n"]],
+ '🎓 Estudios y experiencia':[["les études","los estudios","🎓","n"],["un diplôme","un título","📜","m"],["l'université","la universidad","🏛️","f"],["j'ai fait des études de…","estudié…","📖","n"],["l'expérience professionnelle","la experiencia laboral","🧳","f"],["j'ai travaillé comme…","trabajé como…","🛠️","n"],["pendant trois ans","durante tres años","⏳","n"],["depuis deux ans","desde hace dos años","📆","n"],["il y a un an","hace un año","⌛","n"],["j'étais responsable de…","era responsable de…","🧭","n"],["les compétences","las competencias","🧰","n"],["un projet","un proyecto","📊","m"]],
+ '👷 Profesiones':[["ingénieur / ingénieure","ingeniero/a","⚙️","n"],["technicien / technicienne","técnico/a","🔧","n"],["informaticien / informaticienne","informático/a","💻","n"],["professeur / professeure","profesor/a","👨‍🏫","n"],["médecin","médico/a","🩺","n"],["infirmier / infirmière","enfermero/a","💉","n"],["comptable","contador/a","🧮","n"],["vendeur / vendeuse","vendedor/a","🛍️","n"],["serveur / serveuse","mozo / moza","🍽️","n"],["architecte","arquitecto/a","📐","n"],["chercheur / chercheuse","investigador/a","🔬","n"],["avocat / avocate","abogado/a","⚖️","n"]],
+ '⭐ Cualidades y defectos':[["sérieux / sérieuse","serio/a, responsable","🧐","n"],["organisé / organisée","organizado/a","🗂️","n"],["motivé / motivée","motivado/a","🔥","n"],["dynamique","dinámico/a","⚡","n"],["curieux / curieuse","curioso/a","🔎","n"],["travailleur / travailleuse","trabajador/a","💪","n"],["ponctuel / ponctuelle","puntual","⏰","n"],["autonome","autónomo/a","🧭","n"],["sociable","sociable","😊","n"],["créatif / créative","creativo/a","🎨","n"],["patient / patiente","paciente","🧘","n"],["perfectionniste","perfeccionista","🎯","n"],["un peu timide","un poco tímido/a","🙈","n"],["impatient / impatiente","impaciente","😤","n"],["travailler en équipe","trabajar en equipo","🤝","n"],["apprendre vite","aprender rápido","🚀","n"]],
+ '🌍 Idiomas':[["je parle espagnol","hablo español","🇦🇷","n"],["c'est ma langue maternelle","es mi lengua materna","🏠","n"],["je parle anglais couramment","hablo inglés con fluidez","🇬🇧","n"],["je parle un peu français","hablo un poco de francés","🇫🇷","n"],["je prends des cours de français","tomo clases de francés","📘","n"],["j'ai un niveau intermédiaire","tengo nivel intermedio","📊","n"],["améliorer mon français","mejorar mi francés","📈","n"]],
+ '🚀 Motivaciones':[["je voudrais travailler chez vous","quisiera trabajar con ustedes","🙋","n"],["ce poste m'intéresse parce que…","este puesto me interesa porque…","💡","n"],["votre entreprise est connue","su empresa es conocida","🌟","n"],["une entreprise innovante","una empresa innovadora","🚀","n"],["une entreprise internationale","una empresa internacional","🌐","n"],["développer mes compétences","desarrollar mis competencias","🧰","n"],["acquérir de l'expérience","adquirir experiencia","🧳","n"],["relever un nouveau défi","asumir un nuevo desafío","🏔️","n"],["j'aime ce secteur","me gusta este sector","❤️","n"],["vivre en France","vivir en Francia","🇫🇷","n"]],
+ '🙋 Fórmulas formales':[["Bonjour monsieur / madame","Buen día señor / señora","👋","n"],["Merci de me recevoir.","Gracias por recibirme.","🙏","n"],["Je me présente.","Me presento.","🪪","n"],["Je vous remercie.","Le agradezco.","🙏","n"],["Pourriez-vous répéter, s'il vous plaît ?","¿Podría repetir, por favor?","🔁","n"],["Est-ce qu'il y a des possibilités de formation ?","¿Hay posibilidades de capacitación?","📚","n"],["Quand est-ce que je peux commencer ?","¿Cuándo puedo empezar?","📅","n"],["Je suis disponible tout de suite.","Estoy disponible de inmediato.","✅","n"],["Merci pour cet entretien.","Gracias por esta entrevista.","🤝","n"],["Au revoir, bonne journée.","Adiós, que tenga un buen día.","👋","n"]],
+};
+const ALL=[];for(const [c,ws] of Object.entries(VOC))for(const w of ws)ALL.push({fr:w[0],es:w[1],e:w[2],g:w[3],c});
+const PHRASES=["Je cherche un poste d'ingénieur à temps plein.","J'ai vu votre offre d'emploi sur internet.","J'ai fini mes études il y a deux ans.","Je travaille dans ce secteur depuis cinq ans.","Dans mon dernier travail, j'étais responsable d'un projet important.","Je suis une personne sérieuse et je m'adapte facilement.","Mon point faible, c'est que je suis un peu perfectionniste.","Je voudrais relever un nouveau défi.","Je suis prêt à apprendre et à suivre des formations.","Votre entreprise a une très bonne réputation.","Je pourrais commencer le mois prochain.","Pourriez-vous me parler du travail en équipe ?"];
+const SENT=[["Merci de me recevoir, monsieur.","Gracias por recibirme, señor."],["Je m'appelle Martín et j'ai vingt-huit ans.","Me llamo Martín y tengo 28 años."],["J'habite en France depuis six mois.","Vivo en Francia desde hace seis meses."],["J'ai fait des études d'ingénieur.","Estudié ingeniería."],["J'ai travaillé pendant trois ans dans une entreprise.","Trabajé tres años en una empresa."],["Je suis sérieux et très organisé.","Soy serio y muy organizado."],["J'aime travailler en équipe.","Me gusta trabajar en equipo."],["Ce poste m'intéresse beaucoup.","Este puesto me interesa mucho."],["Je voudrais développer mes compétences.","Quisiera desarrollar mis competencias."],["Votre entreprise est très innovante.","Su empresa es muy innovadora."],["Je parle anglais couramment.","Hablo inglés con fluidez."],["Je prends des cours de français depuis un an.","Tomo clases de francés desde hace un año."],["Quels sont les horaires de travail ?","¿Cuál es el horario de trabajo?"],["Je suis disponible tout de suite.","Estoy disponible de inmediato."],["Merci beaucoup pour cet entretien.","Muchas gracias por esta entrevista."]];
+/* ===== Voz y sonido ===== */
+let voices=[];function lv(){try{voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('fr')).sort((a,b)=>(b.lang==='fr-FR')-(a.lang==='fr-FR')||(/natural|online|google/i.test(b.name))-(/natural|online|google/i.test(a.name)));document.getElementById('warn').style.display=voices.length?'none':'block'}catch(e){}}
+try{lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+function speak(t,el){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,'').replace(/ \/ /g,', ').replace(/\(e\)/g,''));u.lang='fr-FR';if(voices[0])u.voice=voices[0];u.rate=.9;
+ document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));if(el){el.classList.add('playing');u.onend=()=>el.classList.remove('playing')}speechSynthesis.speak(u)}catch(e){}}
+let AC;function tone(f,t,d,ty='triangle',v=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}catch(e){}}
+const okS=n=>{const b=523*Math.pow(2,Math.min(n,12)/12);tone(b,0,.12);tone(b*1.5,.08,.2);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
+const badS=()=>{tone(170,0,.25,'sawtooth',.1);try{navigator.vibrate&&navigator.vibrate([50,40,50])}catch(e){}};
+document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s)speak(s.textContent,s);const w=e.target.closest('.w');if(w)speak(w.dataset.fr,w)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ===== Pestañas ===== */
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.t));scrollTo(0,0);if(b.dataset.t==='quiz'&&!qCur)qNext();if(b.dataset.t==='order'&&!oCur)oNext();if(b.dataset.t==='sim'&&sI<0)sStart();if(b.dataset.t==='ear'&&!eCur)eNext();if(b.dataset.t==='flash'&&!fDeck.length)fStart()};
+/* ===== Vocabulario ===== */
+document.getElementById('vocList').innerHTML=Object.entries(VOC).map(([c,ws])=>`<div class="card"><h2>${c}</h2><div class="words">${ws.map(w=>`<div class="w" data-fr="${esc(w[0])}"><span class="e">${w[2]}</span><div><div class="fr ${w[3]}">${esc(w[0])}</div><div class="es">${esc(w[1])}</div></div></div>`).join('')}</div></div>`).join('');
+document.getElementById('phrases').innerHTML=PHRASES.map(p=>`<li><span class="say">${esc(p)}</span></li>`).join('');
+/* ===== Quiz ===== */
+const QM=[['emoji','🖼️ Emoji → francés'],['es','🇦🇷 Español → francés'],['fr','🇫🇷 Francés → español'],['gen','⚧ ¿le o la?']];let qMode='emoji',qCur=null,qS=LS.g('job_quiz',{ok:0,st:0,best:0});
+document.getElementById('qmodes').innerHTML=QM.map(([k,n])=>`<button class="opt" style="font-size:13px;padding:7px 10px" data-m="${k}">${n}</button>`).join('');
+document.getElementById('qmodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;qMark();qNext()};
+try{document.getElementById('qThink').checked=localStorage.getItem('quiz_think')==='1'}catch(e){}
+document.getElementById('qThink').onchange=e=>{try{localStorage.setItem('quiz_think',e.target.checked?'1':'0')}catch(x){}qNext()};
+function qMark(){document.querySelectorAll('#qmodes button').forEach(b=>b.style.borderColor=b.dataset.m===qMode?'var(--teal)':'')}qMark();
+function qStats(){qOk.textContent=qS.ok;qStreak.textContent=qS.st;qBest.textContent=qS.best;LS.s('job_quiz',qS)}qStats();
+const nouns=()=>ALL.filter(w=>w.g==='m'||w.g==='f');
+function qNext(){const box=document.getElementById('qBox');let pool=qMode==='gen'?nouns():ALL,w=pick(pool),opts,ans,prompt,big;
+ if(qMode==='gen'){const bare=w.fr.replace(/^(un |une |le |la |l')/,'');ans=w.g==='m'?'le / un':'la / une';opts=['le / un','la / une'];big=w.e;prompt=`<b style="font-size:24px">${esc(bare)}</b><br><small>${esc(w.es)}</small>`}
+ else{const same=ALL.filter(x=>x!==w&&x.c===w.c&&x.e!==w.e),others=shuffle(same).slice(0,3);if(others.length<3)others.push(...shuffle(ALL.filter(x=>x!==w&&x.e!==w.e&&!others.includes(x))).slice(0,3-others.length));
+  if(qMode==='fr'){ans=w.es;opts=shuffle([w,...others]).map(x=>x.es);prompt=`<b style="font-size:24px">${esc(w.fr)}</b>`;big=''}
+  else{ans=w.fr;opts=shuffle([w,...others]).map(x=>x.fr);prompt=qMode==='es'?`<b style="font-size:22px">${esc(w.es)}</b>`:'';big=qMode==='emoji'?w.e:''}}
+ qCur={w,ans};box.innerHTML=`${big?`<div class="big">${big}</div>`:''}<div class="prompt">${prompt}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fbk" id="qF"></div>`;
+ if(qMode==='fr')speak(w.fr);
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qAns(b));
+ if(document.getElementById('qThink').checked){const o=box.querySelector('.opts');o.style.display='none';const r=document.createElement('div');r.className='row2';
+  r.innerHTML='<button class="btn sec" style="margin:0">👀 Ver opciones</button><button class="btn" style="margin:0">💡 Ver respuesta</button>';o.before(r);
+  const [v,s]=r.querySelectorAll('button');v.onclick=()=>{r.remove();o.style.display=''};
+  s.onclick=()=>{r.remove();o.style.display='';const c=[...box.querySelectorAll('.opt')].find(x=>x.dataset.o===qCur.ans);
+   const f=document.getElementById('qF');f.innerHTML='¿La sabías? <button class="opt" style="padding:6px 12px;font-size:15px">✅ Sí</button> <button class="opt" style="padding:6px 12px;font-size:15px">❌ No</button>';
+   box.querySelectorAll('.opt').forEach(x=>{if(!f.contains(x))x.classList.add(x===c?'ok':'dim')});speak(qCur.w.fr);
+   const [y,n]=f.querySelectorAll('button');y.onclick=()=>{qCur.done=false;qAns(c)};n.onclick=()=>{qCur.done=false;const w=[...box.querySelectorAll('.opts .opt')].find(x=>x!==c);qAns(w)};qCur.done=true}}}
+function qAns(b){if(qCur.done)return;qCur.done=true;const ok=b.dataset.o===qCur.ans;document.querySelectorAll('#qBox .opt').forEach(x=>x.classList.add(x.dataset.o===qCur.ans?'ok':x===b?'bad':'dim'));
+ if(ok){qS.ok++;qS.st++;qS.best=Math.max(qS.best,qS.st);okS(qS.st)}else{qS.st=0;badS()}qStats();
+ const w=qCur.w;document.getElementById('qF').innerHTML=`${ok?(qS.st>=5?'🔥 ¡Racha de '+qS.st+'!':'✅ ¡Bien!'):'❌'} <span class="say">${esc(w.fr)}</span> = ${esc(w.es)}`;speak(w.fr);setTimeout(qNext,ok?1300:2600)}
+/* ===== Tarjetas ===== */
+const fCat=document.getElementById('fCat');fCat.innerHTML='<option value="">Todas</option>'+Object.keys(VOC).map(c=>`<option>${c}</option>`).join('');
+let fDeck=[],fCurW=null;function fStart(){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));fShow()}fCat.onchange=fStart;
+function fShow(){const fl=document.getElementById('fl');fl.classList.remove('on');if(!fDeck.length){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));tone(523,0,.15);tone(784,.12,.3)}
+ fCurW=fDeck[0];document.getElementById('fA').innerHTML=`<div style="font-size:64px">${fCurW.e}</div><div style="font-size:20px;font-weight:700">${esc(fCurW.es)}</div><div class="legend">¿Cómo se dice?</div>`;
+ document.getElementById('fB').innerHTML=`<div class="fr ${fCurW.g}">${esc(fCurW.fr)}</div><div class="legend">${esc(fCurW.es)}</div>`;document.getElementById('fLeft').textContent=fDeck.length}
+document.getElementById('fl').onclick=()=>{const fl=document.getElementById('fl');fl.classList.toggle('on');if(fl.classList.contains('on'))speak(fCurW.fr)};
+document.getElementById('fYes').onclick=()=>{fDeck.shift();okS(3);fShow()};
+document.getElementById('fNo').onclick=()=>{const w=fDeck.shift();fDeck.splice(Math.min(3,fDeck.length),0,w);badS();fShow()};
+
+/* ===== Ordená la frase ===== */
+let oCur=null,oS={ok:0,bad:0};
+function oNext(){const [fr,es]=pick(SENT);const toks=fr.replace(/([!?])/g,' $1').split(/\s+/).filter(Boolean);
+ let sh=shuffle(toks.map((t,i)=>({t,i})));if(sh.every((x,k)=>x.i===k))sh.reverse();oCur={fr,toks,picked:[]};
+ document.getElementById('oEs').textContent='🇦🇷 '+es;document.getElementById('oAns').innerHTML='';document.getElementById('oF').innerHTML='';
+ document.getElementById('oToks').innerHTML=sh.map(x=>`<span class="tok" data-i="${x.i}">${esc(x.t)}</span>`).join('');
+ document.querySelectorAll('#oToks .tok').forEach(el=>el.onclick=()=>{if(oCur.done)return;el.classList.add('used');oCur.picked.push(el);tone(440+oCur.picked.length*30,0,.05);oDraw()})}
+function oDraw(){document.getElementById('oAns').innerHTML=oCur.picked.map(e=>`<span class="tok">${esc(e.textContent)}</span>`).join('')}
+document.getElementById('oUndo').onclick=()=>{if(!oCur||oCur.done)return;const e=oCur.picked.pop();if(e)e.classList.remove('used');oDraw()};
+document.getElementById('oCheck').onclick=()=>{if(!oCur)return;if(oCur.done)return oNext();const built=oCur.picked.map(e=>e.textContent).join(' '),want=oCur.toks.join(' ');
+ const ok=built===want;oCur.done=true;ok?(oS.ok++,okS(oS.ok%12)):(oS.bad++,badS());oOk.textContent=oS.ok;oBad.textContent=oS.bad;
+ document.getElementById('oF').innerHTML=(ok?'✅ ¡Perfecto! ':'❌ Era: ')+`<span class="say">${esc(oCur.fr)}</span><br><small>Tocá «Comprobar» de nuevo para la siguiente.</small>`;speak(oCur.fr)};
+
+
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+/* ===== Preguntas del director ===== */
+const DQ=[["Bonjour, asseyez-vous. Présentez-vous, s'il vous plaît.","Que te presentes"],["Comment vous appelez-vous ?","Tu nombre"],["Quel âge avez-vous ?","Tu edad"],["D'où venez-vous ?","De dónde sos"],["Depuis combien de temps habitez-vous en France ?","Desde cuándo vivís en Francia"],["Qu'est-ce que vous avez étudié ?","Qué estudiaste"],["Parlez-moi de votre expérience professionnelle.","Tu experiencia laboral"],["Qu'est-ce que vous faites actuellement ?","Qué hacés ahora"],["Quelles sont vos qualités ?","Tus cualidades"],["Quel est votre principal défaut ?","Tu principal defecto"],["Pourquoi voulez-vous travailler chez nous ?","Por qué querés trabajar ahí"],["Pourquoi ce poste vous intéresse ?","Por qué te interesa el puesto"],["Quelles langues parlez-vous ?","Qué idiomas hablás"],["Est-ce que vous aimez travailler en équipe ?","Si te gusta trabajar en equipo"],["Où vous voyez-vous dans cinq ans ?","Dónde te ves en cinco años"],["Quand pouvez-vous commencer ?","Cuándo podés empezar"],["Quel salaire souhaitez-vous ?","Qué sueldo pretendés"],["Avez-vous des questions ?","Si tenés preguntas"]];
+let eCur=null,eS={ok:0,bad:0};
+function eNext(){const q=rnd(DQ);const others=shuffle(DQ.filter(x=>x!==q)).slice(0,3);eCur={q,done:false};
+ document.getElementById('eBox').innerHTML=`<div class="bubble blur" id="eT">👔 ${esc(q[0])}</div><div class="row2" style="margin-bottom:10px"><button class="btn sec" style="margin:0" id="eRep">🔊 Escuchar</button><button class="btn sec" style="margin:0" id="eShow">👁️ Ver texto</button></div>
+ <div class="opts">${shuffle([q,...others]).map(o=>`<button class="opt" data-o="${esc(o[1])}">${esc(o[1])}</button>`).join('')}</div><div class="fbk" id="eF"></div>`;
+ speak(q[0]);document.getElementById('eRep').onclick=()=>speak(q[0]);document.getElementById('eShow').onclick=()=>document.getElementById('eT').classList.toggle('blur');
+ document.querySelectorAll('#eBox .opt').forEach(b=>b.onclick=()=>{if(eCur.done)return;eCur.done=true;const ok=b.dataset.o===q[1];document.querySelectorAll('#eBox .opt').forEach(x=>x.classList.add(x.dataset.o===q[1]?'ok':x===b?'bad':'dim'));
+  document.getElementById('eT').classList.remove('blur');ok?(eS.ok++,okS(eS.ok%12)):(eS.bad++,badS());eOk.textContent=eS.ok;eBad.textContent=eS.bad;
+  document.getElementById('eF').innerHTML=(ok?'✅ ¡Bien!':'❌ Escuchá de nuevo.')+' <button class="btn" style="margin-top:8px" onclick="eNext()">Siguiente</button>'})}
+/* ===== Simulación ===== */
+let sI=-1,sSteps=[];
+function sStart(){sI=0;const extra=shuffle([
+ {ex:"Quel est votre principal défaut ?",id:["Je suis un peu perfectionniste : parfois, je passe trop de temps sur un détail.","Je suis un peu impatient, mais j'apprends à être plus calme."]},
+ {ex:"Est-ce que vous aimez travailler en équipe ?",id:["Oui, beaucoup. Dans mon dernier travail, j'étais dans une équipe de dix personnes.","Oui, j'aime partager des idées avec mes collègues."]},
+ {ex:"Où vous voyez-vous dans cinq ans ?",id:["Dans cinq ans, j'aimerais être responsable d'une équipe dans votre entreprise.","J'espère avoir plus d'expérience et parler très bien français."]},
+ {ex:"Quel salaire souhaitez-vous ?",id:["Je voudrais un salaire qui correspond à mon expérience. Quel est le salaire prévu pour ce poste ?","Je suis ouvert à la discussion."]}]).slice(0,2);
+ sSteps=[
+ {ex:"Bonjour, asseyez-vous, je vous en prie. Alors, présentez-vous.",id:["Bonjour monsieur, merci de me recevoir. Je m'appelle … , j'ai … ans et je suis argentin.","Bonjour madame. Je me présente : je m'appelle … et j'habite à Lyon depuis six mois."]},
+ {ex:"Qu'est-ce que vous avez étudié ?",id:["J'ai fait des études d'ingénieur à l'université de Buenos Aires.","J'ai un diplôme de technicien et j'ai aussi suivi des formations."]},
+ {ex:"Parlez-moi de votre expérience professionnelle.",id:["J'ai travaillé pendant trois ans comme ingénieur dans une entreprise de technologie.","Depuis deux ans, je travaille comme technicien. J'étais responsable d'un projet important."]},
+ {ex:"Quelles sont vos qualités ?",id:["Je suis sérieux, organisé et curieux. J'apprends vite.","Je suis très travailleur, ponctuel et j'aime résoudre des problèmes."]},
+ ...extra,
+ {ex:"Pourquoi voulez-vous travailler chez nous ?",id:["Votre entreprise est très connue et innovante. Je voudrais développer mes compétences ici.","Ce poste m'intéresse parce que j'aime ce secteur et je voudrais relever un nouveau défi."]},
+ {ex:"Et le français ? Vous parlez quelles langues ?",id:["Je parle espagnol, c'est ma langue maternelle, et anglais couramment. Je prends des cours de français depuis un an.","Mon français n'est pas parfait, mais je fais des progrès tous les jours."]},
+ {ex:"Quand pouvez-vous commencer ?",id:["Je suis disponible tout de suite.","Je pourrais commencer le mois prochain."]},
+ {ex:"Très bien. Vous avez des questions ?",id:["Oui. Quels sont les horaires de travail ? Et est-ce qu'il y a des possibilités de formation ?","Oui : c'est un CDI ou un CDD ?"]},
+ {ex:"Nous vous recontacterons la semaine prochaine. Merci d'être venu.",id:["Merci beaucoup pour cet entretien, monsieur. Au revoir, bonne journée !","C'est moi qui vous remercie. J'attends votre réponse. Au revoir !"]}];sRender()}
+function sRender(){const st=sSteps[sI],box=document.getElementById('sBox');
+ if(!st){box.innerHTML='<div class="big">🎉</div><div class="prompt">¡Terminaste la entrevista!</div><button class="btn" onclick="sStart()">🔄 Otra vez (preguntas variadas)</button>';okS(8);return}
+ box.innerHTML=`<p class="legend" style="text-align:center">Pregunta ${sI+1} de ${sSteps.length}</p><div class="bubble blur" id="sEx">👔 ${esc(st.ex)}</div>
+ <div class="row2"><button class="btn sec" style="margin:0" id="sRep">🔊 Repetir</button><button class="btn sec" style="margin:0" id="sShow">👁️ Ver texto</button></div>
+ <div class="tip">🗣️ Respondé en voz alta con tus datos. Después mirá las ideas.</div><button class="btn sec" id="sIdea">💡 Ideas de respuesta</button><div id="sIdeas"></div>
+ <button class="btn" id="sNext">Siguiente ➡</button>`;
+ const ex=document.getElementById('sEx');speak(st.ex);document.getElementById('sRep').onclick=()=>speak(st.ex);document.getElementById('sShow').onclick=()=>ex.classList.toggle('blur');
+ document.getElementById('sIdea').onclick=()=>{document.getElementById('sIdeas').innerHTML=st.id.map(t=>`<div class="bubble me"><span class="say">${esc(t)}</span></div>`).join('');ex.classList.remove('blur')};
+ document.getElementById('sNext').onclick=()=>{sI++;sRender()}}
+/* ===== Mi presentación ===== */
+const B={nat:[["argentin","argentine","argentino/a"],["uruguayen","uruguayenne","uruguayo/a"],["chilien","chilienne","chileno/a"],["espagnol","espagnole","español/a"],["mexicain","mexicaine","mexicano/a"]],
+ since:[["un mois","1 mes"],["trois mois","3 meses"],["six mois","6 meses"],["un an","1 año"],["deux ans","2 años"]],
+ job:[["ingénieur","ingénieure","ingeniero/a"],["technicien","technicienne","técnico/a"],["informaticien","informaticienne","informático/a"],["professeur","professeure","profesor/a"],["chercheur","chercheuse","investigador/a"],["comptable","comptable","contador/a"],["architecte","architecte","arquitecto/a"],["infirmier","infirmière","enfermero/a"]],
+ exp:[["","sin experiencia"],["un an","1 año"],["deux ans","2 años"],["trois ans","3 años"],["cinq ans","5 años"],["dix ans","10 años"]],
+ sec:[["de technologie","tecnología"],["d'énergie","energía"],["industrielle","industria"],["de construction","construcción"],["de santé","salud"],["d'éducation","educación"],["de finance","finanzas"]],
+ qual:[["sérieux","sérieuse","serio/a"],["organisé","organisée","organizado/a"],["motivé","motivée","motivado/a"],["curieux","curieuse","curioso/a"],["travailleur","travailleuse","trabajador/a"],["ponctuel","ponctuelle","puntual"],["dynamique","dynamique","dinámico/a"],["autonome","autonome","autónomo/a"],["créatif","créative","creativo/a"]],
+ lang:[["espagnol (langue maternelle)","español nativo"],["anglais couramment","inglés fluido"],["un peu français","algo de francés"],["portugais","portugués"],["italien","italiano"]],
+ mot:[["votre entreprise est très connue","empresa conocida"],["votre entreprise est innovante","innovadora"],["c'est une entreprise internationale","internacional"],["je voudrais développer mes compétences","desarrollar competencias"],["je voudrais relever un nouveau défi","nuevo desafío"],["j'aime beaucoup ce secteur","me gusta el sector"],["j'aimerais améliorer mon français","mejorar francés"]],
+ ask:[["Quels sont les horaires de travail ?","horarios"],["C'est un CDI ou un CDD ?","tipo de contrato"],["Est-ce qu'il y a des possibilités de formation ?","capacitaciones"],["Quand est-ce que je pourrais commencer ?","cuándo empezar"],["Comment est l'équipe ?","el equipo"]]};
+const sel=(id,arr,lab)=>document.getElementById(id).innerHTML=arr.map((o,i)=>`<option value="${i}">${esc(o[o.length-1])}</option>`).join('');
+sel('bNat',B.nat);sel('bSince',B.since);sel('bJob',B.job);sel('bExp',B.exp);sel('bSec',B.sec);bSince.value=2;bExp.value=3;
+const chips=(id,arr,def)=>document.getElementById(id).innerHTML=arr.map((o,i)=>`<label><input type="checkbox" value="${i}" ${def.includes(i)?'checked':''}>${esc(o[o.length-1])}</label>`).join('');
+chips('bQual',B.qual,[0,1,3]);chips('bLang',B.lang,[0,1,2]);chips('bMot',B.mot,[1,3,6]);chips('bAsk',B.ask,[0,2]);
+const ck=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>+i.value);
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1]}
+function clauses(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1]}
+const NW={18:'dix-huit',19:'dix-neuf',20:'vingt',21:'vingt et un',22:'vingt-deux',23:'vingt-trois',24:'vingt-quatre',25:'vingt-cinq',26:'vingt-six',27:'vingt-sept',28:'vingt-huit',29:'vingt-neuf',30:'trente',31:'trente et un',32:'trente-deux',33:'trente-trois',34:'trente-quatre',35:'trente-cinq',36:'trente-six',37:'trente-sept',38:'trente-huit',39:'trente-neuf',40:'quarante'};
+document.getElementById('bGo').onclick=()=>{const f=bGen.value==='f'?1:0,name=bName.value.trim(),age=+bAge.value,city=bCity.value.trim()||'Lyon';
+ const nat=B.nat[+bNat.value][f],job=B.job[+bJob.value][f],exp=B.exp[+bExp.value][0],sec=B.sec[+bSec.value][0];
+ const qual=ck('bQual').map(i=>B.qual[i][f]),lang=ck('bLang').map(i=>B.lang[i][0]),mot=ck('bMot').map(i=>B.mot[i][0]),ask=ck('bAsk').map(i=>B.ask[i][0]);
+ const p=['Bonjour monsieur, merci de me recevoir.'];
+ p.push(`Je m'appelle ${name||'…'}, j'ai ${NW[age]||age} ans et je suis ${nat}. J'habite à ${city} depuis ${B.since[+bSince.value][0]}.`);
+ p.push(`Je suis ${job}. J'ai fait mes études à ${bUni.value.trim()||'Buenos Aires'}.`);
+ if(exp)p.push(`J'ai travaillé pendant ${exp} dans une entreprise ${sec}.`);else p.push(`Je n'ai pas encore beaucoup d'expérience, mais j'ai fait des stages et je suis prêt${f?'e':''} à apprendre.`);
+ if(qual.length)p.push(`Je suis ${list(qual)}, et j'aime travailler en équipe.`);
+ {const nat=ck('bLang').includes(0),rest=ck('bLang').filter(i=>i).map(i=>B.lang[i][0]);if(nat)p.push(`Ma langue maternelle est l'espagnol.${rest.length?' Je parle aussi '+list(rest)+'.':''}`);else if(rest.length)p.push(`Je parle ${list(rest)}.`)}
+ if(mot.length){const m=mot.map((x,i)=>x);p.push(`Je voudrais travailler chez vous parce que ${m[0]}${m.length>1?'. En plus, '+list(m.slice(1)):''}.`)}
+ p.push(`Je suis disponible tout de suite.`);
+ if(ask.length){const a=ask.join(' ');p.push(`J'ai ${ask.length>1?(ask.length>2?'quelques questions':'deux questions'):'une question'} : ${a.charAt(0).toLowerCase()+a.slice(1)}`)}
+ p.push('Merci beaucoup pour cet entretien. Au revoir, monsieur !');
+ const txt=p.join('\n');const o=document.getElementById('out');o.textContent=txt;o.classList.remove('hide');bActs.classList.remove('hide');okS(6);
+ document.getElementById('bSpeak').onclick=()=>speak(txt.replace(/…/g,''));document.getElementById('bCopy').onclick=()=>{try{navigator.clipboard.writeText(txt);bCopy.textContent='✅ Copiado'}catch(e){}}};
+</script></body></html>
