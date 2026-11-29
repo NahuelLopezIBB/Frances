@@ -95,6 +95,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:#4b6b67;margin:10px 0
 
 <section id="quiz" class="hide"><div class="card">
 <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px" id="qmodes"></div>
+<label style="display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0 2px;cursor:pointer"><input type="checkbox" id="qThink" style="width:20px;height:20px;accent-color:var(--teal)"> 🙈 Pensar primero (ocultar opciones)</label>
 <div class="stats"><span>✅ <b id="qOk">0</b></span><span>🔥 <b id="qStreak">0</b></span><span>🏆 <b id="qBest">0</b></span></div>
 <div id="qBox"></div></div></section>
 
@@ -170,6 +171,8 @@ document.getElementById('phrases').innerHTML=PHRASES.map(p=>`<li><span class="sa
 const QM=[['emoji','🖼️ Emoji → francés'],['es','🇦🇷 Español → francés'],['fr','🇫🇷 Francés → español'],['gen','⚧ ¿le o la?']];let qMode='emoji',qCur=null,qS=LS.g('lect_quiz',{ok:0,st:0,best:0});
 document.getElementById('qmodes').innerHTML=QM.map(([k,n])=>`<button class="opt" style="font-size:13px;padding:7px 10px" data-m="${k}">${n}</button>`).join('');
 document.getElementById('qmodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;qMark();qNext()};
+try{document.getElementById('qThink').checked=localStorage.getItem('quiz_think')==='1'}catch(e){}
+document.getElementById('qThink').onchange=e=>{try{localStorage.setItem('quiz_think',e.target.checked?'1':'0')}catch(x){}qNext()};
 function qMark(){document.querySelectorAll('#qmodes button').forEach(b=>b.style.borderColor=b.dataset.m===qMode?'var(--teal)':'')}qMark();
 function qStats(){qOk.textContent=qS.ok;qStreak.textContent=qS.st;qBest.textContent=qS.best;LS.s('lect_quiz',qS)}qStats();
 const nouns=()=>ALL.filter(w=>w.g==='m'||w.g==='f');
@@ -180,7 +183,14 @@ function qNext(){const box=document.getElementById('qBox');let pool=qMode==='gen
   else{ans=w.fr;opts=shuffle([w,...others]).map(x=>x.fr);prompt=qMode==='es'?`<b style="font-size:22px">${esc(w.es)}</b>`:'';big=qMode==='emoji'?w.e:''}}
  qCur={w,ans};box.innerHTML=`${big?`<div class="big">${big}</div>`:''}<div class="prompt">${prompt}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fbk" id="qF"></div>`;
  if(qMode==='fr')speak(w.fr);
- box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qAns(b))}
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qAns(b));
+ if(document.getElementById('qThink').checked){const o=box.querySelector('.opts');o.style.display='none';const r=document.createElement('div');r.className='row2';
+  r.innerHTML='<button class="btn sec" style="margin:0">👀 Ver opciones</button><button class="btn" style="margin:0">💡 Ver respuesta</button>';o.before(r);
+  const [v,s]=r.querySelectorAll('button');v.onclick=()=>{r.remove();o.style.display=''};
+  s.onclick=()=>{r.remove();o.style.display='';const c=[...box.querySelectorAll('.opt')].find(x=>x.dataset.o===qCur.ans);
+   const f=document.getElementById('qF');f.innerHTML='¿La sabías? <button class="opt" style="padding:6px 12px;font-size:15px">✅ Sí</button> <button class="opt" style="padding:6px 12px;font-size:15px">❌ No</button>';
+   box.querySelectorAll('.opt').forEach(x=>{if(!f.contains(x))x.classList.add(x===c?'ok':'dim')});speak(qCur.w.fr);
+   const [y,n]=f.querySelectorAll('button');y.onclick=()=>{qCur.done=false;qAns(c)};n.onclick=()=>{qCur.done=false;const w=[...box.querySelectorAll('.opts .opt')].find(x=>x!==c);qAns(w)};qCur.done=true}}}
 function qAns(b){if(qCur.done)return;qCur.done=true;const ok=b.dataset.o===qCur.ans;document.querySelectorAll('#qBox .opt').forEach(x=>x.classList.add(x.dataset.o===qCur.ans?'ok':x===b?'bad':'dim'));
  if(ok){qS.ok++;qS.st++;qS.best=Math.max(qS.best,qS.st);okS(qS.st)}else{qS.st=0;badS()}qStats();
  const w=qCur.w;document.getElementById('qF').innerHTML=`${ok?(qS.st>=5?'🔥 ¡Racha de '+qS.st+'!':'✅ ¡Bien!'):'❌'} <span class="say">${esc(w.fr)}</span> = ${esc(w.es)}`;speak(w.fr);setTimeout(qNext,ok?1300:2600)}

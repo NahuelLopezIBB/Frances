@@ -381,7 +381,7 @@ function question(){if(!G)return;if(G.i>=G.items.length){if(G.mode==='sprint'){G
   :`<input class="typed" id="ty" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="escribí la forma…"><button class="btn bg" style="margin-top:12px" onclick="answerTyped()">COMPROBAR</button>`}
  <button class="mic" onclick="listen(this)">🎤 Decila en voz alta (+5 XP)</button></div>
  <div class="combo" id="cb">${G.combo>=2?'🔥 x'+G.combo:''}</div><div class="fb" id="fb"></div>`;
- if(mode==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMC(b));
+ if(mode==='mc'){document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMC(b));thinkGate()}
  else{const t=$('#ty');t.focus();t.onkeydown=e=>{if(e.key==='Enter')answerTyped()}}}
 function gramQ(it){const g=it.g,prog=G.i/G.items.length;
  const q=esc(g.q).replace('___','<span style="display:inline-block;min-width:70px;border-bottom:3px solid #a78bfa;color:#7c3aed">&nbsp;?&nbsp;</span>');
@@ -391,7 +391,13 @@ function gramQ(it){const g=it.g,prog=G.i/G.items.length;
  <div style="font-size:23px;font-weight:800;margin:16px 4px 4px;line-height:1.35">${q}</div>
  <div class="opts">${g.o.slice().sort(()=>Math.random()-.5).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>
  <div class="combo" id="cb">${G.combo>=2?'🔥 x'+G.combo:''}</div><div class="fb" id="fb"></div>`;
- document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMC(b))}
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMC(b));thinkGate()}
+function thinkGate(){if(!S.cfg.think)return;const o=document.querySelector('.opts');if(!o)return;o.style.display='none';const r=document.createElement('div');r.className='grid2';r.style.marginTop='14px';
+ r.innerHTML='<button class="btn bw">👀 Ver opciones</button><button class="btn by">💡 Ver respuesta</button>';o.before(r);const [v,s]=r.querySelectorAll('button');
+ v.onclick=()=>{SND.tap();r.remove();o.style.display=''};
+ s.onclick=()=>{SND.tap();o.style.display='';const it=G.items[G.i],a=ansOf(it),c=[...o.querySelectorAll('.opt')].find(x=>x.dataset.o===a);o.querySelectorAll('.opt').forEach(x=>{x.onclick=null;x.classList.add(x===c?'ok':'dim')});
+  speak(it.g?gramSay(it.g,a):a);r.innerHTML='<button class="btn bg">✅ La sabía</button><button class="btn br">❌ No la sabía</button>';const [y,n]=r.querySelectorAll('button');
+  y.onclick=()=>{r.remove();result('ok',c)};n.onclick=()=>{r.remove();result('bad',c)}}}
 function answerMC(b){if(G.answered)return;const it=G.items[G.i],a=ansOf(it),ok=b.dataset.o===a;
  document.querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===a)x.classList.add('ok');else if(x===b)x.classList.add('bad');else x.classList.add('dim')});result(ok?'ok':'bad',b)}
 function answerTyped(){if(G.answered)return;const it=G.items[G.i],a=ansOf(it),t=$('#ty');let r=check(t.value,a);if(r==='mid'&&S.cfg.acc)r='ok';t.classList.add(r);t.blur();result(r,t)}
@@ -460,6 +466,7 @@ function settings(){const c=S.cfg;
  <label><span>🔊 Sonidos</span><input type="checkbox" ${c.sound?'checked':''} onchange="S.cfg.sound=this.checked;save();SND.ok(3)"></label>
  <label><span>📳 Vibración ${navigator.vibrate?'':'<small style="color:var(--mut)">(no disponible aquí)</small>'}</span><input type="checkbox" ${c.vib?'checked':''} onchange="S.cfg.vib=this.checked;save();vib([40,40,40])"></label>
  <label><span>🗣️ Pronunciar la respuesta</span><input type="checkbox" ${c.speak?'checked':''} onchange="S.cfg.speak=this.checked;save()"></label>
+ <label><span>🙈 Pensar primero (ocultar opciones)</span><input type="checkbox" ${c.think?'checked':''} onchange="S.cfg.think=this.checked;save()"></label>
  <label><span>Aceptar sin acentos (modo escribir)</span><input type="checkbox" ${c.acc?'checked':''} onchange="S.cfg.acc=this.checked;save()"></label>
  <h3>Voz francesa</h3><select style="width:100%;padding:12px;border-radius:14px;font:inherit" onchange="S.voice=this.value;save();speak('Bonjour, on conjugue ensemble ?')">${voices.length?voices.map(v=>`<option ${v.name===S.voice?'selected':''}>${esc(v.name)}</option>`).join(''):'<option>Sin voz francesa instalada</option>'}</select>
  <button class="btn br" style="margin-top:26px" onclick="if(confirm('¿Borrar todo tu progreso?')){localStorage.removeItem(KEY);location.reload()}">Reiniciar progreso</button></div>`+nav()}
