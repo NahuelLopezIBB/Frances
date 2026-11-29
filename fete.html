@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#BE185D"><title>La fête — vocabulario A2</title><style>
+:root{--teal:#BE185D;--teal2:#9D174D;--bg:#FDF2F8;--line:#F5D0E3;--m:#2563EB;--f:#DB2777;--ok:#16A34A;--bad:#DC2626;--y:#FACC15}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#13312e;line-height:1.45}
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
+header .t{max-width:760px;margin:0 auto;padding:12px 16px 6px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}header a{color:#ccfbf1;font-size:14px}
+.tabs{max-width:760px;margin:0 auto;display:flex;overflow-x:auto;gap:4px;padding:0 10px 8px}
+.tabs button{flex:none;border:0;border-radius:20px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;background:#ffffff22;color:#fff;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--teal)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{color:var(--teal);font-size:19px;margin:6px 0 10px}h3{font-size:15px;margin:14px 0 6px;color:var(--teal2)}
+.legend{font-size:13px;color:#4b6b67}.legend b.m{color:var(--m)}.legend b.f{color:var(--f)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.w{border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:8px;align-items:center;background:#fff;transition:background .15s}
+.w:hover,.w.playing{background:#FEF9C3}
+.w .e{font-size:24px;flex:none}.w .fr{font-weight:700}.w .es{font-size:12px;color:#5f7b77}
+.fr.m{color:var(--m)}.fr.f{color:var(--f)}.fr.n{color:#0f3f3a}
+.say{cursor:pointer;border-radius:4px;color:#1d4ed8}.say:hover,.say.playing{background:#FEF9C3}
+.say::after{content:" 🔊";font-size:11px;opacity:.45}
+ul.ph{padding-left:18px;margin:4px 0}ul.ph li{margin:4px 0}
+.model p{margin:8px 0}.model .tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--teal);border-radius:10px;padding:1px 8px;margin-right:6px;vertical-align:middle}
+.tip{background:#ECFEFF;border-left:4px solid var(--teal);padding:8px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+/* juegos */
+.stats{display:flex;gap:10px;justify-content:center;font-weight:800;margin:6px 0 10px}.stats span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+.big{font-size:84px;text-align:center;line-height:1.1;margin:6px 0}
+.prompt{text-align:center;font-size:18px;font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:9px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--line);color:#13312e}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{background:#DCFCE7;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}.opt.bad{background:#FEE2E2;border-color:var(--bad);box-shadow:0 4px 0 var(--bad)}.opt.dim{opacity:.45}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:var(--teal);box-shadow:0 4px 0 var(--teal2);cursor:pointer;margin-top:12px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal2)}
+.btn.sec{background:#fff;color:var(--teal);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.fbk{text-align:center;font-weight:800;min-height:26px;margin-top:10px}
+.flip{perspective:900px;height:230px;margin:10px 0;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip .fb{transform:rotateY(180deg);background:#F0FDFA}
+.flip .fr{font-size:28px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select,input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+label.f{display:block;font-size:13px;font-weight:700;color:#4b6b67;margin:10px 0 3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.chips input{display:none}.chips label:has(input:checked){background:var(--teal);color:#fff;border-color:var(--teal)}
+#out{white-space:pre-wrap;font-size:16px;background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:14px;margin-top:12px}
+.hide{display:none}
+.warn{background:#FEF9C3;border:1px solid #EAB308;padding:8px 12px;border-radius:10px;font-size:13px;margin:10px 0;display:none}
+
+.tok{display:inline-block;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 11px;margin:4px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--line)}.tok.used{opacity:.25;pointer-events:none}
+#oAns{min-height:56px;border:2px dashed var(--teal);border-radius:14px;padding:6px;margin:10px 0;background:#fff}
+
+#mGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:380px;margin:0 auto}#mGrid button{aspect-ratio:1;border:2px solid var(--line);background:#fff;border-radius:8px;font-size:20px;cursor:pointer;padding:0}#mGrid button.st{background:#FCE7F3}#mGrid button.path{background:#FEF3C7}#mGrid button.ok{background:#DCFCE7;border-color:var(--ok)}#mGrid button.bad{background:#FEE2E2;border-color:var(--bad)}
+</style></head><body>
+<header><div class="t"><h1>🎉 La fête</h1><a href="index.html">← Inicio</a></div>
+<div class="tabs" id="tabs"><button data-t="voc" class="on">📖 Vocabulario</button><button data-t="mod">📝 Modelo</button><button data-t="dir">🧭 Calles</button><button data-t="map">🗺️ Mapa</button><button data-t="quiz">🎯 Quiz</button><button data-t="order">🧩 Ordená</button><button data-t="flash">🃏 Tarjetas</button><button data-t="build">✍️ Mi mensaje</button></div></header>
+<main>
+<div class="warn" id="warn">No hay voz francesa en este navegador: no se va a escuchar la pronunciación.</div>
+
+<section id="voc">
+<div class="card"><h2>La situación</h2>
+<p class="legend">Un amigo te invita a una fiesta. Tenés que <b>aceptar</b>, <b>ofrecer ayuda</b>, preguntar <b>qué se come</b>, <b>cómo vestirte</b> y <b>cómo llegar</b>. Las palabras de transporte y de direcciones están en la pestaña <b>🧭 Calles</b>.</p>
+<p class="legend">Colores: <b class="m">azul = masculino (le / un)</b> · <b class="f">rosa = femenino (la / une)</b>. Tocá cualquier palabra para escucharla.</p></div>
+<div id="vocList"></div>
+</section>
+
+<section id="mod" class="hide">
+<div class="card"><h2>Las 5 cosas que tenés que decir</h2>
+<ol><li><b>Aceptar</b> y agradecer: <span class="say">Avec plaisir ! Merci pour l'invitation.</span></li><li><b>Confirmar</b> día y hora: <span class="say">C'est samedi à quelle heure ?</span></li><li><b>Ofrecer ayuda</b>: <span class="say">Qu'est-ce que je peux apporter ?</span></li><li><b>Preguntar</b> por la comida y la ropa: <span class="say">Qu'est-ce qu'on va manger ?</span> <span class="say">Comment je dois m'habiller ?</span></li><li><b>Cómo llegar</b>: <span class="say">C'est où, exactement ? Comment je peux venir ?</span></li></ol>
+<div class="tip">Para sumar puntos: futur proche (<span class="say">je vais apporter un dessert</span>), conditionnel de cortesía (<span class="say">je voudrais savoir s'il y a un dress code</span>), pronombres (<span class="say">je t'appelle demain</span>, <span class="say">j'en apporte deux</span>, <span class="say">j'y vais en métro</span>) e imperativo para las indicaciones (<span class="say">tourne à gauche</span>).</div></div>
+<div class="card model"><h2>Diálogo modelo 📞 <small style="font-size:13px;color:#7a5b6b">tocá cada frase</small></h2>
+<p><b>Léa :</b> <span class="say">Salut ! Samedi, je fais une fête pour mon anniversaire. Ça te dit de venir ?</span></p>
+<p><b>Toi :</b> <span class="say">Oh, avec plaisir ! Merci pour l'invitation. C'est à quelle heure ?</span></p>
+<p><b>Léa :</b> <span class="say">À partir de vingt heures, chez moi.</span></p>
+<p><b>Toi :</b> <span class="say">Super ! Je peux t'aider ? Qu'est-ce que je peux apporter ?</span></p>
+<p><b>Léa :</b> <span class="say">Si tu veux, tu peux apporter des boissons.</span></p>
+<p><b>Toi :</b> <span class="say">D'accord, j'apporte des boissons et un dessert. Qu'est-ce qu'on va manger ?</span></p>
+<p><b>Léa :</b> <span class="say">Il y aura des pizzas et des salades. Il y a aussi des plats végétariens.</span></p>
+<p><b>Toi :</b> <span class="say">Parfait ! Et comment je dois m'habiller ? C'est chic ?</span></p>
+<p><b>Léa :</b> <span class="say">Non, c'est une soirée décontractée. Un jean, ça va très bien.</span></p>
+<p><b>Toi :</b> <span class="say">Et comment je peux venir chez toi ?</span></p>
+<p><b>Léa :</b> <span class="say">Prends le métro, ligne quatre, et descends à la station République. Ensuite, prends la deuxième rue à gauche, continue tout droit, et c'est le numéro douze, en face de la boulangerie.</span></p>
+<p><b>Toi :</b> <span class="say">Génial, merci ! Je viens plus tôt pour t'aider à préparer ? À samedi !</span></p>
+</div>
+<div class="card model"><h2>Mensaje escrito modelo ✉️</h2>
+<p><span class="say">Salut Léa !</span></p>
+<p><span class="say">Merci beaucoup pour ton invitation, je viens avec plaisir !</span> <span class="say">Je voudrais savoir ce que je peux apporter : des boissons, un dessert ?</span> <span class="say">Je peux aussi venir un peu plus tôt pour t'aider à préparer.</span></p>
+<p><span class="say">Est-ce qu'il y a un thème ou un dress code ?</span> <span class="say">Je ne sais pas comment m'habiller.</span></p>
+<p><span class="say">Enfin, je vais venir en métro : quelle est la station la plus proche de chez toi ?</span></p>
+<p><span class="say">À samedi ! Bises.</span></p>
+<div class="tip">Si no podés ir: <span class="say">Je suis désolé, je ne peux pas venir parce que je travaille samedi soir.</span> <span class="say">C'est dommage ! Une autre fois ?</span></div></div>
+<div class="card"><h2>Frases comodín</h2><ul class="ph" id="phrases"></ul></div>
+</section>
+
+<section id="dir" class="hide">
+<div class="card"><h2>🚌 Medios de transporte</h2>
+<div class="tip"><b>en</b> + vehículo cerrado en el que entrás: <span class="say">en bus, en métro, en train, en voiture, en taxi, en avion</span>.<br><b>à</b> + lo que montás o tus pies: <span class="say">à pied, à vélo, à moto, à cheval</span>.</div>
+<div id="trList"></div></div>
+<div class="card"><h2>🧭 Indicaciones en la calle</h2>
+<div class="tip">Con <b>tu</b> (amigos) o con <b>vous</b> (formal): <span class="say">tourne à gauche</span> / <span class="say">tournez à gauche</span>. Recordá: en el imperativo de los -ER, la forma de tu no lleva -s.</div>
+<div id="dirList"></div></div>
+<div class="card"><h2>❓ Preguntar el camino</h2><ul class="ph" id="askList"></ul></div>
+<div class="card model"><h2>Ejemplo de indicaciones</h2>
+<p><span class="say">Excusez-moi, monsieur, pour aller à la gare, s'il vous plaît ?</span></p>
+<p><span class="say">C'est facile : allez tout droit jusqu'au feu, puis tournez à droite. Traversez la place, prenez la première rue à gauche, et la gare est au bout de la rue, à côté du parc.</span></p>
+<p><span class="say">C'est loin ?</span> <span class="say">Non, c'est à dix minutes à pied.</span></p></div>
+</section>
+
+<section id="map" class="hide"><div class="card">
+<div class="prompt">Seguí las indicaciones y tocá la casilla donde terminás</div>
+<p class="legend" style="text-align:center">🧍 = vos, mirando hacia arriba (⬆️ = el norte). Cada casilla es una cuadra.</p>
+<div class="stats"><span>✅ <b id="mOk">0</b></span><span>❌ <b id="mBad">0</b></span></div>
+<div id="mText" style="background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;font-weight:700;font-size:17px;margin-bottom:10px"></div>
+<div class="row2" style="margin-bottom:8px"><button class="btn sec" style="margin:0" id="mHear">🔊 Escuchar</button><button class="btn sec" style="margin:0" id="mNew">🔄 Otra</button></div>
+<div id="mGrid"></div><div class="fbk" id="mF"></div></div></section>
+
+<section id="quiz" class="hide"><div class="card">
+<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px" id="qmodes"></div>
+<div class="stats"><span>✅ <b id="qOk">0</b></span><span>🔥 <b id="qStreak">0</b></span><span>🏆 <b id="qBest">0</b></span></div>
+<div id="qBox"></div></div></section>
+
+<section id="order" class="hide"><div class="card">
+<div class="prompt">Tocá las palabras en orden para armar la frase</div>
+<div class="stats"><span>✅ <b id="oOk">0</b></span><span>❌ <b id="oBad">0</b></span></div>
+<div class="legend" id="oEs" style="text-align:center;font-size:15px"></div>
+<div id="oAns"></div><div id="oToks" style="text-align:center"></div>
+<div class="row2"><button class="btn sec" id="oUndo">↩ Borrar</button><button class="btn" id="oCheck">Comprobar</button></div>
+<div class="fbk" id="oF"></div></div></section>
+
+<section id="flash" class="hide"><div class="card">
+<label class="f">Categoría</label><select id="fCat"></select>
+<div class="flip" id="fl"><div class="in"><div class="fa" id="fA"></div><div class="fb" id="fB"></div></div></div>
+<div class="row2"><button class="btn sec" id="fNo">😕 Repasar</button><button class="btn" id="fYes">😎 La sabía</button></div>
+<p class="legend" style="text-align:center">Tocá la tarjeta para darla vuelta. Quedan <b id="fLeft"></b> en esta vuelta.</p></div></section>
+
+<section id="build" class="hide"><div class="card"><h2>Armá tu mensaje</h2>
+<p class="legend">Elegí las opciones y se arma un mensaje correcto para responder a la invitación. Podés escucharlo y copiarlo.</p>
+<div class="row2"><div><label class="f">Nombre de quien invita</label><input type="text" id="bName" value="Léa"></div><div><label class="f">Respuesta</label><select id="bAns"></select></div></div>
+<div class="row2"><div><label class="f">Tipo de fiesta</label><select id="bOcc"></select></div><div><label class="f">Tu género</label><select id="bGen"><option value="m">masculino</option><option value="f">femenino</option></select></div></div>
+<label class="f">Qué ofrecés llevar</label><div class="chips" id="bBring"></div>
+<label class="f">Ayuda que ofrecés</label><div class="chips" id="bHelp"></div>
+<label class="f">Preguntas sobre la comida</label><div class="chips" id="bFood"></div>
+<label class="f">Pregunta sobre la ropa</label><select id="bDress"></select>
+<div class="row2"><div><label class="f">Cómo vas a ir</label><select id="bTr"></select></div><div><label class="f">Pregunta para llegar</label><select id="bWay"></select></div></div>
+<label class="f">Despedida</label><select id="bBye"></select>
+<button class="btn" id="bGo">✨ Generar mensaje</button>
+<div id="out" class="hide"></div>
+<div class="row2 hide" id="bActs"><button class="btn sec" id="bSpeak">🔊 Escuchar</button><button class="btn sec" id="bCopy">📋 Copiar</button></div>
+</div></section>
+</main>
+<script>
+const VOC={
+ '🎉 La fiesta':[["une fête","una fiesta","🎉","f"],["une soirée","una reunión / fiesta de noche","🌙","f"],["un anniversaire","un cumpleaños","🎂","m"],["un barbecue","un asado / una parrillada","🍖","m"],["une pendaison de crémaillère","una fiesta de inauguración de casa","🏠","f"],["un repas","una comida","🍽️","m"],["une invitation","una invitación","💌","f"],["un invité / une invitée","un invitado / una invitada","🙋","n"],["l'hôte","el anfitrión","🤗","m"],["inviter","invitar","📨","n"],["chez moi / chez toi","en mi casa / en tu casa","🏡","n"],["la musique","la música","🎵","f"],["danser","bailar","💃","n"],["s'amuser","divertirse","😄","n"]],
+ '✅ Aceptar o rechazar':[["Ça te dit de venir ?","¿Te pinta venir?","❓","n"],["Tu es libre samedi ?","¿Estás libre el sábado?","📅","n"],["Avec plaisir !","¡Con gusto!","😊","n"],["Volontiers !","¡Con mucho gusto!","👍","n"],["Bonne idée !","¡Buena idea!","💡","n"],["Je viens !","¡Voy!","🙌","n"],["Merci pour l'invitation !","¡Gracias por la invitación!","🙏","n"],["Je suis désolé, je ne peux pas.","Lo siento, no puedo.","😔","n"],["C'est dommage !","¡Qué lástima!","😞","n"],["Une autre fois ?","¿Otra vez?","🔁","n"],["À samedi !","¡Nos vemos el sábado!","👋","n"]],
+ '🤝 Ofrecer ayuda':[["Je peux t'aider ?","¿Te puedo ayudar?","🤝","n"],["Qu'est-ce que je peux apporter ?","¿Qué puedo llevar?","🎁","n"],["Tu veux que j'apporte quelque chose ?","¿Querés que lleve algo?","🛍️","n"],["apporter","llevar (traer) algo","📦","n"],["venir plus tôt","ir más temprano","⏰","n"],["aider à préparer","ayudar a preparar","👨‍🍳","n"],["mettre la table","poner la mesa","🍽️","n"],["ranger","ordenar","🧹","n"],["faire la vaisselle","lavar los platos","🧼","n"],["faire les courses","hacer las compras","🛒","n"],["s'occuper de la musique","encargarse de la música","🎧","n"]],
+ '🍕 La comida y la bebida':[["Qu'est-ce qu'on va manger ?","¿Qué vamos a comer?","🍴","n"],["Il y a des plats végétariens ?","¿Hay platos vegetarianos?","🥗","n"],["l'apéritif","el aperitivo / la previa","🥂","m"],["l'entrée","la entrada","🥟","f"],["le plat principal","el plato principal","🍝","m"],["le dessert","el postre","🍰","m"],["les boissons","las bebidas","🥤","n"],["sans alcool","sin alcohol","🚫","n"],["une bouteille de vin","una botella de vino","🍷","f"],["de la bière","cerveza","🍺","f"],["un gâteau","una torta","🎂","m"],["des chips","papas fritas (de paquete)","🥔","n"],["de la glace","helado","🍦","f"],["des pizzas","pizzas","🍕","n"],["des empanadas","empanadas","🥟","n"]],
+ '👕 La ropa':[["Comment je dois m'habiller ?","¿Cómo me tengo que vestir?","🤔","n"],["Il y a un dress code ?","¿Hay código de vestimenta?","📋","n"],["une tenue","una vestimenta / un atuendo","👔","f"],["décontracté(e)","informal / casual","👕","n"],["chic / élégant(e)","elegante","🎩","n"],["déguisé(e)","disfrazado","🦸","n"],["une soirée à thème","una fiesta temática","🎭","f"],["un déguisement","un disfraz","🎃","m"],["un costume","un traje","🤵","m"],["une cravate","una corbata","👔","f"],["une robe","un vestido","👗","f"],["une chemise","una camisa","👚","f"],["un jean","un jean","👖","m"],["un tee-shirt","una remera","👕","m"],["des baskets","unas zapatillas","👟","n"],["des chaussures","unos zapatos","👞","n"]],
+ '⏰ Hora y lugar':[["C'est à quelle heure ?","¿A qué hora es?","🕗","n"],["à partir de vingt heures","a partir de las ocho","🕗","n"],["vers vingt et une heures","a eso de las nueve","🕘","n"],["J'arrive vers…","Llego a eso de…","🚶","n"],["Je serai un peu en retard.","Voy a llegar un poco tarde.","⌛","n"],["C'est où, exactement ?","¿Dónde es, exactamente?","📍","n"],["Quelle est ton adresse ?","¿Cuál es tu dirección?","🏷️","n"],["le numéro","el número","🔢","m"],["le code de la porte","el código de la puerta","🔐","m"],["l'interphone","el portero eléctrico","📞","m"]],
+};
+const TRANS=[["à pied","a pie","🚶","n"],["à vélo","en bici","🚲","n"],["à moto","en moto","🏍️","n"],["en bus","en colectivo","🚌","n"],["en métro","en subte","🚇","n"],["en train","en tren","🚆","n"],["en tram","en tranvía","🚊","n"],["en voiture","en auto","🚗","n"],["en taxi","en taxi","🚕","n"],["en covoiturage","en auto compartido","🚙","n"],["un arrêt de bus","una parada de colectivo","🚏","m"],["une station de métro","una estación de subte","Ⓜ️","f"],["la gare","la estación de tren","🚉","f"],["la ligne quatre","la línea cuatro","4️⃣","f"],["un ticket / un billet","un boleto","🎫","m"],["une carte de transport","una tarjeta de transporte","💳","f"],["prendre le bus","tomar el colectivo","🚌","n"],["descendre à…","bajarse en…","⬇️","n"],["changer à…","combinar en…","🔀","n"],["direction…","en dirección a…","➡️","n"],["rater le bus","perder el colectivo","😩","n"],["être en retard","llegar tarde","⏳","n"],["les horaires","los horarios","🕒","n"],["un embouteillage","un embotellamiento","🚦","m"]];
+const DIRS=[["à gauche","a la izquierda","⬅️","n"],["à droite","a la derecha","➡️","n"],["tout droit","derecho","⬆️","n"],["tournez à gauche","doble a la izquierda","↩️","n"],["tournez à droite","doble a la derecha","↪️","n"],["allez tout droit","siga derecho","⬆️","n"],["continuez","continúe","⏩","n"],["traversez la rue","cruce la calle","🚸","n"],["prenez la première rue à droite","tome la primera calle a la derecha","1️⃣","n"],["prenez la deuxième rue à gauche","tome la segunda calle a la izquierda","2️⃣","n"],["jusqu'au feu","hasta el semáforo","🚦","n"],["au carrefour","en el cruce / la esquina","✖️","n"],["au rond-point","en la rotonda","⭕","n"],["au coin de la rue","en la esquina","📐","n"],["au bout de la rue","al final de la calle","🔚","n"],["longez le parc","bordee el parque","🌳","n"],["montez / descendez la rue","suba / baje la calle","↕️","n"],["en face de","enfrente de","🔄","n"],["à côté de","al lado de","↔️","n"],["entre… et…","entre… y…","⏸️","n"],["derrière","detrás de","🔙","n"],["devant","delante de","🔜","n"],["près de / loin de","cerca de / lejos de","📏","n"],["la rue","la calle","🛣️","f"],["l'avenue","la avenida","🛤️","f"],["la place","la plaza","⛲","f"],["le pont","el puente","🌉","m"],["le passage piéton","la senda peatonal","🚸","m"]];
+const ASK=["Excusez-moi, où est la station de métro, s'il vous plaît ?","Pardon, pour aller à la gare, s'il vous plaît ?","Comment est-ce qu'on va à la place de la République ?","C'est loin d'ici ?","C'est à combien de minutes à pied ?","Il y a un bus pour aller au centre-ville ?","Quel bus je dois prendre ?","Je dois descendre à quel arrêt ?","Je suis perdu. Vous pouvez m'aider ?","Vous pouvez répéter plus lentement, s'il vous plaît ?"];
+VOC['🚌 Transporte']=TRANS;VOC['🧭 Direcciones']=DIRS;
+const ALL=[];for(const [c,ws] of Object.entries(VOC))for(const w of ws)ALL.push({fr:w[0],es:w[1],e:w[2],g:w[3],c});
+const PHRASES=["Merci pour l'invitation, je viens avec plaisir !","Qu'est-ce que je peux apporter ? Des boissons ou un dessert ?","Je vais apporter une bouteille de vin.","Je peux venir plus tôt pour t'aider à préparer.","Est-ce qu'il y a un dress code ?","C'est une soirée déguisée ? Quel est le thème ?","Je suis végétarien : il y aura des plats sans viande ?","Je vais venir en métro, ça prend vingt minutes.","Je serai un peu en retard, j'arrive vers vingt et une heures.","Désolé, je ne peux pas venir, je travaille ce soir-là. Une autre fois ?","C'était une super fête, merci beaucoup !"];
+const SENT=[["Merci pour l'invitation !","¡Gracias por la invitación!"],["Avec plaisir, je viens !","¡Con gusto, voy!"],["C'est à quelle heure ?","¿A qué hora es?"],["Qu'est-ce que je peux apporter ?","¿Qué puedo llevar?"],["Je peux venir plus tôt pour t'aider.","Puedo ir más temprano para ayudarte."],["Qu'est-ce qu'on va manger ?","¿Qué vamos a comer?"],["Comment je dois m'habiller ?","¿Cómo me tengo que vestir?"],["C'est une soirée décontractée.","Es una fiesta informal."],["Je vais venir en métro.","Voy a ir en subte."],["Prends la deuxième rue à gauche.","Tomá la segunda calle a la izquierda."],["Continue tout droit jusqu'au feu.","Seguí derecho hasta el semáforo."],["La maison est en face de la boulangerie.","La casa está enfrente de la panadería."],["Descends à la station République.","Bajate en la estación República."],["C'est à dix minutes à pied.","Está a diez minutos caminando."],["Excusez-moi, où est la gare ?","Disculpe, ¿dónde está la estación?"],["Je serai un peu en retard.","Voy a llegar un poco tarde."],["Désolé, je ne peux pas venir.","Perdón, no puedo ir."]];
+/* ===== Voz y sonido ===== */
+let voices=[];function lv(){try{voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('fr')).sort((a,b)=>(b.lang==='fr-FR')-(a.lang==='fr-FR')||(/natural|online|google/i.test(b.name))-(/natural|online|google/i.test(a.name)));document.getElementById('warn').style.display=voices.length?'none':'block'}catch(e){}}
+try{lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+function speak(t,el){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,'').replace(/ \/ /g,', ').replace(/\(e\)/g,''));u.lang='fr-FR';if(voices[0])u.voice=voices[0];u.rate=.9;
+ document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));if(el){el.classList.add('playing');u.onend=()=>el.classList.remove('playing')}speechSynthesis.speak(u)}catch(e){}}
+let AC;function tone(f,t,d,ty='triangle',v=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}catch(e){}}
+const okS=n=>{const b=523*Math.pow(2,Math.min(n,12)/12);tone(b,0,.12);tone(b*1.5,.08,.2);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
+const badS=()=>{tone(170,0,.25,'sawtooth',.1);try{navigator.vibrate&&navigator.vibrate([50,40,50])}catch(e){}};
+document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s)speak(s.textContent,s);const w=e.target.closest('.w');if(w)speak(w.dataset.fr,w)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ===== Pestañas ===== */
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.t));scrollTo(0,0);if(b.dataset.t==='quiz'&&!qCur)qNext();if(b.dataset.t==='order'&&!oCur)oNext();if(b.dataset.t==='map'&&!mCur)mNext();if(b.dataset.t==='flash'&&!fDeck.length)fStart()};
+/* ===== Vocabulario ===== */
+document.getElementById('vocList').innerHTML=Object.entries(VOC).map(([c,ws])=>`<div class="card"><h2>${c}</h2><div class="words">${ws.map(w=>`<div class="w" data-fr="${esc(w[0])}"><span class="e">${w[2]}</span><div><div class="fr ${w[3]}">${esc(w[0])}</div><div class="es">${esc(w[1])}</div></div></div>`).join('')}</div></div>`).join('');
+document.getElementById('phrases').innerHTML=PHRASES.map(p=>`<li><span class="say">${esc(p)}</span></li>`).join('');
+/* ===== Quiz ===== */
+const QM=[['emoji','🖼️ Emoji → francés'],['es','🇦🇷 Español → francés'],['fr','🇫🇷 Francés → español'],['gen','⚧ ¿le o la?']];let qMode='emoji',qCur=null,qS=LS.g('fete_quiz',{ok:0,st:0,best:0});
+document.getElementById('qmodes').innerHTML=QM.map(([k,n])=>`<button class="opt" style="font-size:13px;padding:7px 10px" data-m="${k}">${n}</button>`).join('');
+document.getElementById('qmodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;qMark();qNext()};
+function qMark(){document.querySelectorAll('#qmodes button').forEach(b=>b.style.borderColor=b.dataset.m===qMode?'var(--teal)':'')}qMark();
+function qStats(){qOk.textContent=qS.ok;qStreak.textContent=qS.st;qBest.textContent=qS.best;LS.s('fete_quiz',qS)}qStats();
+const nouns=()=>ALL.filter(w=>w.g==='m'||w.g==='f');
+function qNext(){const box=document.getElementById('qBox');let pool=qMode==='gen'?nouns():ALL,w=pick(pool),opts,ans,prompt,big;
+ if(qMode==='gen'){const bare=w.fr.replace(/^(un |une |le |la |l')/,'');ans=w.g==='m'?'le / un':'la / une';opts=['le / un','la / une'];big=w.e;prompt=`<b style="font-size:24px">${esc(bare)}</b><br><small>${esc(w.es)}</small>`}
+ else{const same=ALL.filter(x=>x!==w&&x.c===w.c&&x.e!==w.e),others=shuffle(same).slice(0,3);if(others.length<3)others.push(...shuffle(ALL.filter(x=>x!==w&&x.e!==w.e&&!others.includes(x))).slice(0,3-others.length));
+  if(qMode==='fr'){ans=w.es;opts=shuffle([w,...others]).map(x=>x.es);prompt=`<b style="font-size:24px">${esc(w.fr)}</b>`;big=''}
+  else{ans=w.fr;opts=shuffle([w,...others]).map(x=>x.fr);prompt=qMode==='es'?`<b style="font-size:22px">${esc(w.es)}</b>`:'';big=qMode==='emoji'?w.e:''}}
+ qCur={w,ans};box.innerHTML=`${big?`<div class="big">${big}</div>`:''}<div class="prompt">${prompt}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fbk" id="qF"></div>`;
+ if(qMode==='fr')speak(w.fr);
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qAns(b))}
+function qAns(b){if(qCur.done)return;qCur.done=true;const ok=b.dataset.o===qCur.ans;document.querySelectorAll('#qBox .opt').forEach(x=>x.classList.add(x.dataset.o===qCur.ans?'ok':x===b?'bad':'dim'));
+ if(ok){qS.ok++;qS.st++;qS.best=Math.max(qS.best,qS.st);okS(qS.st)}else{qS.st=0;badS()}qStats();
+ const w=qCur.w;document.getElementById('qF').innerHTML=`${ok?(qS.st>=5?'🔥 ¡Racha de '+qS.st+'!':'✅ ¡Bien!'):'❌'} <span class="say">${esc(w.fr)}</span> = ${esc(w.es)}`;speak(w.fr);setTimeout(qNext,ok?1300:2600)}
+/* ===== Tarjetas ===== */
+const fCat=document.getElementById('fCat');fCat.innerHTML='<option value="">Todas</option>'+Object.keys(VOC).map(c=>`<option>${c}</option>`).join('');
+let fDeck=[],fCurW=null;function fStart(){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));fShow()}fCat.onchange=fStart;
+function fShow(){const fl=document.getElementById('fl');fl.classList.remove('on');if(!fDeck.length){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));tone(523,0,.15);tone(784,.12,.3)}
+ fCurW=fDeck[0];document.getElementById('fA').innerHTML=`<div style="font-size:64px">${fCurW.e}</div><div style="font-size:20px;font-weight:700">${esc(fCurW.es)}</div><div class="legend">¿Cómo se dice?</div>`;
+ document.getElementById('fB').innerHTML=`<div class="fr ${fCurW.g}">${esc(fCurW.fr)}</div><div class="legend">${esc(fCurW.es)}</div>`;document.getElementById('fLeft').textContent=fDeck.length}
+document.getElementById('fl').onclick=()=>{const fl=document.getElementById('fl');fl.classList.toggle('on');if(fl.classList.contains('on'))speak(fCurW.fr)};
+document.getElementById('fYes').onclick=()=>{fDeck.shift();okS(3);fShow()};
+document.getElementById('fNo').onclick=()=>{const w=fDeck.shift();fDeck.splice(Math.min(3,fDeck.length),0,w);badS();fShow()};
+
+/* ===== Ordená la frase ===== */
+let oCur=null,oS={ok:0,bad:0};
+function oNext(){const [fr,es]=pick(SENT);const toks=fr.replace(/([!?])/g,' $1').split(/\s+/).filter(Boolean);
+ let sh=shuffle(toks.map((t,i)=>({t,i})));if(sh.every((x,k)=>x.i===k))sh.reverse();oCur={fr,toks,picked:[]};
+ document.getElementById('oEs').textContent='🇦🇷 '+es;document.getElementById('oAns').innerHTML='';document.getElementById('oF').innerHTML='';
+ document.getElementById('oToks').innerHTML=sh.map(x=>`<span class="tok" data-i="${x.i}">${esc(x.t)}</span>`).join('');
+ document.querySelectorAll('#oToks .tok').forEach(el=>el.onclick=()=>{if(oCur.done)return;el.classList.add('used');oCur.picked.push(el);tone(440+oCur.picked.length*30,0,.05);oDraw()})}
+function oDraw(){document.getElementById('oAns').innerHTML=oCur.picked.map(e=>`<span class="tok">${esc(e.textContent)}</span>`).join('')}
+document.getElementById('oUndo').onclick=()=>{if(!oCur||oCur.done)return;const e=oCur.picked.pop();if(e)e.classList.remove('used');oDraw()};
+document.getElementById('oCheck').onclick=()=>{if(!oCur)return;if(oCur.done)return oNext();const built=oCur.picked.map(e=>e.textContent).join(' '),want=oCur.toks.join(' ');
+ const ok=built===want;oCur.done=true;ok?(oS.ok++,okS(oS.ok%12)):(oS.bad++,badS());oOk.textContent=oS.ok;oBad.textContent=oS.bad;
+ document.getElementById('oF').innerHTML=(ok?'✅ ¡Perfecto! ':'❌ Era: ')+`<span class="say">${esc(oCur.fr)}</span><br><small>Tocá «Comprobar» de nuevo para la siguiente.</small>`;speak(oCur.fr)};
+
+/* ===== Listas de la pestaña Calles ===== */
+const wl=ws=>`<div class="words">${ws.map(w=>`<div class="w" data-fr="${esc(w[0])}"><span class="e">${w[2]}</span><div><div class="fr ${w[3]}">${esc(w[0])}</div><div class="es">${esc(w[1])}</div></div></div>`).join('')}</div>`;
+document.getElementById('trList').innerHTML=wl(TRANS);document.getElementById('dirList').innerHTML=wl(DIRS);
+document.getElementById('askList').innerHTML=ASK.map(p=>`<li><span class="say">${esc(p)}</span></li>`).join('');
+/* ===== Mapa ===== */
+const N=7,DX=[0,1,0,-1],DY=[-1,0,1,0];let mCur=null,mS={ok:0,bad:0};
+const NUM=['','une rue','deux rues','trois rues'],ORD=['','première','deuxième','troisième'];
+function mGen(){for(let k=0;k<200;k++){let x=3,y=6,d=0;const path=[[x,y]],steps=[];const tu=Math.random()<.5;const V=tu?{go:'Va tout droit',turn:'Tourne',cont:'continue',take:'Prends'}:{go:'Allez tout droit',turn:'Tournez',cont:'continuez',take:'Prenez'};
+  const legs=2+Math.floor(Math.random()*2);let ok=true;
+  for(let l=0;l<legs;l++){let n=1+Math.floor(Math.random()*(l===0?3:2));let txt;
+   if(l===0){txt=`${V.go} sur ${NUM[n]}.`}else{const right=Math.random()<.5;d=(d+(right?1:3))%4;const side=right?'à droite':'à gauche';
+    txt=Math.random()<.5?`Ensuite, ${V.turn.toLowerCase()} ${side} et ${V.cont} sur ${NUM[n]}.`:`Puis, ${V.take.toLowerCase()} la ${ORD[n]} rue ${side}.`;
+    if(txt.includes('rue '+side)){/* tomar la n-ésima calle: avanzar n-1 antes de girar */const back=(d+(right?3:1))%4;for(let s=0;s<n-1;s++){x+=DX[back];y+=DY[back];path.push([x,y])}n=1}}
+   for(let s=0;s<n;s++){x+=DX[d];y+=DY[d];path.push([x,y])}steps.push(txt);if(x<0||y<0||x>=N||y>=N){ok=false;break}}
+  if(ok&&!(x===3&&y===6)&&path.every(([a,b])=>a>=0&&b>=0&&a<N&&b<N))return{steps,x,y,path,tu}}}
+function mNext(){mCur=mGen();mCur.done=false;const t=mCur.steps.join(' ')+(mCur.tu?' Tu es arrivé !':' Vous êtes arrivé !');mCur.text=t;
+ document.getElementById('mText').textContent=t;document.getElementById('mF').innerHTML='';const g=document.getElementById('mGrid');g.innerHTML='';
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const b=document.createElement('button');if(x===3&&y===6){b.textContent='🧍';b.classList.add('st')}b.onclick=()=>mAns(x,y,b);g.appendChild(b)}speak(t)}
+function mAns(x,y,b){if(mCur.done)return;mCur.done=true;const ok=x===mCur.x&&y===mCur.y;const cells=[...document.querySelectorAll('#mGrid button')];
+ mCur.path.slice(1,-1).forEach(([a,c])=>cells[c*N+a].classList.add('path'));const tgt=cells[mCur.y*N+mCur.x];tgt.classList.add('ok');tgt.textContent='🎉';
+ if(!ok){b.classList.add('bad');b.textContent='❌'}ok?(mS.ok++,okS(mS.ok%12)):(mS.bad++,badS());mOk.textContent=mS.ok;mBad.textContent=mS.bad;
+ document.getElementById('mF').innerHTML=(ok?'✅ ¡Llegaste!':'❌ Mirá el camino marcado en amarillo.')+' <button class="btn" style="margin-top:8px" onclick="mNext()">Siguiente</button>'}
+document.getElementById('mHear').onclick=()=>mCur&&speak(mCur.text);document.getElementById('mNew').onclick=mNext;
+/* ===== Mi mensaje ===== */
+const B={ans:[["Merci beaucoup pour l'invitation, je viens avec plaisir !","Acepto con gusto"],["Super, merci pour l'invitation ! Bien sûr, je viens !","¡Claro que voy!"],["Merci pour l'invitation ! Je viens, mais je serai un peu en retard : j'arrive vers vingt et une heures.","Voy, pero llego tarde"]],
+ occ:[["ton anniversaire","tu cumpleaños"],["ta soirée","tu fiesta"],["ton barbecue","tu asado"],["ta pendaison de crémaillère","tu inauguración"]],
+ bring:[["des boissons","bebidas"],["un dessert","un postre"],["une bouteille de vin","vino"],["des chips","papas"],["de la glace","helado"],["des empanadas","empanadas"]],
+ help:[["venir un peu plus tôt pour t'aider à préparer","ir antes a ayudar"],["t'aider à ranger après la fête","ayudar a ordenar"],["m'occuper de la musique","la música"],["faire les courses avec toi","hacer las compras"]],
+ food:[["Qu'est-ce qu'on va manger ?","¿qué comemos?"],["Est-ce qu'il y aura des plats végétariens ?","¿vegetariano?"],["Est-ce qu'il y aura des boissons sans alcool ?","¿sin alcohol?"]],
+ dress:[["Comment je dois m'habiller ? C'est chic ou décontracté ?","¿chic o informal?"],["Est-ce qu'il y a un dress code ?","¿dress code?"],["C'est une soirée à thème ? Il faut venir déguisé ?","¿temática / disfraz?"],["","(no preguntar)"]],
+ tr:[["en métro","subte"],["en bus","colectivo"],["en train","tren"],["en voiture","auto"],["à vélo","bici"],["à pied","a pie"],["en taxi","taxi"]],
+ way:[["Quelle est la station la plus proche de chez toi ?","¿estación más cercana?"],["Tu peux m'envoyer ton adresse exacte ?","¿me pasás la dirección?"],["Je dois descendre à quel arrêt ?","¿en qué parada bajo?"],["Il y a un parking près de chez toi ?","¿hay estacionamiento?"]],
+ bye:[["À samedi ! Bises.","¡Hasta el sábado! Besos."],["À bientôt ! Bisous.","¡Hasta pronto! Besitos."],["Merci encore, à samedi !","Gracias de nuevo"]]};
+const sel=(id,arr)=>document.getElementById(id).innerHTML=arr.map((o,i)=>`<option value="${i}">${esc(o[1])}${o[0]?' — '+esc(o[0].slice(0,38))+(o[0].length>38?'…':''):''}</option>`).join('');
+sel('bAns',B.ans);sel('bOcc',B.occ);sel('bDress',B.dress);sel('bTr',B.tr);sel('bWay',B.way);sel('bBye',B.bye);
+const chips=(id,arr,def)=>document.getElementById(id).innerHTML=arr.map((o,i)=>`<label><input type="checkbox" value="${i}" ${def.includes(i)?'checked':''}>${esc(o[1])}</label>`).join('');
+chips('bBring',B.bring,[0,1]);chips('bHelp',B.help,[0]);chips('bFood',B.food,[0]);
+const ck=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>+i.value);
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1]}
+document.getElementById('bGo').onclick=()=>{const name=bName.value.trim()||'Léa',g=bGen.value;const bring=ck('bBring').map(i=>B.bring[i][0]),help=ck('bHelp').map(i=>B.help[i][0]),food=ck('bFood').map(i=>B.food[i][0]);
+ const p=[`Salut ${name} !`,B.ans[+bAns.value][0].replace("l'invitation","l'invitation à "+B.occ[+bOcc.value][0])];
+ if(bring.length)p.push(`Qu'est-ce que je peux apporter ? Si tu veux, j'apporte ${list(bring)}. Il faut autre chose ?`);
+ if(help.length)p.push(`Je peux aussi ${list(help)}.`);
+ if(food.length)p.push(food.join(' '));
+ if(B.dress[+bDress.value][0])p.push(B.dress[+bDress.value][0]);
+ p.push(`Je vais venir ${B.tr[+bTr.value][0]}. ${B.way[+bWay.value][0]}`);
+ p.push(B.bye[+bBye.value][0]);
+ const txt=p.join('\n');const o=document.getElementById('out');o.textContent=txt;o.classList.remove('hide');bActs.classList.remove('hide');okS(6);
+ document.getElementById('bSpeak').onclick=()=>speak(txt);document.getElementById('bCopy').onclick=()=>{try{navigator.clipboard.writeText(txt);bCopy.textContent='✅ Copiado'}catch(e){}}};
+</script></body></html>
