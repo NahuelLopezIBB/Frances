@@ -221,7 +221,7 @@ function qAns(b){if(qCur.done)return;qCur.done=true;const ok=b.dataset.o===qCur.
 /* ===== Tarjetas ===== */
 const fCat=document.getElementById('fCat');fCat.innerHTML='<option value="">Todas</option>'+Object.keys(VOC).map(c=>`<option>${c}</option>`).join('');
 let fDeck=[],fCurW=null;function fStart(){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));fShow()}fCat.onchange=fStart;
-function fShow(){const fl=document.getElementById('fl');fl.classList.remove('on');if(!fDeck.length){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));tone(523,0,.15);tone(784,.12,.3)}
+function fShow(){const fl=document.getElementById('fl'),fin=fl.querySelector('.in');fin.style.transition='none';fl.classList.remove('on');void fin.offsetWidth;requestAnimationFrame(()=>fin.style.transition='');if(!fDeck.length){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));tone(523,0,.15);tone(784,.12,.3)}
  fCurW=fDeck[0];document.getElementById('fA').innerHTML=`<div style="font-size:64px">${fCurW.e}</div><div style="font-size:20px;font-weight:700">${esc(fCurW.es)}</div><div class="legend">¿Cómo se dice?</div>`;
  document.getElementById('fB').innerHTML=`<div class="fr ${fCurW.g}">${esc(fCurW.fr)}</div><div class="legend">${esc(fCurW.es)}</div>`;document.getElementById('fLeft').textContent=fDeck.length}
 document.getElementById('fl').onclick=()=>{const fl=document.getElementById('fl');fl.classList.toggle('on');if(fl.classList.contains('on'))speak(fCurW.fr)};
