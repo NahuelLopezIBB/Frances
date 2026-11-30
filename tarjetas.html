@@ -96,7 +96,9 @@ function save(){LS.s('tarj_cfg',CFG)}
 let deck=[],total=0;
 const sig=()=>JSON.stringify([CFG.pages,CFG.cat,CFG.which,CFG.size,CFG.which==='mine'?[...MINE].sort():0]);
 function prio(w){const r=K[w.id];if(!r)return 1+Math.random()*2;if(r.l===0)return Math.random();return [0,1.5,2.5,4][r.l]+Math.random()*(r.l===3?3:1.5)}// falladas → nuevas → poco sabidas → sabidas
-function newDeck(){const P=pool();deck=P.slice().sort((a,b)=>prio(a)-prio(b)).slice(0,CFG.size||30);deck=shuffle(deck);total=deck.length;saveDeck();drawFilters();show()}
+function newDeck(){const P=pool(),N=CFG.size||30,by=a=>a.slice().sort((x,y)=>prio(x)-prio(y));
+ const fail=by(P.filter(w=>K[w.id]&&K[w.id].l===0)),nw=shuffle(P.filter(w=>!K[w.id])),seen=by(P.filter(w=>K[w.id]&&K[w.id].l>0));
+ const nRev=Math.max(0,Math.min(seen.length,Math.round(N/3)-0));let d=fail.slice(0,N);d=d.concat(seen.slice(0,Math.min(nRev,N-d.length)));d=d.concat(nw.slice(0,N-d.length));if(d.length<N)d=d.concat(seen.slice(nRev,nRev+N-d.length));deck=d;deck=shuffle(deck);total=deck.length;saveDeck();drawFilters();show()}
 function saveDeck(){LS.s('tarj_deck',{sig:sig(),ids:deck.map(w=>w.id),total})}
 function restoreDeck(){const d=LS.g('tarj_deck',null);if(!d||d.sig!==sig())return false;const m=new Map(ALL.map(w=>[w.id,w]));deck=d.ids.map(id=>m.get(id)).filter(Boolean);total=d.total||deck.length;if(!deck.length)return false;drawFilters();show();return true}
 function stats(){const P=CFG.which==='mine'?ALL.filter(w=>MINE.has(w.id)):ALL.filter(w=>CFG.pages.includes(w.p)&&(!CFG.cat||w.p+'|'+w.c===CFG.cat)),k=P.filter(w=>lvl(w)>=2).length;
