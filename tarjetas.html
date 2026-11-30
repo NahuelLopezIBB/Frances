@@ -52,6 +52,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--p2);font-size:14px}
 <div class="seg" id="dir"><button data-d="es" class="on">🇦🇷 Español → decir en francés</button><button data-d="fr">🇫🇷 Francés → decir en español</button></div>
 <div class="lab" style="margin-top:10px">Qué tarjetas</div>
 <div class="seg" id="which"><button data-w="all" class="on">Todas</button><button data-w="hard">Las que me cuestan</button><button data-w="new">Nunca vistas</button><button data-w="mine">⭐ Mi selección</button></div>
+<div class="lab" style="margin-top:10px">Tarjetas por vuelta</div><div class="seg" id="size"><button data-s="10">10</button><button data-s="20">20</button><button data-s="30">30</button><button data-s="50">50</button></div>
 <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><label style="font-size:14px;font-weight:600"><input type="checkbox" id="auto" checked> 🔊 Pronunciar al dar vuelta</label>
 <button id="reset" style="border:0;background:none;color:var(--bad);font:inherit;font-size:13px;cursor:pointer">Reiniciar progreso</button></div>
 </details></div>
@@ -82,23 +83,27 @@ function drawFilters(){const P=ALL.filter(w=>CFG.pages.includes(w.p));
  $('#cons').innerHTML=PAGES.map(([p,n])=>{const ws=ALL.filter(w=>w.p===p),k=ws.filter(w=>lvl(w)>=2).length;return`<label><input type="checkbox" value="${p}" ${CFG.pages.includes(p)?'checked':''}>${n} <small>${k}/${ws.length}</small></label>`}).join('');
  const cats=[...new Set(P.map(w=>w.p+'|'+w.c))];if(CFG.cat&&!cats.includes(CFG.cat))CFG.cat='';
  $('#cat').innerHTML='<option value="">Todas las categorías</option>'+cats.map(c=>{const [p,n]=c.split('|');return`<option value="${esc(c)}" ${c===CFG.cat?'selected':''}>${esc(n)} (${PAGES.find(x=>x[0]===p)[1]})</option>`}).join('');
- document.querySelectorAll('#dir button').forEach(b=>b.classList.toggle('on',b.dataset.d===CFG.dir));document.querySelectorAll('#which button').forEach(b=>b.classList.toggle('on',b.dataset.w===CFG.which));$('#auto').checked=CFG.auto}
+ document.querySelectorAll('#dir button').forEach(b=>b.classList.toggle('on',b.dataset.d===CFG.dir));document.querySelectorAll('#which button').forEach(b=>b.classList.toggle('on',b.dataset.w===CFG.which));$('#auto').checked=CFG.auto;document.querySelectorAll('#size button').forEach(b=>b.classList.toggle('on',+b.dataset.s===(CFG.size||30)))}
 $('#cons').onchange=()=>{CFG.pages=[...document.querySelectorAll('#cons input:checked')].map(i=>i.value);save();newDeck()};
 $('#cat').onchange=e=>{CFG.cat=e.target.value;save();newDeck()};
 $('#dir').onclick=e=>{const b=e.target.closest('button');if(!b)return;CFG.dir=b.dataset.d;save();drawFilters();show()};
 $('#which').onclick=e=>{const b=e.target.closest('button');if(!b)return;CFG.which=b.dataset.w;save();newDeck()};
+$('#size').onclick=e=>{const b=e.target.closest('button');if(!b)return;CFG.size=+b.dataset.s;save();newDeck()};
 $('#auto').onchange=e=>{CFG.auto=e.target.checked;save()};
 $('#reset').onclick=()=>{if(confirm('¿Borrar el progreso de todas las tarjetas?')){K={};LS.s('tarj_known',K);newDeck()}};
 function save(){LS.s('tarj_cfg',CFG)}
 /* mazo */
 let deck=[],total=0;
-function newDeck(){const P=pool();deck=shuffle(P).sort((a,b)=>lvl(a)-lvl(b));// primero las que menos sabés
- deck=deck.filter(w=>lvl(w)<3||Math.random()<.35);if(!deck.length)deck=shuffle(P);total=deck.length;drawFilters();show()}
+const sig=()=>JSON.stringify([CFG.pages,CFG.cat,CFG.which,CFG.size,CFG.which==='mine'?[...MINE].sort():0]);
+function prio(w){const r=K[w.id];if(!r)return 1+Math.random()*2;if(r.l===0)return Math.random();return [0,1.5,2.5,4][r.l]+Math.random()*(r.l===3?3:1.5)}// falladas → nuevas → poco sabidas → sabidas
+function newDeck(){const P=pool();deck=P.slice().sort((a,b)=>prio(a)-prio(b)).slice(0,CFG.size||30);deck=shuffle(deck);total=deck.length;saveDeck();drawFilters();show()}
+function saveDeck(){LS.s('tarj_deck',{sig:sig(),ids:deck.map(w=>w.id),total})}
+function restoreDeck(){const d=LS.g('tarj_deck',null);if(!d||d.sig!==sig())return false;const m=new Map(ALL.map(w=>[w.id,w]));deck=d.ids.map(id=>m.get(id)).filter(Boolean);total=d.total||deck.length;if(!deck.length)return false;drawFilters();show();return true}
 function stats(){const P=CFG.which==='mine'?ALL.filter(w=>MINE.has(w.id)):ALL.filter(w=>CFG.pages.includes(w.p)&&(!CFG.cat||w.p+'|'+w.c===CFG.cat)),k=P.filter(w=>lvl(w)>=2).length;
- $('#sTxt').textContent=`Sabés ${k} de ${P.length} palabras`;$('#sBar').style.width=(P.length?k/P.length*100:0)+'%';$('#sLeft').textContent=deck.length?`Quedan ${deck.length} en esta vuelta`:''}
+ $('#sTxt').textContent=`Sabés ${k} de ${P.length} palabras`;$('#sBar').style.width=(P.length?k/P.length*100:0)+'%';$('#sLeft').textContent=deck.length?`Vuelta: quedan ${deck.length} de ${total}`:''}
 function show(){stats();const S=$('#stage');
  if(!CFG.pages.length&&CFG.which!=='mine'){S.innerHTML='<div class="card done"><div class="em">👆</div>Elegí al menos una consigna.</div>';return}
- if(!deck.length){S.innerHTML=`<div class="card done"><div class="em">🎉</div><b>¡Terminaste esta vuelta!</b><br><span class="sm">${CFG.which==='hard'?'No quedan palabras difíciles en esta selección.':CFG.which==='mine'&&!MINE.size?'Tu lista está vacía: tocá «📝 Elegir palabras una por una».':''}</span><button class="btn yes" style="margin-top:12px" onclick="newDeck()">🔄 Otra vuelta</button></div>`;return}
+ if(!deck.length){S.innerHTML=`<div class="card done"><div class="em">🎉</div><b>¡Terminaste esta vuelta de ${total} tarjetas!</b><br><span class="sm">${CFG.which==='hard'?'No quedan palabras difíciles en esta selección.':CFG.which==='mine'&&!MINE.size?'Tu lista está vacía: tocá «📝 Elegir palabras una por una».':''}</span><button class="btn yes" style="margin-top:12px" onclick="newDeck()">🔄 Otra vuelta</button></div>`;return}
  const w=deck[0],stars='★'.repeat(lvl(w))+'☆'.repeat(3-lvl(w));
  const front=CFG.dir==='es'?`<div class="em">${w.e}</div><div class="big">${esc(w.es)}</div><div class="sm">¿Cómo se dice en francés?</div>`:`<div class="big fr ${w.g}">${esc(w.fr)}</div><div class="sm">¿Qué significa?</div>`;
  const back=`<div class="em" style="font-size:46px">${w.e}</div><div class="big fr ${w.g}">${esc(w.fr)}</div><div class="sm">${esc(w.es)}</div>`;
@@ -109,7 +114,7 @@ function show(){stats();const S=$('#stage');
  $('#bYes').onclick=()=>answer(true);$('#bNo').onclick=()=>answer(false);
  $('#bStar').onclick=e=>{e.stopPropagation();togMine(w.id);e.target.textContent=MINE.has(w.id)?'⭐ En mi lista':'☆ Agregar a mi lista'}}
 function answer(ok){const w=deck.shift();const r=K[w.id]||{l:0};r.l=ok?Math.min(3,r.l+1):0;r.t=Date.now();K[w.id]=r;LS.s('tarj_known',K);
- if(!ok)deck.splice(Math.min(3,deck.length),0,w);try{navigator.vibrate&&navigator.vibrate(ok?15:[30,30,30])}catch(e){}
+ if(!ok)deck.splice(Math.min(3,deck.length),0,w);saveDeck();try{navigator.vibrate&&navigator.vibrate(ok?15:[30,30,30])}catch(e){}
  const fin=document.querySelector('#fl .in');if(fin)fin.style.transition='none';show();drawFilters()}
 document.addEventListener('keydown',e=>{if(!deck.length)return;if(e.key===' '){e.preventDefault();$('#fl')?.click()}if(e.key==='ArrowRight')answer(true);if(e.key==='ArrowLeft')answer(false)});
 
@@ -138,6 +143,6 @@ function openPick(){const ov=document.createElement('div');ov.className='pick';
  ov.querySelector('#pkClose').onclick=()=>{ov.remove();if(MINE.size){CFG.which='mine';save()}else if(CFG.which==='mine'){CFG.which='all';save()}newDeck()};
  draw()}
 saveMine();
-build();newDeck();
-loadLive().then(v=>{VOCS=v;build();if(deck.length===total)newDeck();else{drawFilters();stats()}});
+build();if(!restoreDeck())newDeck();
+loadLive().then(v=>{VOCS=v;build();const m=new Map(ALL.map(w=>[w.id,w]));deck=deck.map(w=>m.get(w.id)||w);drawFilters();stats()});
 </script></body></html>
