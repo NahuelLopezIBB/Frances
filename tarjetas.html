@@ -31,17 +31,27 @@ select{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;fo
 .done{text-align:center;padding:20px}.done .em{font-size:56px}
 details summary{cursor:pointer;font-weight:800;color:var(--p2);font-size:14px}
 .note{font-size:12px;color:#7c6aa8;text-align:center;margin-top:8px}
+.pick{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.pick .box{background:#fff;width:100%;max-width:640px;max-height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column}
+.pick .hd{padding:14px 16px 8px;border-bottom:1px solid var(--line)}.pick .ls{overflow:auto;padding:4px 12px 16px;flex:1}
+.pick input[type=search]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:8px 0}
+.pick h4{margin:14px 4px 4px;font-size:13px;color:#6d5f9c;text-transform:uppercase}
+.wi{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #f1edff;cursor:pointer}.wi input{width:20px;height:20px;accent-color:var(--p);flex:none}
+.wi .e{font-size:20px;width:26px;text-align:center}.wi b{font-weight:700}.wi span.es{color:#6d5f9c;font-size:13px}
+.star{position:absolute;bottom:10px;right:12px;border:0;background:#f3efff;border-radius:20px;padding:5px 10px;font:inherit;font-size:13px;font-weight:700;color:#5B21B6;cursor:pointer;z-index:2}
+.minibtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;color:#5B21B6;cursor:pointer}
 </style></head><body>
 <header><div class="t"><h1>🃏 Tarjetas de las consignas</h1><a href="index.html">← Inicio</a></div></header>
 <main>
 <div class="card">
 <div class="lab">Consignas</div><div class="chips" id="cons"></div>
+<div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="minibtn" id="bPick">📝 Elegir palabras una por una</button><button class="minibtn" id="bMine">⭐ Practicar mi selección (<span id="nMine">0</span>)</button></div>
 <details style="margin-top:10px"><summary>⚙️ Más opciones</summary>
 <div class="lab" style="margin-top:10px">Categoría</div><select id="cat"></select>
 <div class="lab" style="margin-top:10px">Qué ves primero</div>
 <div class="seg" id="dir"><button data-d="es" class="on">🇦🇷 Español → decir en francés</button><button data-d="fr">🇫🇷 Francés → decir en español</button></div>
 <div class="lab" style="margin-top:10px">Qué tarjetas</div>
-<div class="seg" id="which"><button data-w="all" class="on">Todas</button><button data-w="hard">Las que me cuestan</button><button data-w="new">Nunca vistas</button></div>
+<div class="seg" id="which"><button data-w="all" class="on">Todas</button><button data-w="hard">Las que me cuestan</button><button data-w="new">Nunca vistas</button><button data-w="mine">⭐ Mi selección</button></div>
 <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><label style="font-size:14px;font-weight:600"><input type="checkbox" id="auto" checked> 🔊 Pronunciar al dar vuelta</label>
 <button id="reset" style="border:0;background:none;color:var(--bad);font:inherit;font-size:13px;cursor:pointer">Reiniciar progreso</button></div>
 </details></div>
@@ -55,7 +65,7 @@ const SNAP={"logement": {"🏢 Tipos de vivienda": [["un appartement", "un depar
 const PAGES=[['logement','🏠 Ma maison'],['lecture','📚 La lecture'],['fete','🎉 La fête'],['bibliotheque','🏛️ Bibliothèque'],['entretien','💼 Entretien']];
 let VOCS=SNAP,ALL=[];
 const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let K=LS.g('tarj_known',{}),CFG=LS.g('tarj_cfg',{pages:PAGES.map(p=>p[0]),cat:'',dir:'es',which:'all',auto:true});
+let MINE=new Set(LS.g('tarj_mine',[])),K=LS.g('tarj_known',{}),CFG=LS.g('tarj_cfg',{pages:PAGES.map(p=>p[0]),cat:'',dir:'es',which:'all',auto:true});
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 /* voz */
@@ -66,7 +76,7 @@ function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUttera
 async function loadLive(){const res={};for(const [p] of PAGES){try{const t=await (await fetch(p+'.html',{cache:'no-cache'})).text();const s=t.indexOf('const VOC='),e=t.indexOf('const ALL=',s);if(s<0||e<0)throw 0;res[p]=new Function(t.slice(s,e)+';return VOC')()}catch(err){res[p]=SNAP[p]}}return res}
 function build(){ALL=[];const seen=new Set();for(const [p,name] of PAGES)for(const [c,ws] of Object.entries(VOCS[p]||{}))for(const w of ws){const id=p+'|'+w[0];if(seen.has(id))continue;seen.add(id);ALL.push({id,p,pn:name,c,fr:w[0],es:w[1],e:w[2],g:w[3]})}}
 const lvl=w=>K[w.id]?.l||0;
-function pool(){return ALL.filter(w=>CFG.pages.includes(w.p)&&(!CFG.cat||w.p+'|'+w.c===CFG.cat)&&(CFG.which==='all'||(CFG.which==='hard'?K[w.id]&&lvl(w)<2:!K[w.id])))}
+function pool(){if(CFG.which==='mine')return ALL.filter(w=>MINE.has(w.id));return ALL.filter(w=>CFG.pages.includes(w.p)&&(!CFG.cat||w.p+'|'+w.c===CFG.cat)&&(CFG.which==='all'||(CFG.which==='hard'?K[w.id]&&lvl(w)<2:!K[w.id])))}
 /* UI filtros */
 function drawFilters(){const P=ALL.filter(w=>CFG.pages.includes(w.p));
  $('#cons').innerHTML=PAGES.map(([p,n])=>{const ws=ALL.filter(w=>w.p===p),k=ws.filter(w=>lvl(w)>=2).length;return`<label><input type="checkbox" value="${p}" ${CFG.pages.includes(p)?'checked':''}>${n} <small>${k}/${ws.length}</small></label>`}).join('');
@@ -84,23 +94,50 @@ function save(){LS.s('tarj_cfg',CFG)}
 let deck=[],total=0;
 function newDeck(){const P=pool();deck=shuffle(P).sort((a,b)=>lvl(a)-lvl(b));// primero las que menos sabés
  deck=deck.filter(w=>lvl(w)<3||Math.random()<.35);if(!deck.length)deck=shuffle(P);total=deck.length;drawFilters();show()}
-function stats(){const P=ALL.filter(w=>CFG.pages.includes(w.p)&&(!CFG.cat||w.p+'|'+w.c===CFG.cat)),k=P.filter(w=>lvl(w)>=2).length;
+function stats(){const P=CFG.which==='mine'?ALL.filter(w=>MINE.has(w.id)):ALL.filter(w=>CFG.pages.includes(w.p)&&(!CFG.cat||w.p+'|'+w.c===CFG.cat)),k=P.filter(w=>lvl(w)>=2).length;
  $('#sTxt').textContent=`Sabés ${k} de ${P.length} palabras`;$('#sBar').style.width=(P.length?k/P.length*100:0)+'%';$('#sLeft').textContent=deck.length?`Quedan ${deck.length} en esta vuelta`:''}
 function show(){stats();const S=$('#stage');
- if(!CFG.pages.length){S.innerHTML='<div class="card done"><div class="em">👆</div>Elegí al menos una consigna.</div>';return}
- if(!deck.length){S.innerHTML=`<div class="card done"><div class="em">🎉</div><b>¡Terminaste esta vuelta!</b><br><span class="sm">${CFG.which==='hard'?'No quedan palabras difíciles en esta selección.':''}</span><button class="btn yes" style="margin-top:12px" onclick="newDeck()">🔄 Otra vuelta</button></div>`;return}
+ if(!CFG.pages.length&&CFG.which!=='mine'){S.innerHTML='<div class="card done"><div class="em">👆</div>Elegí al menos una consigna.</div>';return}
+ if(!deck.length){S.innerHTML=`<div class="card done"><div class="em">🎉</div><b>¡Terminaste esta vuelta!</b><br><span class="sm">${CFG.which==='hard'?'No quedan palabras difíciles en esta selección.':CFG.which==='mine'&&!MINE.size?'Tu lista está vacía: tocá «📝 Elegir palabras una por una».':''}</span><button class="btn yes" style="margin-top:12px" onclick="newDeck()">🔄 Otra vuelta</button></div>`;return}
  const w=deck[0],stars='★'.repeat(lvl(w))+'☆'.repeat(3-lvl(w));
  const front=CFG.dir==='es'?`<div class="em">${w.e}</div><div class="big">${esc(w.es)}</div><div class="sm">¿Cómo se dice en francés?</div>`:`<div class="big fr ${w.g}">${esc(w.fr)}</div><div class="sm">¿Qué significa?</div>`;
  const back=`<div class="em" style="font-size:46px">${w.e}</div><div class="big fr ${w.g}">${esc(w.fr)}</div><div class="sm">${esc(w.es)}</div>`;
- S.innerHTML=`<div class="flip" id="fl"><div class="in"><div class="fa"><span class="src">${w.pn} · ${esc(w.c.replace(/^\S+\s/,''))}</span><span class="lvl">${stars}</span>${front}</div><div class="fb"><span class="src">${w.pn}</span><span class="lvl">${stars}</span>${back}</div></div></div>
+ S.innerHTML=`<div class="flip" id="fl"><div class="in"><div class="fa"><span class="src">${w.pn} · ${esc(w.c.replace(/^\S+\s/,''))}</span><span class="lvl">${stars}</span>${front}<button class="star" id="bStar">${MINE.has(w.id)?'⭐ En mi lista':'☆ Agregar a mi lista'}</button></div><div class="fb"><span class="src">${w.pn}</span><span class="lvl">${stars}</span>${back}</div></div></div>
  <div class="row2"><button class="btn no" id="bNo">😕 Repasar</button><button class="btn yes" id="bYes">😎 La sabía</button></div>`;
  if(CFG.dir==='fr')speak(w.fr);
  $('#fl').onclick=()=>{const f=$('#fl');f.classList.toggle('on');if(f.classList.contains('on')&&CFG.auto)speak(w.fr)};
- $('#bYes').onclick=()=>answer(true);$('#bNo').onclick=()=>answer(false)}
+ $('#bYes').onclick=()=>answer(true);$('#bNo').onclick=()=>answer(false);
+ $('#bStar').onclick=e=>{e.stopPropagation();togMine(w.id);e.target.textContent=MINE.has(w.id)?'⭐ En mi lista':'☆ Agregar a mi lista'}}
 function answer(ok){const w=deck.shift();const r=K[w.id]||{l:0};r.l=ok?Math.min(3,r.l+1):0;r.t=Date.now();K[w.id]=r;LS.s('tarj_known',K);
  if(!ok)deck.splice(Math.min(3,deck.length),0,w);try{navigator.vibrate&&navigator.vibrate(ok?15:[30,30,30])}catch(e){}
  const fin=document.querySelector('#fl .in');if(fin)fin.style.transition='none';show();drawFilters()}
 document.addEventListener('keydown',e=>{if(!deck.length)return;if(e.key===' '){e.preventDefault();$('#fl')?.click()}if(e.key==='ArrowRight')answer(true);if(e.key==='ArrowLeft')answer(false)});
+
+/* ===== Mi selección ===== */
+function saveMine(){LS.s('tarj_mine',[...MINE]);const n=document.getElementById('nMine');if(n)n.textContent=MINE.size}
+function togMine(id){MINE.has(id)?MINE.delete(id):MINE.add(id);saveMine()}
+$('#bMine').onclick=()=>{if(!MINE.size){openPick();return}CFG.which='mine';save();newDeck();scrollTo(0,0)};
+$('#bPick').onclick=openPick;
+function openPick(){const ov=document.createElement('div');ov.className='pick';
+ ov.innerHTML=`<div class="box"><div class="hd"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px;color:#5B21B6">📝 Elegí tus palabras</b><button class="minibtn" id="pkClose">Listo ✔</button></div>
+ <input type="search" id="pkQ" placeholder="Buscar en francés o español…">
+ <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select id="pkP" style="width:auto;flex:1"><option value="">Todas las consignas</option>${PAGES.map(([p,n])=>`<option value="${p}">${n}</option>`).join('')}</select>
+ <label style="font-size:13px;font-weight:700;white-space:nowrap"><input type="checkbox" id="pkOnly"> solo elegidas</label></div>
+ <div style="display:flex;gap:6px;margin-top:8px;align-items:center"><button class="minibtn" id="pkAll">☑ Marcar visibles</button><button class="minibtn" id="pkNone">☐ Desmarcar visibles</button><span style="margin-left:auto;font-size:13px;font-weight:700;color:#5B21B6"><span id="pkN">${MINE.size}</span> elegidas</span></div></div>
+ <div class="ls" id="pkL"></div></div>`;document.body.appendChild(ov);
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const vis=()=>{const q=norm(ov.querySelector('#pkQ').value.trim()),pp=ov.querySelector('#pkP').value,only=ov.querySelector('#pkOnly').checked;
+  return ALL.filter(w=>(!pp||w.p===pp)&&(!only||MINE.has(w.id))&&(!q||norm(w.fr).includes(q)||norm(w.es).includes(q)))};
+ const draw=()=>{const V=vis();let h='',last='';for(const w of V){const g=w.pn+' · '+w.c;if(g!==last){h+=`<h4>${esc(g)}</h4>`;last=g}
+   h+=`<label class="wi"><input type="checkbox" data-id="${esc(w.id)}" ${MINE.has(w.id)?'checked':''}><span class="e">${w.e}</span><span><b class="fr ${w.g}">${esc(w.fr)}</b><br><span class="es">${esc(w.es)}</span></span></label>`}
+  ov.querySelector('#pkL').innerHTML=h||'<p class="sm" style="text-align:center;padding:20px">Sin resultados</p>';ov.querySelector('#pkN').textContent=MINE.size};
+ ov.querySelector('#pkL').onchange=e=>{const i=e.target;if(i.dataset.id){i.checked?MINE.add(i.dataset.id):MINE.delete(i.dataset.id);saveMine();ov.querySelector('#pkN').textContent=MINE.size}};
+ ['#pkQ','#pkP','#pkOnly'].forEach(s=>ov.querySelector(s).oninput=draw);
+ ov.querySelector('#pkAll').onclick=()=>{vis().forEach(w=>MINE.add(w.id));saveMine();draw()};
+ ov.querySelector('#pkNone').onclick=()=>{vis().forEach(w=>MINE.delete(w.id));saveMine();draw()};
+ ov.querySelector('#pkClose').onclick=()=>{ov.remove();if(MINE.size){CFG.which='mine';save()}else if(CFG.which==='mine'){CFG.which='all';save()}newDeck()};
+ draw()}
+saveMine();
 build();newDeck();
 loadLive().then(v=>{VOCS=v;build();if(deck.length===total)newDeck();else{drawFilters();stats()}});
 </script></body></html>
