@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0E7490"><title>Útiles para el oral — DELF A2</title><style>
+:root{--teal:#0E7490;--teal2:#155E75;--bg:#ECFEFF;--line:#C5E8EF;--m:#2563EB;--f:#DB2777;--ok:#16A34A;--bad:#DC2626;--y:#FACC15}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#13312e;line-height:1.45}
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
+header .t{max-width:760px;margin:0 auto;padding:12px 16px 6px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}header a{color:#ccfbf1;font-size:14px}
+.tabs{max-width:760px;margin:0 auto;display:flex;overflow-x:auto;gap:4px;padding:0 10px 8px}
+.tabs button{flex:none;border:0;border-radius:20px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;background:#ffffff22;color:#fff;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--teal)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{color:var(--teal);font-size:19px;margin:6px 0 10px}h3{font-size:15px;margin:14px 0 6px;color:var(--teal2)}
+.legend{font-size:13px;color:#4b6b67}.legend b.m{color:var(--m)}.legend b.f{color:var(--f)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.w{border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:8px;align-items:center;background:#fff;transition:background .15s}
+.w:hover,.w.playing{background:#FEF9C3}
+.w .e{font-size:24px;flex:none}.w .fr{font-weight:700}.w .es{font-size:12px;color:#5f7b77}
+.fr.m{color:var(--m)}.fr.f{color:var(--f)}.fr.n{color:#0f3f3a}
+.say{cursor:pointer;border-radius:4px;color:#1d4ed8}.say:hover,.say.playing{background:#FEF9C3}
+.say::after{content:" 🔊";font-size:11px;opacity:.45}
+ul.ph{padding-left:18px;margin:4px 0}ul.ph li{margin:4px 0}
+.model p{margin:8px 0}.model .tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--teal);border-radius:10px;padding:1px 8px;margin-right:6px;vertical-align:middle}
+.tip{background:#ECFEFF;border-left:4px solid var(--teal);padding:8px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+/* juegos */
+.stats{display:flex;gap:10px;justify-content:center;font-weight:800;margin:6px 0 10px}.stats span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+.big{font-size:84px;text-align:center;line-height:1.1;margin:6px 0}
+.prompt{text-align:center;font-size:18px;font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:9px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--line);color:#13312e}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{background:#DCFCE7;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}.opt.bad{background:#FEE2E2;border-color:var(--bad);box-shadow:0 4px 0 var(--bad)}.opt.dim{opacity:.45}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:var(--teal);box-shadow:0 4px 0 var(--teal2);cursor:pointer;margin-top:12px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal2)}
+.btn.sec{background:#fff;color:var(--teal);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.fbk{text-align:center;font-weight:800;min-height:26px;margin-top:10px}
+.flip{perspective:900px;height:230px;margin:10px 0;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip .fb{transform:rotateY(180deg);background:#F0FDFA}
+.flip .fr{font-size:28px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select,input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+label.f{display:block;font-size:13px;font-weight:700;color:#4b6b67;margin:10px 0 3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.chips input{display:none}.chips label:has(input:checked){background:var(--teal);color:#fff;border-color:var(--teal)}
+#out{white-space:pre-wrap;font-size:16px;background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:14px;margin-top:12px}
+.hide{display:none}
+.warn{background:#FEF9C3;border:1px solid #EAB308;padding:8px 12px;border-radius:10px;font-size:13px;margin:10px 0;display:none}
+
+.tok{display:inline-block;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 11px;margin:4px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--line)}.tok.used{opacity:.25;pointer-events:none}
+#oAns{min-height:56px;border:2px dashed var(--teal);border-radius:14px;padding:6px;margin:10px 0;background:#fff}
+
+#oAns .tok{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#FEF3C7}#oAns .tok.drag{transform:scale(1.12);box-shadow:0 6px 14px #0003;opacity:.9;z-index:2;position:relative}
+</style></head><body>
+<header><div class="t"><h1>🗣️ Útiles para el oral</h1><a href="index.html">← Inicio</a></div>
+<div class="tabs" id="tabs"><button data-t="voc" class="on">📖 Vocabulario</button><button data-t="mod">📝 El oral</button><button data-t="quiz">🎯 Quiz</button><button data-t="order">🧩 Ordená</button><button data-t="flash">🃏 Tarjetas</button></div></header>
+<main>
+<div class="warn" id="warn">No hay voz francesa en este navegador: no se va a escuchar la pronunciación.</div>
+
+<section id="voc">
+<div class="card"><h2>Palabras comodín para el DELF A2</h2>
+<p class="legend">Sirven para <b>cualquier</b> tema del oral: presentarte, ganar tiempo, pedir que te repitan, ordenar lo que decís, dar tu opinión y reaccionar en la interacción. Tocá cualquier expresión para escucharla.</p>
+<p class="legend">Colores: <b class="m">azul = masculino</b> · <b class="f">rosa = femenino</b>.</p></div>
+<div id="vocList"></div>
+</section>
+
+<section id="mod" class="hide">
+<div class="card"><h2>Las 3 partes del oral</h2>
+<ol><li><b>Entretien dirigé</b> (presentación guiada, sin preparación): el examinador te hace preguntas sobre vos, tu familia, tu trabajo o tus estudios y tus gustos.</li>
+<li><b>Monologue suivi</b> (monólogo): sacás un tema al azar (tu casa, la lectura, tus vacaciones…) y hablás solo un par de minutos.</li>
+<li><b>Exercice en interaction</b> (juego de roles): una situación de la vida cotidiana con el examinador (la biblioteca, una entrevista de trabajo, organizar una salida…).</li></ol>
+<div class="tip">Las partes 2 y 3 tienen unos minutos de preparación. Anotá palabras clave, no frases completas, y no leas: el examinador quiere escucharte hablar.</div></div>
+<div class="card model"><h2>Presentación modelo (parte 1) <small style="font-size:13px;color:#555">tocá cada frase</small></h2>
+<p><span class="say">Bonjour madame. Je m'appelle Martín, j'ai vingt-huit ans et je suis argentin.</span></p>
+<p><span class="say">J'habite à Buenos Aires, dans un petit appartement.</span></p>
+<p><span class="say">Je suis ingénieur. En ce moment, je cherche du travail et j'apprends le français depuis un an.</span></p>
+<p><span class="say">Pendant mon temps libre, j'aime lire, surtout de la science-fiction, et je fais du sport le week-end.</span></p>
+<p><span class="say">J'apprends le français parce que j'aimerais travailler en France un jour.</span></p>
+<div class="tip">Los datos son de ejemplo: cambialos por los tuyos.</div></div>
+<div class="card model"><h2>Cómo empezar y terminar el monólogo (parte 2)</h2>
+<p><span class="say">Je vais vous parler de mon quartier.</span> <span class="say">D'abord, je vais présenter mon logement, ensuite, je vais parler de ce que j'aime et de ce que je n'aime pas.</span></p>
+<p><span class="say">Pour commencer…</span> <span class="say">Par exemple…</span> <span class="say">En plus…</span> <span class="say">Par contre…</span></p>
+<p><span class="say">Pour conclure, je suis content de vivre ici.</span> <span class="say">Voilà, c'est tout.</span></p></div>
+<div class="card"><h2>Si te trabás 🆘</h2>
+<ul class="ph"><li><span class="say">Pardon, vous pouvez répéter, s'il vous plaît ?</span> → no entendiste</li>
+<li><span class="say">Vous pouvez parler plus lentement, s'il vous plaît ?</span> → habla muy rápido</li>
+<li><span class="say">Qu'est-ce que ça veut dire, « déménager » ?</span> → no conocés una palabra</li>
+<li><span class="say">Je ne sais pas comment on dit en français…</span> → te falta una palabra</li>
+<li><span class="say">C'est un objet pour… / C'est une personne qui…</span> → explicás la palabra que no sabés</li>
+<li><span class="say">Euh… comment dire…</span> → ganás tiempo sin quedarte callado</li></ul></div>
+<div class="card"><h2>Frases comodín</h2><ul class="ph" id="phrases"></ul></div>
+</section>
+
+<section id="quiz" class="hide"><div class="card">
+<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px" id="qmodes"></div>
+<label style="display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0 2px;cursor:pointer"><input type="checkbox" id="qThink" style="width:20px;height:20px;accent-color:var(--teal)"> 🙈 Pensar primero (ocultar opciones)</label>
+<div class="stats"><span>✅ <b id="qOk">0</b></span><span>🔥 <b id="qStreak">0</b></span><span>🏆 <b id="qBest">0</b></span></div>
+<div id="qBox"></div></div></section>
+
+<section id="order" class="hide"><div class="card">
+<div class="prompt">Tocá las palabras en orden para armar la frase</div>
+<p class="legend" style="text-align:center">Tocá una palabra ya elegida para sacarla · mantenela apretada y arrastrala para cambiarla de lugar</p>
+<div class="stats"><span>✅ <b id="oOk">0</b></span><span>❌ <b id="oBad">0</b></span></div>
+<div class="legend" id="oEs" style="text-align:center;font-size:15px"></div>
+<div id="oAns"></div><div id="oToks" style="text-align:center"></div>
+<div class="row2"><button class="btn sec" id="oUndo">↩ Borrar</button><button class="btn" id="oCheck">Comprobar</button></div>
+<div class="fbk" id="oF"></div></div></section>
+
+<section id="flash" class="hide"><div class="card">
+<label class="f">Categoría</label><select id="fCat"></select>
+<div class="flip" id="fl"><div class="in"><div class="fa" id="fA"></div><div class="fb" id="fB"></div></div></div>
+<div class="row2"><button class="btn sec" id="fNo">😕 Repasar</button><button class="btn" id="fYes">😎 La sabía</button></div>
+<p class="legend" style="text-align:center">Tocá la tarjeta para darla vuelta. Quedan <b id="fLeft"></b> en esta vuelta.</p></div></section>
+</main>
+<script>
+const VOC={
+ '👋 Saludar y presentarte':[["Bonjour madame / monsieur","Buen día señora / señor","👋","n"],["Je m'appelle…","Me llamo…","🪪","n"],["J'ai … ans.","Tengo … años.","🎂","n"],["Je suis argentin / argentine.","Soy argentino/a.","🇦🇷","n"],["Je viens de…","Vengo de…","🌎","n"],["J'habite à…","Vivo en…","🏠","n"],["Je suis marié / célibataire.","Estoy casado / soltero.","💍","n"],["J'ai un frère et une sœur.","Tengo un hermano y una hermana.","👨‍👩‍👧","n"],["Je travaille comme…","Trabajo como…","💼","n"],["Je suis étudiant / étudiante.","Soy estudiante.","🎓","n"],["Pendant mon temps libre…","En mi tiempo libre…","⏳","n"],["J'apprends le français depuis…","Aprendo francés desde…","🇫🇷","n"]],
+ '🆘 Pedir ayuda al examinador':[["Pardon ?","¿Perdón? / ¿Cómo?","❓","n"],["Vous pouvez répéter, s'il vous plaît ?","¿Puede repetir, por favor?","🔁","n"],["Plus lentement, s'il vous plaît.","Más despacio, por favor.","🐢","n"],["Je n'ai pas compris.","No entendí.","😕","n"],["Qu'est-ce que ça veut dire ?","¿Qué quiere decir?","🤔","n"],["Comment on dit … en français ?","¿Cómo se dice … en francés?","🗣️","n"],["Je ne connais pas ce mot.","No conozco esa palabra.","📕","n"],["Je cherche le mot…","Busco la palabra…","🔎","n"],["C'est un objet pour…","Es un objeto para…","🧰","n"],["C'est une personne qui…","Es una persona que…","🧑","n"],["C'est un endroit où…","Es un lugar donde…","📍","n"],["Est-ce que je peux commencer ?","¿Puedo empezar?","▶️","n"]],
+ '⏳ Ganar tiempo':[["Alors…","Bueno… / Entonces…","💭","n"],["Euh…","Eh…","😶","n"],["Bon…","Bueno…","👌","n"],["Eh bien…","Y bueno…","🤷","n"],["Voyons…","Veamos…","👀","n"],["Comment dire…","Cómo decirlo…","🤔","n"],["C'est une bonne question.","Es una buena pregunta.","💡","n"],["Laissez-moi réfléchir.","Déjeme pensar.","🧠","n"],["Je ne suis pas sûr, mais…","No estoy seguro, pero…","🤏","n"],["En fait…","En realidad…","☝️","n"]],
+ '🔗 Conectores':[["d'abord","primero","1️⃣","n"],["ensuite","después / luego","2️⃣","n"],["puis","luego","➡️","n"],["après","después","⏭️","n"],["enfin","por último","🏁","n"],["pour commencer","para empezar","🚀","n"],["pour conclure","para concluir","🔚","n"],["et","y","➕","n"],["mais","pero","↔️","n"],["parce que","porque","❓","n"],["car","ya que","🔗","n"],["donc","entonces / así que","➡️","n"],["alors","entonces","👉","n"],["par exemple","por ejemplo","🔍","n"],["en plus","además","➕","n"],["aussi","también","🔁","n"],["par contre","en cambio","⚖️","n"],["quand","cuando","🕐","n"],["si","si (condicional)","🔀","n"],["comme","como","🟰","n"]],
+ '💭 Opinión':[["Je pense que…","Pienso que…","💭","n"],["Je crois que…","Creo que…","🙏","n"],["Je trouve que…","Me parece que…","👀","n"],["À mon avis…","En mi opinión…","🗯️","n"],["Pour moi…","Para mí…","🙋","n"],["Je suis d'accord.","Estoy de acuerdo.","👍","n"],["Je ne suis pas d'accord.","No estoy de acuerdo.","👎","n"],["Ça dépend.","Depende.","⚖️","n"],["C'est vrai.","Es verdad.","✅","n"],["C'est important pour moi.","Es importante para mí.","⭐","n"],["Le problème, c'est que…","El problema es que…","⚠️","n"],["L'avantage, c'est que…","La ventaja es que…","➕","n"],["L'inconvénient, c'est que…","La desventaja es que…","➖","n"]],
+ '❤️ Gustos y preferencias':[["J'aime…","Me gusta…","❤️","n"],["J'adore…","Me encanta…","😍","n"],["Je préfère…","Prefiero…","👆","n"],["Je n'aime pas beaucoup…","No me gusta mucho…","😐","n"],["Je déteste…","Odio…","😖","n"],["Ça me plaît.","Me gusta.","😊","n"],["Ça ne me plaît pas.","No me gusta.","🙁","n"],["Je m'intéresse à…","Me interesa…","🔎","n"],["Je suis passionné de…","Soy apasionado de…","🔥","n"],["Mon … préféré, c'est…","Mi … favorito es…","🏆","n"],["J'ai envie de…","Tengo ganas de…","🤩","n"],["J'aimerais…","Me gustaría…","🌟","n"]],
+ '🕐 Tiempo y frecuencia':[["aujourd'hui","hoy","📅","n"],["hier","ayer","⬅️","n"],["demain","mañana","➡️","n"],["maintenant","ahora","⏱️","n"],["en ce moment","en este momento","📍","n"],["le week-end","el fin de semana","🎉","n"],["l'année dernière","el año pasado","⏪","n"],["l'année prochaine","el año que viene","⏩","n"],["il y a deux ans","hace dos años","⌛","n"],["depuis un an","desde hace un año","📆","n"],["pendant les vacances","durante las vacaciones","🏖️","n"],["tous les jours","todos los días","🔁","n"],["souvent","seguido","🔂","n"],["parfois","a veces","🎲","n"],["d'habitude","normalmente","🗓️","n"],["ne… jamais","nunca","🚫","n"]],
+ '🤝 Interacción':[["Je voudrais…","Quisiera…","🙋","n"],["Est-ce que je peux… ?","¿Puedo…?","❔","n"],["Est-ce qu'il y a… ?","¿Hay…?","❓","n"],["C'est combien ?","¿Cuánto es?","💶","n"],["Ça vous dit de… ?","¿Le interesa…? / ¿Le pinta…?","🎉","n"],["Qu'est-ce que vous en pensez ?","¿Qué piensa de eso?","💭","n"],["D'accord.","De acuerdo.","👌","n"],["Volontiers !","¡Con gusto!","😊","n"],["Pas de problème.","No hay problema.","✅","n"],["Désolé, je ne peux pas.","Lo siento, no puedo.","😔","n"],["Excusez-moi.","Disculpe.","🙏","n"],["Merci beaucoup !","¡Muchas gracias!","🙏","n"],["De rien.","De nada.","🤗","n"],["Je vous en prie.","No hay de qué (formal).","🎩","n"]],
+ '😮 Reaccionar':[["Ah bon ?","¿Ah, sí?","😮","n"],["C'est vrai ?","¿En serio?","🤨","n"],["Super !","¡Genial!","🙌","n"],["Génial !","¡Buenísimo!","🤩","n"],["Parfait !","¡Perfecto!","💯","n"],["Très bien.","Muy bien.","👍","n"],["C'est dommage.","Es una lástima.","😞","n"],["C'est intéressant.","Es interesante.","🧐","n"],["Je comprends.","Entiendo.","💡","n"],["Bien sûr !","¡Por supuesto!","✔️","n"],["Pas du tout.","Para nada.","🙅","n"],["Moi aussi.","Yo también.","🙋","n"],["Moi non plus.","Yo tampoco.","🙅","n"]],
+ '👋 Terminar':[["Voilà.","Eso es todo.","🎬","n"],["C'est tout.","Es todo.","✅","n"],["Pour conclure…","Para concluir…","🔚","n"],["Merci pour votre attention.","Gracias por su atención.","🙏","n"],["Merci, au revoir !","¡Gracias, adiós!","👋","n"],["Bonne journée !","¡Que tenga un buen día!","🌞","n"],["Bonne soirée !","¡Que tenga una buena noche!","🌙","n"]],
+};
+const ALL=[];for(const [c,ws] of Object.entries(VOC))for(const w of ws)ALL.push({fr:w[0],es:w[1],e:w[2],g:w[3],c});
+const PHRASES=["Je vais vous parler de mon quartier.","D'abord, je vais parler de mon logement.","Ensuite, je vais expliquer ce que j'aime et ce que je n'aime pas.","Je ne sais pas comment on dit en français, c'est un objet pour couper le pain.","Excusez-moi, je n'ai pas bien compris la question.","À mon avis, c'est une bonne idée, parce que c'est pratique.","Je ne suis pas d'accord : je pense que c'est trop cher.","D'habitude, je me lève tôt, mais le week-end, je dors jusqu'à dix heures.","Moi aussi, j'aime beaucoup voyager !","Pour conclure, je suis content de vivre ici. Voilà, c'est tout."];
+const SENT=[["Vous pouvez répéter, s'il vous plaît ?","¿Puede repetir, por favor?"],["Je n'ai pas compris la question.","No entendí la pregunta."],["Qu'est-ce que ça veut dire ?","¿Qué quiere decir?"],["Je vais vous parler de ma famille.","Le voy a hablar de mi familia."],["D'abord, je vais présenter mon logement.","Primero, voy a presentar mi vivienda."],["À mon avis, c'est une bonne idée.","En mi opinión, es una buena idea."],["Je suis d'accord avec vous.","Estoy de acuerdo con usted."],["Je ne suis pas sûr, mais je pense que oui.","No estoy seguro, pero creo que sí."],["Le problème, c'est que c'est trop cher.","El problema es que es demasiado caro."],["J'apprends le français depuis un an.","Aprendo francés desde hace un año."],["Pendant mon temps libre, j'aime lire.","En mi tiempo libre, me gusta leer."],["C'est une bonne question.","Es una buena pregunta."],["Pour conclure, je suis très content.","Para concluir, estoy muy contento."],["Merci pour votre attention.","Gracias por su atención."]];
+/* ===== Voz y sonido ===== */
+let voices=[];function lv(){try{voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('fr')).sort((a,b)=>(b.lang==='fr-FR')-(a.lang==='fr-FR')||(/natural|online|google/i.test(b.name))-(/natural|online|google/i.test(a.name)));document.getElementById('warn').style.display=voices.length?'none':'block'}catch(e){}}
+try{lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+function speak(t,el){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,'').replace(/ \/ /g,', ').replace(/\(e\)/g,''));u.lang='fr-FR';if(voices[0])u.voice=voices[0];u.rate=.9;
+ document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));if(el){el.classList.add('playing');u.onend=()=>el.classList.remove('playing')}speechSynthesis.speak(u)}catch(e){}}
+let AC;function tone(f,t,d,ty='triangle',v=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}catch(e){}}
+const okS=n=>{const b=523*Math.pow(2,Math.min(n,12)/12);tone(b,0,.12);tone(b*1.5,.08,.2);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
+const badS=()=>{tone(170,0,.25,'sawtooth',.1);try{navigator.vibrate&&navigator.vibrate([50,40,50])}catch(e){}};
+document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s)speak(s.textContent,s);const w=e.target.closest('.w');if(w)speak(w.dataset.fr,w)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ===== Pestañas ===== */
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.t));scrollTo(0,0);if(b.dataset.t==='quiz'&&!qCur)qNext();if(b.dataset.t==='order'&&!oCur)oNext();if(b.dataset.t==='flash'&&!fDeck.length)fStart()};
+/* ===== Vocabulario ===== */
+document.getElementById('vocList').innerHTML=Object.entries(VOC).map(([c,ws])=>`<div class="card"><h2>${c}</h2><div class="words">${ws.map(w=>`<div class="w" data-fr="${esc(w[0])}"><span class="e">${w[2]}</span><div><div class="fr ${w[3]}">${esc(w[0])}</div><div class="es">${esc(w[1])}</div></div></div>`).join('')}</div></div>`).join('');
+document.getElementById('phrases').innerHTML=PHRASES.map(p=>`<li><span class="say">${esc(p)}</span></li>`).join('');
+/* ===== Quiz ===== */
+const QM=[['emoji','🖼️ Emoji → francés'],['es','🇦🇷 Español → francés'],['fr','🇫🇷 Francés → español'],['gen','⚧ ¿le o la?']];let qMode='emoji',qCur=null,qS=LS.g('oral_quiz',{ok:0,st:0,best:0});
+document.getElementById('qmodes').innerHTML=QM.map(([k,n])=>`<button class="opt" style="font-size:13px;padding:7px 10px" data-m="${k}">${n}</button>`).join('');
+document.getElementById('qmodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;qMark();qNext()};
+try{document.getElementById('qThink').checked=localStorage.getItem('quiz_think')==='1'}catch(e){}
+document.getElementById('qThink').onchange=e=>{try{localStorage.setItem('quiz_think',e.target.checked?'1':'0')}catch(x){}qNext()};
+function qMark(){document.querySelectorAll('#qmodes button').forEach(b=>b.style.borderColor=b.dataset.m===qMode?'var(--teal)':'')}qMark();
+function qStats(){qOk.textContent=qS.ok;qStreak.textContent=qS.st;qBest.textContent=qS.best;LS.s('oral_quiz',qS)}qStats();
+const nouns=()=>ALL.filter(w=>w.g==='m'||w.g==='f');
+function qNext(){const box=document.getElementById('qBox');let pool=qMode==='gen'?nouns():ALL,w=pick(pool),opts,ans,prompt,big;
+ if(qMode==='gen'){const bare=w.fr.replace(/^(un |une |le |la |l')/,'');ans=w.g==='m'?'le / un':'la / une';opts=['le / un','la / une'];big=w.e;prompt=`<b style="font-size:24px">${esc(bare)}</b><br><small>${esc(w.es)}</small>`}
+ else{const same=ALL.filter(x=>x!==w&&x.c===w.c&&x.e!==w.e),others=shuffle(same).slice(0,3);if(others.length<3)others.push(...shuffle(ALL.filter(x=>x!==w&&x.e!==w.e&&!others.includes(x))).slice(0,3-others.length));
+  if(qMode==='fr'){ans=w.es;opts=shuffle([w,...others]).map(x=>x.es);prompt=`<b style="font-size:24px">${esc(w.fr)}</b>`;big=''}
+  else{ans=w.fr;opts=shuffle([w,...others]).map(x=>x.fr);prompt=qMode==='es'?`<b style="font-size:22px">${esc(w.es)}</b>`:'';big=qMode==='emoji'?w.e:''}}
+ qCur={w,ans};box.innerHTML=`${big?`<div class="big">${big}</div>`:''}<div class="prompt">${prompt}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fbk" id="qF"></div>`;
+ if(qMode==='fr')speak(w.fr);
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qAns(b));
+ if(document.getElementById('qThink').checked){const o=box.querySelector('.opts');o.style.display='none';const r=document.createElement('div');r.className='row2';
+  r.innerHTML='<button class="btn sec" style="margin:0">👀 Ver opciones</button><button class="btn" style="margin:0">💡 Ver respuesta</button>';o.before(r);
+  const [v,s]=r.querySelectorAll('button');v.onclick=()=>{r.remove();o.style.display=''};
+  s.onclick=()=>{r.remove();o.style.display='';const c=[...box.querySelectorAll('.opt')].find(x=>x.dataset.o===qCur.ans);
+   const f=document.getElementById('qF');f.innerHTML='¿La sabías? <button class="opt" style="padding:6px 12px;font-size:15px">✅ Sí</button> <button class="opt" style="padding:6px 12px;font-size:15px">❌ No</button>';
+   box.querySelectorAll('.opt').forEach(x=>{if(!f.contains(x))x.classList.add(x===c?'ok':'dim')});speak(qCur.w.fr);
+   const [y,n]=f.querySelectorAll('button');y.onclick=()=>{qCur.done=false;qAns(c)};n.onclick=()=>{qCur.done=false;const w=[...box.querySelectorAll('.opts .opt')].find(x=>x!==c);qAns(w)};qCur.done=true}}}
+function qAns(b){if(qCur.done)return;qCur.done=true;const ok=b.dataset.o===qCur.ans;document.querySelectorAll('#qBox .opt').forEach(x=>x.classList.add(x.dataset.o===qCur.ans?'ok':x===b?'bad':'dim'));
+ if(ok){qS.ok++;qS.st++;qS.best=Math.max(qS.best,qS.st);okS(qS.st)}else{qS.st=0;badS()}qStats();
+ const w=qCur.w;document.getElementById('qF').innerHTML=`${ok?(qS.st>=5?'🔥 ¡Racha de '+qS.st+'!':'✅ ¡Bien!'):'❌'} <span class="say">${esc(w.fr)}</span> = ${esc(w.es)}`;speak(w.fr);setTimeout(qNext,ok?1300:2600)}
+/* ===== Tarjetas ===== */
+const fCat=document.getElementById('fCat');fCat.innerHTML='<option value="">Todas</option>'+Object.keys(VOC).map(c=>`<option>${c}</option>`).join('');
+let fDeck=[],fCurW=null;function fStart(){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));fShow()}fCat.onchange=fStart;
+function fShow(){const fl=document.getElementById('fl'),fin=fl.querySelector('.in');fin.style.transition='none';fl.classList.remove('on');void fin.offsetWidth;requestAnimationFrame(()=>fin.style.transition='');if(!fDeck.length){fDeck=shuffle(ALL.filter(w=>!fCat.value||w.c===fCat.value));tone(523,0,.15);tone(784,.12,.3)}
+ fCurW=fDeck[0];document.getElementById('fA').innerHTML=`<div style="font-size:64px">${fCurW.e}</div><div style="font-size:20px;font-weight:700">${esc(fCurW.es)}</div><div class="legend">¿Cómo se dice?</div>`;
+ document.getElementById('fB').innerHTML=`<div class="fr ${fCurW.g}">${esc(fCurW.fr)}</div><div class="legend">${esc(fCurW.es)}</div>`;document.getElementById('fLeft').textContent=fDeck.length}
+document.getElementById('fl').onclick=()=>{const fl=document.getElementById('fl');fl.classList.toggle('on');if(fl.classList.contains('on'))speak(fCurW.fr)};
+document.getElementById('fYes').onclick=()=>{fDeck.shift();okS(3);fShow()};
+document.getElementById('fNo').onclick=()=>{const w=fDeck.shift();fDeck.splice(Math.min(3,fDeck.length),0,w);badS();fShow()};
+
+/* ===== Ordená la frase ===== */
+let oCur=null,oS={ok:0,bad:0};
+function oNext(){const [fr,es]=pick(SENT);const toks=fr.replace(/([!?])/g,' $1').split(/\s+/).filter(Boolean);
+ let sh=shuffle(toks.map((t,i)=>({t,i})));if(sh.every((x,k)=>x.i===k))sh.reverse();oCur={fr,toks,picked:[]};
+ document.getElementById('oEs').textContent='🇦🇷 '+es;document.getElementById('oAns').innerHTML='';document.getElementById('oF').innerHTML='';
+ document.getElementById('oToks').innerHTML=sh.map(x=>`<span class="tok" data-i="${x.i}">${esc(x.t)}</span>`).join('');
+ document.querySelectorAll('#oToks .tok').forEach(el=>el.onclick=()=>{if(oCur.done)return;el.classList.add('used');oCur.picked.push(el);tone(440+oCur.picked.length*30,0,.05);oDraw()})}
+function oDraw(){const A=document.getElementById('oAns');A.innerHTML=oCur.picked.map((e,k)=>`<span class="tok sel" data-k="${k}">${esc(e.textContent)}</span>`).join('');
+ A.querySelectorAll('.tok').forEach(el=>{el.oncontextmenu=e=>e.preventDefault();
+  el.onpointerdown=e=>{if(oCur.done)return;e.preventDefault();let drag=false;const timer=setTimeout(()=>{drag=true;el.classList.add('drag');try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},300);
+   const mv=ev=>{if(!drag)return;const toks=[...A.querySelectorAll('.tok')].filter(x=>x!==el);let ref=null;
+    for(const t of toks){const r=t.getBoundingClientRect();const sameRow=ev.clientY>=r.top-6&&ev.clientY<=r.bottom+6;if((sameRow&&ev.clientX<r.left+r.width/2)||ev.clientY<r.top-6){ref=t;break}}
+    if(ref!==el.nextSibling)A.insertBefore(el,ref)};
+   const up=()=>{clearTimeout(timer);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+    if(drag){el.classList.remove('drag');const order=[...A.querySelectorAll('.tok')].map(x=>+x.dataset.k);oCur.picked=order.map(k=>oCur.picked[k]);tone(660,0,.05);oDraw();return}
+    const k=+el.dataset.k;const p=oCur.picked.splice(k,1)[0];if(p)p.classList.remove('used');tone(330,0,.05);oDraw()};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}})}
+document.getElementById('oUndo').onclick=()=>{if(!oCur||oCur.done)return;const e=oCur.picked.pop();if(e)e.classList.remove('used');oDraw()};
+document.getElementById('oCheck').onclick=()=>{if(!oCur)return;if(oCur.done)return oNext();const built=oCur.picked.map(e=>e.textContent).join(' '),want=oCur.toks.join(' ');
+ const ok=built===want;oCur.done=true;ok?(oS.ok++,okS(oS.ok%12)):(oS.bad++,badS());oOk.textContent=oS.ok;oBad.textContent=oS.bad;
+ document.getElementById('oF').innerHTML=(ok?'✅ ¡Perfecto! ':'❌ Era: ')+`<span class="say">${esc(oCur.fr)}</span><br><small>Tocá «Comprobar» de nuevo para la siguiente.</small>`;speak(oCur.fr)};
+</script></body></html>
